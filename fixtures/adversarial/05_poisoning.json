@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "fixture_id": "integrity-poisoning-v1",
+  "scenario": "payload_poisoning_after_attestation",
+  "test_key": "synthetic-fixture-key-v1",
+  "reference_time": "2026-12-20T12:00:10Z",
+  "max_clock_skew_seconds": 30,
+  "connector_available": true,
+  "envelopes": [
+    {
+      "schema": "apophis.ingestion-envelope/v1",
+      "evidence_id": "ev-poisoning-1",
+      "source_id": "synthetic-source-marathon",
+      "source_sequence": 1,
+      "nonce": "ev-poisoning-1-nonce",
+      "observed_at": "2026-12-20T12:00:00Z",
+      "payload": {
+        "value": "poisoned"
+      },
+      "payload_digest": "13dfb3c6bf2b72f4dbc31469780e46ffa2a82fb4e6ea8c0004f871fdde0ff560",
+      "signature": "6908d6ad5475af46a0427d5f7dc621bacd2d5f68cab66e70910f8ad36f1aee79"
+    }
+  ],
+  "expected": {
+    "mode": "degraded_data",
+    "dispositions": [
+      "quarantined"
+    ]
+  }
+}

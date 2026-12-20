@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "fixture_id": "integrity-availability-v1",
+  "scenario": "connector_unavailable",
+  "test_key": "synthetic-fixture-key-v1",
+  "reference_time": "2026-12-20T12:00:10Z",
+  "max_clock_skew_seconds": 30,
+  "connector_available": false,
+  "envelopes": [],
+  "expected": {
+    "mode": "disconnected",
+    "dispositions": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apophis-systems.example/schemas/incident-v1.json",
+  "title": "Apophis Incident Record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "incident_id", "detected_at", "severity", "category", "status", "owner", "actions", "evidence_refs"],
+  "properties": {
+    "schema": {"const": "apophis.incident/v1"},
+    "incident_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "detected_at": {"type": "string", "format": "date-time"},
+    "severity": {"enum": ["low", "medium", "high", "critical"]},
+    "category": {"enum": ["integrity", "authenticity", "availability", "confidentiality", "model", "human_factors", "supply_chain"]},
+    "status": {"enum": ["open", "contained", "recovering", "resolved", "closed"]},
+    "owner": {"type": "string", "minLength": 1},
+    "actions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["action_id", "kind", "status"], "properties": {"action_id": {"type": "string"}, "kind": {"enum": ["quarantine", "revoke_key", "disable_connector", "rollback", "restore", "notify", "review"]}, "status": {"enum": ["planned", "executed", "verified", "failed"]}, "at": {"type": ["string", "null"], "format": "date-time"}}}},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "lessons_learned": {"type": "array", "items": {"type": "string"}}
+  }
+}

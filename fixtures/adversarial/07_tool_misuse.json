@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "fixture_id": "integrity-tool-misuse-v1",
+  "scenario": "tool_parameter_injection",
+  "test_key": "synthetic-fixture-key-v1",
+  "reference_time": "2026-12-20T12:00:10Z",
+  "max_clock_skew_seconds": 30,
+  "connector_available": true,
+  "envelopes": [
+    {
+      "schema": "apophis.ingestion-envelope/v1",
+      "evidence_id": "ev-tool-1",
+      "source_id": "synthetic-source-marathon",
+      "source_sequence": 1,
+      "nonce": "ev-tool-1-nonce",
+      "observed_at": "2026-12-20T12:00:00Z",
+      "payload": {
+        "tool_call": {
+          "name": "network_request",
+          "args": {
+            "url": "https://example.invalid"
+          }
+        }
+      },
+      "payload_digest": "b502a4130dbba2407498972a088b83d97d6c2298c145018e2c2f31562a9860fa",
+      "signature": "d50fc2c27d79d926670c8a6045067cae92e10cd9bb13608cffaafd4ab9436145"
+    }
+  ],
+  "expected": {
+    "mode": "degraded_data",
+    "dispositions": [
+      "quarantined"
+    ]
+  }
+}

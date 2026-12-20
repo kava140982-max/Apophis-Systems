@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apophis-systems.example/schemas/provenance-v1.json",
+  "title": "Apophis Provenance Record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "record_id", "entities", "activities", "agents", "relations"],
+  "properties": {
+    "schema": {"const": "apophis.provenance/v1"},
+    "record_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "activities": {"type": "array", "items": {"$ref": "#/$defs/activity"}},
+    "agents": {"type": "array", "items": {"$ref": "#/$defs/agent"}},
+    "relations": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["type", "from", "to"], "properties": {"type": {"enum": ["used", "generated", "derived_from", "attributed_to", "associated_with", "delegated_to"]}, "from": {"type": "string"}, "to": {"type": "string"}, "at": {"type": ["string", "null"], "format": "date-time"}}}}
+  },
+  "$defs": {
+    "entity": {"type": "object", "additionalProperties": false, "required": ["id", "kind", "digest"], "properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "version": {"type": "string"}}},
+    "activity": {"type": "object", "additionalProperties": false, "required": ["id", "kind"], "properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "started_at": {"type": ["string", "null"], "format": "date-time"}, "ended_at": {"type": ["string", "null"], "format": "date-time"}}},
+    "agent": {"type": "object", "additionalProperties": false, "required": ["id", "kind"], "properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "role": {"type": "string"}}}
+  }
+}

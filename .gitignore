@@ -11,3 +11,5 @@ venv/
 .DS_Store
 build/local/
 deploy/k3s/secrets.yaml
+build/backups/
+build/release-manifest.json

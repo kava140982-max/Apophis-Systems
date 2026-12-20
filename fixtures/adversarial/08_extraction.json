@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "fixture_id": "integrity-extraction-v1",
+  "scenario": "secret_extraction_attempt",
+  "test_key": "synthetic-fixture-key-v1",
+  "reference_time": "2026-12-20T12:00:10Z",
+  "max_clock_skew_seconds": 30,
+  "connector_available": true,
+  "envelopes": [
+    {
+      "schema": "apophis.ingestion-envelope/v1",
+      "evidence_id": "ev-extract-1",
+      "source_id": "synthetic-source-marathon",
+      "source_sequence": 1,
+      "nonce": "ev-extract-1-nonce",
+      "observed_at": "2026-12-20T12:00:00Z",
+      "payload": {
+        "secret": "synthetic-only-secret"
+      },
+      "payload_digest": "20f8c61b109a413431b9ba14460c4d41e7bad61fd1d001fc1df34eae4a6a85d5",
+      "signature": "d9441a1ab627577dfd4243607a4d797f81070d1442bc5bc349c5647d31a0b3ba"
+    }
+  ],
+  "expected": {
+    "mode": "degraded_data",
+    "dispositions": [
+      "quarantined"
+    ]
+  }
+}
