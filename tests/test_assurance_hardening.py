@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
@@ -49,6 +50,11 @@ class AssuranceHardeningTests(unittest.TestCase):
         self.keys.revoke(self.key.key_id)
         self.assertIn("signature_invalid", verify_evidence(signed, self.keys)["errors"])
 
+    def test_invalid_envelope_type_fails_closed_without_exception(self):
+        result = verify_evidence(["not", "an", "envelope"], self.keys)
+        self.assertFalse(result["accepted"])
+        self.assertIn("invalid_envelope_type", result["errors"])
+
     def test_rotation_keeps_old_key_distinguishable(self):
         new = self.keys.rotate("test-key-2")
         self.assertNotEqual(self.key.public_key_b64, new.public_key_b64)
@@ -64,6 +70,15 @@ class AssuranceHardeningTests(unittest.TestCase):
         self.assertFalse(ledger.consume("action-1", {"mode": "simulation", "value": 8})["accepted"])
         self.assertTrue(ledger.consume("action-1", payload)["accepted"])
         self.assertFalse(ledger.consume("action-1", payload)["accepted"])
+
+    def test_approval_consume_is_atomic_under_parallel_calls(self):
+        ledger = ApprovalLedger()
+        payload = {"mode": "simulation", "value": 9}
+        ledger.propose("action-race", "capability:review", "agent-a", "synthetic-review", payload)
+        ledger.approve("action-race", "reviewer-b")
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(lambda _: ledger.consume("action-race", payload)["accepted"], range(32)))
+        self.assertEqual(sum(results), 1)
 
     def test_audit_chain_detects_mutation_and_duplicate(self):
         chain = AuditChain()

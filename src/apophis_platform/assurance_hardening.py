@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from threading import RLock
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
@@ -161,12 +162,21 @@ def sign_evidence(envelope: dict[str, Any], keyring: KeyRing, key_id: str) -> di
 
 def verify_evidence(envelope: dict[str, Any], keyring: KeyRing, *, seen_nonces: set[str] | None = None, prior_sequence: int | None = None) -> dict[str, Any]:
     errors: list[str] = []
-    if not isinstance(envelope, dict) or len(canonical_bytes(envelope)) > MAX_ENVELOPE_BYTES:
-        errors.append("envelope_too_large")
+    if not isinstance(envelope, dict):
+        return {"accepted": False, "disposition": "quarantined", "errors": ["invalid_envelope_type"], "external_effect": "none"}
+    try:
+        if len(canonical_bytes(envelope)) > MAX_ENVELOPE_BYTES:
+            errors.append("envelope_too_large")
+    except (TypeError, ValueError, OverflowError):
+        errors.append("envelope_not_canonicalizable")
     if envelope.get("schema") != "apophis.ingestion-envelope/v1":
         errors.append("unsupported_schema")
     payload = envelope.get("payload")
-    if "payload" not in envelope or len(canonical_bytes(payload)) > MAX_PAYLOAD_BYTES:
+    try:
+        payload_size = len(canonical_bytes(payload))
+    except (TypeError, ValueError, OverflowError):
+        payload_size = MAX_PAYLOAD_BYTES + 1
+    if "payload" not in envelope or payload_size > MAX_PAYLOAD_BYTES:
         errors.append("payload_missing_or_too_large")
     elif envelope.get("payload_digest") != digest(payload):
         errors.append("payload_digest_mismatch")
@@ -182,7 +192,12 @@ def verify_evidence(envelope: dict[str, Any], keyring: KeyRing, *, seen_nonces: 
         errors.append("sequence_replay_or_regression")
     if envelope.get("signature_algorithm") != "Ed25519":
         errors.append("signature_algorithm_required")
-    if not keyring.verify(str(envelope.get("key_id", "")), canonical_bytes({k: v for k, v in envelope.items() if k != "signature"}), str(envelope.get("signature", ""))):
+    try:
+        unsigned = canonical_bytes({k: v for k, v in envelope.items() if k != "signature"})
+    except (TypeError, ValueError, OverflowError):
+        unsigned = b""
+        errors.append("envelope_not_canonicalizable")
+    if not keyring.verify(str(envelope.get("key_id", "")), unsigned, str(envelope.get("signature", ""))):
         errors.append("signature_invalid")
     return {"accepted": not errors, "disposition": "accepted" if not errors else "quarantined", "errors": sorted(set(errors)), "external_effect": "none"}
 
@@ -203,41 +218,45 @@ class ApprovalLedger:
     def __init__(self) -> None:
         self._proposals: dict[str, dict[str, Any]] = {}
         self._approvals: dict[str, Approval] = {}
+        self._lock = RLock()
 
     def propose(self, action_id: str, capability: str, actor: str, purpose: str, payload: Any) -> dict[str, Any]:
-        if not action_id or not capability or not actor or not purpose:
-            raise ValueError("proposal_fields_required")
-        if action_id in self._proposals:
-            raise ValueError("duplicate_action_id")
-        proposal = {"action_id": action_id, "capability": capability, "actor": actor, "purpose": purpose, "payload_hash": digest(payload), "state": "proposed"}
-        self._proposals[action_id] = proposal
-        return proposal.copy()
+        with self._lock:
+            if not action_id or not capability or not actor or not purpose:
+                raise ValueError("proposal_fields_required")
+            if action_id in self._proposals:
+                raise ValueError("duplicate_action_id")
+            proposal = {"action_id": action_id, "capability": capability, "actor": actor, "purpose": purpose, "payload_hash": digest(payload), "state": "proposed"}
+            self._proposals[action_id] = proposal
+            return proposal.copy()
 
     def approve(self, action_id: str, approver: str, *, ttl_seconds: int = 300) -> Approval:
-        proposal = self._proposals.get(action_id)
-        if not proposal or proposal["state"] != "proposed":
-            raise ValueError("proposal_not_approvable")
-        if approver == proposal["actor"]:
-            raise ValueError("separation_of_duties_violation")
-        if not isinstance(ttl_seconds, int) or not 1 <= ttl_seconds <= 3600:
-            raise ValueError("invalid_approval_ttl")
-        approval = Approval("approval-" + secrets.token_hex(8), approver, proposal["purpose"], proposal["payload_hash"], (_utc() + timedelta(seconds=ttl_seconds)).isoformat())
-        self._approvals[action_id] = approval
-        self._proposals[action_id]["state"] = "approved"
-        return approval
+        with self._lock:
+            proposal = self._proposals.get(action_id)
+            if not proposal or proposal["state"] != "proposed":
+                raise ValueError("proposal_not_approvable")
+            if approver == proposal["actor"]:
+                raise ValueError("separation_of_duties_violation")
+            if not isinstance(ttl_seconds, int) or not 1 <= ttl_seconds <= 3600:
+                raise ValueError("invalid_approval_ttl")
+            approval = Approval("approval-" + secrets.token_hex(8), approver, proposal["purpose"], proposal["payload_hash"], (_utc() + timedelta(seconds=ttl_seconds)).isoformat())
+            self._approvals[action_id] = approval
+            self._proposals[action_id]["state"] = "approved"
+            return approval
 
     def consume(self, action_id: str, payload: Any, *, now: datetime | None = None) -> dict[str, Any]:
-        proposal = self._proposals.get(action_id)
-        approval = self._approvals.get(action_id)
-        if not proposal or not approval or proposal["state"] != "approved":
-            return {"accepted": False, "reason": "approval_missing", "external_effect": "none"}
-        if approval.consumed or _utc(now) >= datetime.fromisoformat(approval.expires_at):
-            return {"accepted": False, "reason": "approval_expired_or_reused", "external_effect": "none"}
-        if digest(payload) != approval.payload_hash:
-            return {"accepted": False, "reason": "payload_binding_mismatch", "external_effect": "none"}
-        self._approvals[action_id] = Approval(approval.approval_id, approval.actor, approval.purpose, approval.payload_hash, approval.expires_at, True)
-        proposal["state"] = "consumed"
-        return {"accepted": True, "state": "simulated_execution_only", "operational_effect": "none", "external_effect": "none"}
+        with self._lock:
+            proposal = self._proposals.get(action_id)
+            approval = self._approvals.get(action_id)
+            if not proposal or not approval or proposal["state"] != "approved":
+                return {"accepted": False, "reason": "approval_missing", "external_effect": "none"}
+            if approval.consumed or _utc(now) >= datetime.fromisoformat(approval.expires_at):
+                return {"accepted": False, "reason": "approval_expired_or_reused", "external_effect": "none"}
+            if digest(payload) != approval.payload_hash:
+                return {"accepted": False, "reason": "payload_binding_mismatch", "external_effect": "none"}
+            self._approvals[action_id] = Approval(approval.approval_id, approval.actor, approval.purpose, approval.payload_hash, approval.expires_at, True)
+            proposal["state"] = "consumed"
+            return {"accepted": True, "state": "simulated_execution_only", "operational_effect": "none", "external_effect": "none"}
 
 
 class AuditChain:

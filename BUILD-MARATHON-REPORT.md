@@ -32,7 +32,11 @@ Die sechs vom Auftrag geforderten Bereiche wurden lokal zusammengeführt:
 5. **Adversarial/Resilience:** Mutation, ungültige Signatur, Replay, Key-Widerruf, Audit-Manipulation, Duplicate-Event, Path-Traversal, Symlink-Escape, Input-Limits und Queue-Overflow regressiv getestet.
 6. **Nachweisbarkeit:** Tests, JSON-Reports und `build/release-manifest.json` werden maschinenlesbar erzeugt; positive Ergebnisse bleiben auf `external_effect: none` bzw. `simulated_execution_only` begrenzt.
 
-Zusatznachweise dieses Laufs: Python **48/48** Tests, Go `go test ./...`, `go vet ./...`, Schema-/Build-/Security-/Resilienz-Gates bestanden; bounded Go-Lasttest mit 10.000 synthetischen Events und Queue 16 erzeugte sichtbar Backpressure-Rejections ohne Blockierung und ohne externe Wirkung.
+Zusatznachweise dieses Laufs: Python **50/50** Tests, Go `go test ./...`, `go vet ./...`, Schema-/Build-/Security-/Resilienz-Gates bestanden; bounded Go-Lasttest mit 10.000 synthetischen Events und Queue 16 erzeugte sichtbar Backpressure-Rejections ohne Blockierung und ohne externe Wirkung.
+
+## CI-Hardening-Fix
+
+Der erste Lauf nach dem Marathoncommit war rot, weil der Workflow die in `requirements.txt` deklarierte Laufzeitabhängigkeit `cryptography` nicht vor den Unit-Tests installierte. Das ist in `.github/workflows/ci.yml` behoben: Projektabhängigkeiten werden nun separat vor Audit-Werkzeugen und Testausführung installiert. Zusätzlich fail-closed `verify_evidence()` bei Nicht-Dictionary-/nicht kanonisch serialisierbaren Eingaben, und `ApprovalLedger.consume()` ist durch eine interne Sperre atomar gegen parallele Doppelverwendung geschützt. Die neuen Regressionen sind Bestandteil der 50/50-Suite.
 
 ## Deploymentstatus
 
