@@ -1,0 +1,7 @@
+[
+  {"evidence_id":"price-001-a","product_id":"coffee-500g","source_id":"synthetic-retailer-a","class":"measured","status":"corroborated","price_eur":6.49,"observed_at":"2026-12-19T09:00:00Z","limitations":["Synthetic fixture"]},
+  {"evidence_id":"price-001-b","product_id":"coffee-500g","source_id":"synthetic-retailer-b","class":"measured","status":"corroborated","price_eur":6.79,"observed_at":"2026-12-19T10:00:00Z","limitations":["Synthetic fixture"]},
+  {"evidence_id":"price-001-c","product_id":"coffee-500g","source_id":"synthetic-market-index","class":"estimated","status":"unverified","price_eur":7.10,"observed_at":"2026-12-01T00:00:00Z","limitations":["Synthetic estimate; stale relative to pilot date"],"derivation_refs":["price-001-a","price-001-b"]},
+  {"evidence_id":"price-002-a","product_id":"olive-oil-1l","source_id":"synthetic-retailer-a","class":"measured","status":"corroborated","price_eur":12.90,"observed_at":"2026-12-19T09:00:00Z","limitations":["Synthetic fixture"]},
+  {"evidence_id":"price-002-b","product_id":"olive-oil-1l","source_id":"synthetic-retailer-b","class":"measured","status":"disputed","price_eur":18.90,"observed_at":"2026-12-19T10:00:00Z","limitations":["Synthetic outlier fixture"]}
+]

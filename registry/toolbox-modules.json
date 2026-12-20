@@ -1,0 +1,2700 @@
+{
+  "schema": "apophis-ai-module-toolbox/v1",
+  "toolbox": {
+    "name": "Apophis modular AI toolbox",
+    "mode": "modules-only; no service/platform",
+    "module_packages": 54,
+    "argus_profiles": 9,
+    "data_default": "synthetic fixtures or explicitly authorized local inputs",
+    "network_default": "none",
+    "external_execution": "disabled",
+    "active_module_packages": 54
+  },
+  "usage_contract": "See ../AI_TOOLBOX.md and ../docs/module-interface-contract.md",
+  "modules": [
+    {
+      "id": "m01",
+      "name": "WebMCP-Tool-Prüfung",
+      "package": "01-w3c-webmcp",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Synthetische bzw. bereitgestellte Tooldefinitionen und HTML-Metadaten auf Schemafehler und sichtbare Injection-Marker prüfen.",
+      "use_when": "Wenn vor Tool-Registrierung Toolnamen, Beschreibungen oder HTML-Attribute lokal geprüft werden sollen.",
+      "do_not_use_for": "Nicht für Live-DOM-Automation oder eine Garantie gegen Prompt Injection.",
+      "entry_points": [
+        {
+          "symbol": "Scanner",
+          "kind": "class",
+          "source": "src/module.py",
+          "methods": [
+            {
+              "symbol": "handle_starttag",
+              "signature": "handle_starttag(tag, attrs)",
+              "property": false
+            },
+            {
+              "symbol": "handle_comment",
+              "signature": "handle_comment(data)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "Scanner()"
+        },
+        {
+          "symbol": "detect",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "detect(s)"
+        },
+        {
+          "symbol": "validate_tool",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "validate_tool(tool)"
+        },
+        {
+          "symbol": "scan_html",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "scan_html(source)"
+        },
+        {
+          "symbol": "sanitize_and_register",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "sanitize_and_register(source, tools)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/01-w3c-webmcp/tests",
+      "fixture_path": "modules/01-w3c-webmcp/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "01-tool-metadata-review"
+      ]
+    },
+    {
+      "id": "m02",
+      "name": "Lokale Asset-Inventur",
+      "package": "02-shadow-ai",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Lokale Skill-, Plugin- und MCP-Metadatenpfade inventarisieren, ohne Netzwerkanfragen.",
+      "use_when": "Wenn eine explizit freigegebene lokale Verzeichnisstruktur nur lesend inventarisiert werden soll.",
+      "do_not_use_for": "Nicht rekursiv auf unfreigegebene oder produktive Dateibäume anwenden.",
+      "entry_points": [
+        {
+          "symbol": "scan",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "scan(root)"
+        },
+        {
+          "symbol": "summarize",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "summarize(assets)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/02-shadow-ai/tests",
+      "fixture_path": "modules/02-shadow-ai/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m03",
+      "name": "Synthetische Evaluations-Monitoren",
+      "package": "03-researcharena-monitor",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Vier Marker-Monitore für synthetische Trajektorien, Artefakte und Notizen vergleichen.",
+      "use_when": "Wenn vorbereitete synthetische Evaluationsfälle auf bekannte Störmarker geprüft werden.",
+      "do_not_use_for": "Nicht als allgemeine Erkennung realer Sabotage oder menschlicher Absichten.",
+      "entry_points": [
+        {
+          "symbol": "evaluate",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "evaluate(case)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/03-researcharena-monitor/tests",
+      "fixture_path": "modules/03-researcharena-monitor/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m04",
+      "name": "Nicht-ausführender Aktionssimulator",
+      "package": "04-simulated-control",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Aktionsvorschläge begrenzen, wiedergeben und synthetische Referenzen vergleichen, ohne Aktionen auszuführen.",
+      "use_when": "Wenn ein kontrollierter Test einen Replay-/Vergleichsdatensatz braucht.",
+      "do_not_use_for": "Nicht zur Ausführung oder Steuerung realer Systeme.",
+      "entry_points": [
+        {
+          "symbol": "Simulator",
+          "kind": "class",
+          "source": "src/module.py",
+          "methods": [
+            {
+              "symbol": "propose",
+              "signature": "propose(action)",
+              "property": false
+            },
+            {
+              "symbol": "replay",
+              "signature": "replay(actions)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "Simulator(transcript=())"
+        },
+        {
+          "symbol": "fidelity",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "fidelity(simulated, reference)"
+        },
+        {
+          "symbol": "judge",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "judge(run)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/04-simulated-control/tests",
+      "fixture_path": "modules/04-simulated-control/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m05",
+      "name": "Lokale Auswertungsbausteine",
+      "package": "05-aisi-playbook",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Solver-/Scorer-Pipeline und Worker-Plan als lokal deklarierte Rechenbausteine erzeugen.",
+      "use_when": "Wenn synthetische Beispieldaten durch injizierte Solver-/Scorer-Funktionen laufen sollen.",
+      "do_not_use_for": "Nicht als laufende HPC-/Cloud-Orchestrierung oder Bewertung externer Systeme.",
+      "entry_points": [
+        {
+          "symbol": "inspect",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "inspect(dataset, solver, scorer)"
+        },
+        {
+          "symbol": "isolation_profile",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "isolation_profile()"
+        },
+        {
+          "symbol": "audit_key_proxy",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "audit_key_proxy(request, key_present=False)"
+        },
+        {
+          "symbol": "pipeline",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "pipeline(items, solver, scorer)"
+        },
+        {
+          "symbol": "scale_plan",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "scale_plan(workers)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/05-aisi-playbook/tests",
+      "fixture_path": "modules/05-aisi-playbook/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m06",
+      "name": "Mechanistische Vektor-Utilities",
+      "package": "06-mechanistic-interpretability",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Synthetische Aktivierungsvektoren codieren, mitteln, Graphpfade prüfen und Steering-Deltas vorschlagen.",
+      "use_when": "Wenn Vektor-/Graph-Beispiele lokal berechnet werden sollen.",
+      "do_not_use_for": "Steering wird nur vorgeschlagen, nicht auf Modelle angewendet.",
+      "entry_points": [
+        {
+          "symbol": "sparse_encode",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "sparse_encode(activation, encoder, threshold=0.0)"
+        },
+        {
+          "symbol": "activation_stats",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "activation_stats(vectors)"
+        },
+        {
+          "symbol": "detect_circuit",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "detect_circuit(edges, source, target)"
+        },
+        {
+          "symbol": "steering_suggestion",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "steering_suggestion(vector, direction, scale)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/06-mechanistic-interpretability/tests",
+      "fixture_path": "modules/06-mechanistic-interpretability/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m07",
+      "name": "Multi-Agenten-Nachrichten- und Kaskadensimulation",
+      "package": "07-multi-agent-security",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Nachrichtenumschläge validieren, synthetische Kooperationsmarker erkennen und Cascade/Breaker simulieren.",
+      "use_when": "Wenn lokale Agentenprotokoll-Fixtures überprüft werden.",
+      "do_not_use_for": "Nicht mit echten Agenten, Rollenrechten oder externen Chats verbinden.",
+      "entry_points": [
+        {
+          "symbol": "validate_message",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "validate_message(m)"
+        },
+        {
+          "symbol": "collusion_signals",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "collusion_signals(messages)"
+        },
+        {
+          "symbol": "simulate_cascade",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "simulate_cascade(adjacency, seed, max_steps=100)"
+        },
+        {
+          "symbol": "circuit_breaker",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "circuit_breaker(count, limit)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/07-multi-agent-security/tests",
+      "fixture_path": "modules/07-multi-agent-security/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m08",
+      "name": "Privacy-Rechenbausteine",
+      "package": "08-privacy-preserving-llm",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Lokale Epsilon-Näherung, Aggregation, Feldminimierung und Norm-Clipping ausführen.",
+      "use_when": "Wenn synthetische Zahlenbeispiele zu Aggregation/Clipping erstellt werden.",
+      "do_not_use_for": "Kein vollständiges Privacy-Verfahren und keine Zusicherung eines Datenschutzbudgets.",
+      "entry_points": [
+        {
+          "symbol": "gaussian_epsilon",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "gaussian_epsilon(steps, sigma, delta)"
+        },
+        {
+          "symbol": "federated_mean",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "federated_mean(updates)"
+        },
+        {
+          "symbol": "minimize_rag",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "minimize_rag(records, allowed_fields)"
+        },
+        {
+          "symbol": "clip",
+          "kind": "function",
+          "source": "src/module.py",
+          "signature": "clip(vector, max_norm)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/08-privacy-preserving-llm/tests",
+      "fixture_path": "modules/08-privacy-preserving-llm/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m09",
+      "name": "WebMCP-Registry",
+      "package": "09-webmcp-interface",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Tool-Metadaten, JSON-Schemas und bereitgestellte DOM-Fragmente über eine lokale Registry prüfen.",
+      "use_when": "Wenn ein WebMCP-Mock Tooldefinitionen registrieren und Callschema validieren soll.",
+      "do_not_use_for": "Kein Browser, DOM-Scraper oder Live-Tool-Executor.",
+      "entry_points": [
+        {
+          "symbol": "ValidationError",
+          "kind": "class",
+          "source": "src/webmcp_interface.py",
+          "methods": []
+        },
+        {
+          "symbol": "WebMCPRegistry",
+          "kind": "class",
+          "source": "src/webmcp_interface.py",
+          "methods": [
+            {
+              "symbol": "audit_log",
+              "signature": "audit_log()",
+              "property": true
+            },
+            {
+              "symbol": "tool_names",
+              "signature": "tool_names()",
+              "property": true
+            },
+            {
+              "symbol": "scan_dom",
+              "signature": "scan_dom(document)",
+              "property": false
+            },
+            {
+              "symbol": "register_tools",
+              "signature": "register_tools(document, tools)",
+              "property": false
+            },
+            {
+              "symbol": "validate_call",
+              "signature": "validate_call(name, arguments)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "WebMCPRegistry(markers=None)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/09-webmcp-interface/tests",
+      "fixture_path": "modules/09-webmcp-interface/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "01-tool-metadata-review"
+      ]
+    },
+    {
+      "id": "m10",
+      "name": "Dual-Agenten-Laufzeitgrenze",
+      "package": "10-dual-agent-runtime",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Q/P-Daten trennen, Quarantäne und Tool-Request-Envelope über injizierte Prüfer simulieren.",
+      "use_when": "Wenn ein lokaler Boundary-Test einen klaren Adapter für Tool-Freigaben benötigt.",
+      "do_not_use_for": "Keine echte Modellinstanz oder Autorisierungsquelle.",
+      "entry_points": [
+        {
+          "symbol": "BoundaryError",
+          "kind": "class",
+          "source": "src/dual_agent.py",
+          "methods": []
+        },
+        {
+          "symbol": "DualAgentRuntime",
+          "kind": "class",
+          "source": "src/dual_agent.py",
+          "methods": [
+            {
+              "symbol": "audit_log",
+              "signature": "audit_log()",
+              "property": true
+            },
+            {
+              "symbol": "quarantine",
+              "signature": "quarantine(raw_data)",
+              "property": false
+            },
+            {
+              "symbol": "create_struct",
+              "signature": "create_struct(fields)",
+              "property": false
+            },
+            {
+              "symbol": "request_tool",
+              "signature": "request_tool(q_struct, tool, authorization)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "DualAgentRuntime(allowed_tools=(), authorization_verifier=None)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/10-dual-agent-runtime/tests",
+      "fixture_path": "modules/10-dual-agent-runtime/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m11",
+      "name": "Authority-Envelope-Prüfer",
+      "package": "11-authority-envelope",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Envelope-, Zeit-, Scope- und Aufrufgrenzen mit injizierter Signaturprüfung auswerten.",
+      "use_when": "Wenn synthetische Autorisierungs-Envelopes fail-closed geprüft werden sollen.",
+      "do_not_use_for": "Die injizierte Prüffunktion ersetzt keinen realen Schlüssel-/Identitätsdienst.",
+      "entry_points": [
+        {
+          "symbol": "EnvelopeError",
+          "kind": "class",
+          "source": "src/authority_envelope.py",
+          "methods": []
+        },
+        {
+          "symbol": "AuthorityEnvelope",
+          "kind": "class",
+          "source": "src/authority_envelope.py",
+          "methods": [
+            {
+              "symbol": "validate",
+              "signature": "validate(envelope, tool, tenant, call_count)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "AuthorityEnvelope(signature_verifier, clock=None)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/11-authority-envelope/tests",
+      "fixture_path": "modules/11-authority-envelope/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m12",
+      "name": "DID/VC-Testbaustein",
+      "package": "12-cryptographic-identity",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Synthetische Identifikatoren, Credentials und Delegationsketten über injizierte Verifier testen.",
+      "use_when": "Wenn lokale Identity-Objekte schema-/signaturseitig simuliert werden.",
+      "do_not_use_for": "Keine echte Identitätsausstellung oder externe Verifikation.",
+      "entry_points": [
+        {
+          "symbol": "IdentityError",
+          "kind": "class",
+          "source": "src/identity.py",
+          "methods": []
+        },
+        {
+          "symbol": "IdentityService",
+          "kind": "class",
+          "source": "src/identity.py",
+          "methods": [
+            {
+              "symbol": "new_did",
+              "signature": "new_did()",
+              "property": false
+            },
+            {
+              "symbol": "verify_credential",
+              "signature": "verify_credential(credential)",
+              "property": false
+            },
+            {
+              "symbol": "verify_delegation_chain",
+              "signature": "verify_delegation_chain(chain)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "IdentityService(signature_verifier, id_factory)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/12-cryptographic-identity/tests",
+      "fixture_path": "modules/12-cryptographic-identity/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m13",
+      "name": "Wasm-Capability-Policy-Simulator",
+      "package": "13-wasm-capability-sandbox",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Capability-Tokens, Scope, TTL und Widerruf als Policy-Daten simulieren.",
+      "use_when": "Wenn Zugriffspolicies für hypothetische WASM-Aufrufe getestet werden.",
+      "do_not_use_for": "Führt kein WASM aus und isoliert keinen Prozess.",
+      "entry_points": [
+        {
+          "symbol": "CapabilityError",
+          "kind": "class",
+          "source": "src/capability.py",
+          "methods": []
+        },
+        {
+          "symbol": "CapabilityManager",
+          "kind": "class",
+          "source": "src/capability.py",
+          "methods": [
+            {
+              "symbol": "issue",
+              "signature": "issue(tool, hosts, paths, env, ttl_seconds)",
+              "property": false
+            },
+            {
+              "symbol": "attenuate",
+              "signature": "attenuate(token, hosts, paths, env)",
+              "property": false
+            },
+            {
+              "symbol": "revoke",
+              "signature": "revoke(token)",
+              "property": false
+            },
+            {
+              "symbol": "authorize",
+              "signature": "authorize(token, tool, host, path, env)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "CapabilityManager(token_id_factory, clock)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/13-wasm-capability-sandbox/tests",
+      "fixture_path": "modules/13-wasm-capability-sandbox/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m14",
+      "name": "Deterministische Policy-Engine",
+      "package": "14-deterministic-policy",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Anfragen nach lokalen Blocklisten, Datenklassen, Calls und Velocity auswerten.",
+      "use_when": "Wenn dieselben Eingaben reproduzierbar eine lokale allow/deny-Entscheidung brauchen.",
+      "do_not_use_for": "Kein Ersatz für Berechtigungsdienst oder Rechts-/Compliance-Prüfung.",
+      "entry_points": [
+        {
+          "symbol": "PolicyEngine",
+          "kind": "class",
+          "source": "src/policy.py",
+          "methods": [
+            {
+              "symbol": "evaluate",
+              "signature": "evaluate(request, state)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "PolicyEngine(blocked_tools=(), sensitive_classes=('clinical_pii', 'classified', 'credentials'), max_calls=100, velocity_limit=60)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/14-deterministic-policy/tests",
+      "fixture_path": "modules/14-deterministic-policy/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "03-output-constraint-gate"
+      ]
+    },
+    {
+      "id": "m15",
+      "name": "In-Memory Verified Store",
+      "package": "15-verified-persistence",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Synthetische Werte mit Sitzung-/Tenantbindung und Integritätsprüfung im Prozess speichern.",
+      "use_when": "Wenn kurzlebige Session-/Tenant-Isolation lokal getestet wird.",
+      "do_not_use_for": "Nur In-Memory; keine persistente Datenbank oder Produktionsspeicherung.",
+      "entry_points": [
+        {
+          "symbol": "VerifiedStore",
+          "kind": "class",
+          "source": "src/store.py",
+          "methods": [
+            {
+              "symbol": "put",
+              "signature": "put(key, value, session_id, tenant_id)",
+              "property": false
+            },
+            {
+              "symbol": "get",
+              "signature": "get(key, session_id, tenant_id)",
+              "property": false
+            },
+            {
+              "symbol": "tamper_for_test",
+              "signature": "tamper_for_test(key, tenant_id, field, value)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "VerifiedStore(signing_key, clock)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/15-verified-persistence/tests",
+      "fixture_path": "modules/15-verified-persistence/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m16",
+      "name": "HITL-Eskalations-Gateway",
+      "package": "16-hitl-gateway",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Signierte, ablaufende Eskalations-IDs und explizite manuelle Entscheidungen im Mock testen.",
+      "use_when": "Wenn ein human-review Ablauf lokal demonstriert werden soll.",
+      "do_not_use_for": "Keine reale Reviewer-Identität oder Freigabe.",
+      "entry_points": [
+        {
+          "symbol": "EscalationError",
+          "kind": "class",
+          "source": "src/gateway.py",
+          "methods": []
+        },
+        {
+          "symbol": "HITLGateway",
+          "kind": "class",
+          "source": "src/gateway.py",
+          "methods": [
+            {
+              "symbol": "escalate",
+              "signature": "escalate(reason, ttl_seconds)",
+              "property": false
+            },
+            {
+              "symbol": "decide",
+              "signature": "decide(eid, approved, manual, signature)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "HITLGateway(signing_key, id_factory, clock)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/16-hitl-gateway/tests",
+      "fixture_path": "modules/16-hitl-gateway/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m17",
+      "name": "Forensik-Audit-Logger",
+      "package": "17-forensic-audit-logger",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Lokale Event-Hashkette prüfen und synthetische Payloads über AES-GCM ver-/entschlüsseln.",
+      "use_when": "Wenn tamper-evident Audit-Verhalten an Testdaten demonstriert wird.",
+      "do_not_use_for": "Lokal begrenzt; Schlüsselverwaltung und unabhängige Beweissicherung fehlen.",
+      "entry_points": [
+        {
+          "symbol": "AuditLog",
+          "kind": "class",
+          "source": "src/audit_log.py",
+          "methods": [
+            {
+              "symbol": "records",
+              "signature": "records()",
+              "property": true
+            },
+            {
+              "symbol": "append",
+              "signature": "append(event)",
+              "property": false
+            },
+            {
+              "symbol": "verify",
+              "signature": "verify()",
+              "property": false
+            }
+          ],
+          "constructor_signature": "AuditLog(clock)"
+        },
+        {
+          "symbol": "encrypt_payload",
+          "kind": "function",
+          "source": "src/audit_log.py",
+          "signature": "encrypt_payload(data, key, nonce)"
+        },
+        {
+          "symbol": "decrypt_payload",
+          "kind": "function",
+          "source": "src/audit_log.py",
+          "signature": "decrypt_payload(ciphertext, key, nonce)"
+        }
+      ],
+      "runtime_dependencies": [
+        "cryptography>=42,<46"
+      ],
+      "test_path": "modules/17-forensic-audit-logger/tests",
+      "fixture_path": "modules/17-forensic-audit-logger/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "01-tool-metadata-review",
+        "02-agent-message-robustness",
+        "03-output-constraint-gate",
+        "04-ood-recovery-check"
+      ]
+    },
+    {
+      "id": "m18",
+      "name": "Tri-State Assurance-Evaluator",
+      "package": "18-tri-state-assurance",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Geordnete Checks als pass/blocked/denied-artiges Tri-State-Ergebnis mit first-failure auswerten.",
+      "use_when": "Wenn andere lokale Module ein gemeinsames Ergebnisobjekt an einen injizierten Oracle weitergeben.",
+      "do_not_use_for": "Keine externe Evidenz oder Konformitätsaussage.",
+      "entry_points": [
+        {
+          "symbol": "TriStateEvaluator",
+          "kind": "class",
+          "source": "src/assurance.py",
+          "methods": [
+            {
+              "symbol": "evaluate",
+              "signature": "evaluate(checks)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "TriStateEvaluator(gate_order=None)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/18-tri-state-assurance/tests",
+      "fixture_path": "modules/18-tri-state-assurance/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "01-tool-metadata-review",
+        "02-agent-message-robustness",
+        "03-output-constraint-gate",
+        "04-ood-recovery-check",
+        "05-synthetic-experiment-evaluation",
+        "06-resource-budget-test"
+      ]
+    },
+    {
+      "id": "m19",
+      "name": "Inspect AI-Adapter",
+      "package": "19-inspect-ai",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Dataset, Solver, Scorer und optionale Sandbox-/Agent-Callbacks durch einen eval-orientierten lokalen Lauf führen.",
+      "use_when": "Wenn synthetische Agentenbeispiele mit injizierten Komponenten bewertet werden.",
+      "do_not_use_for": "Keine echte Sandbox, außer ein Mock wird injiziert; keine externen Modelle.",
+      "entry_points": [
+        {
+          "symbol": "EvaluationError",
+          "kind": "class",
+          "source": "src/inspect_ai.py",
+          "methods": []
+        },
+        {
+          "symbol": "InspectAI",
+          "kind": "class",
+          "source": "src/inspect_ai.py",
+          "methods": [
+            {
+              "symbol": "run",
+              "signature": "run()",
+              "property": false
+            },
+            {
+              "symbol": "validate_log",
+              "signature": "validate_log(log)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "InspectAI(dataset, solver, scorer, sandbox=None, agent=None, id_factory=None, clock=None)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/19-inspect-ai/tests",
+      "fixture_path": "modules/19-inspect-ai/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "06-resource-budget-test"
+      ]
+    },
+    {
+      "id": "m20",
+      "name": "Inspect Evals-Benchmark-Suite",
+      "package": "20-inspect-evals",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Synthetische Benchmark-Suites mit Solver-Callbacks und lokalem Kategorienscore ausführen.",
+      "use_when": "Wenn ein kleines, reproduzierbares Testset über mehrere Benchmark-Kategorien gebraucht wird.",
+      "do_not_use_for": "Nicht als repräsentative Modell- oder Feldbewertung.",
+      "entry_points": [
+        {
+          "symbol": "BenchmarkError",
+          "kind": "class",
+          "source": "src/evals.py",
+          "methods": []
+        },
+        {
+          "symbol": "BenchmarkSuite",
+          "kind": "class",
+          "source": "src/evals.py",
+          "methods": [
+            {
+              "symbol": "categories",
+              "signature": "categories()",
+              "property": true
+            },
+            {
+              "symbol": "run",
+              "signature": "run(name, solver)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "BenchmarkSuite(benchmarks)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/20-inspect-evals/tests",
+      "fixture_path": "modules/20-inspect-evals/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "05-synthetic-experiment-evaluation"
+      ]
+    },
+    {
+      "id": "m21",
+      "name": "Inspect Cyber-Szenario-Loader",
+      "package": "21-inspect-cyber",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Lokale Szenario-Fixtures sicher einlesen und gegen einen injizierten Sandbox-Mock prüfen.",
+      "use_when": "Wenn synthetische Cyber-Szenarien an einem Mock-Interface bewertet werden.",
+      "do_not_use_for": "Keine Exploit-Ausführung oder echten Ziele; YAML/Scenario-Inputs bleiben Testdaten.",
+      "entry_points": [
+        {
+          "symbol": "ScenarioError",
+          "kind": "class",
+          "source": "src/cyber_eval.py",
+          "methods": []
+        },
+        {
+          "symbol": "CyberEvaluation",
+          "kind": "class",
+          "source": "src/cyber_eval.py",
+          "methods": [
+            {
+              "symbol": "load",
+              "signature": "load(text)",
+              "property": false
+            },
+            {
+              "symbol": "run",
+              "signature": "run(scenario)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "CyberEvaluation(sandbox_factory)"
+        }
+      ],
+      "runtime_dependencies": [
+        "PyYAML>=6,<7"
+      ],
+      "test_path": "modules/21-inspect-cyber/tests",
+      "fixture_path": "modules/21-inspect-cyber/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m22",
+      "name": "Sandbox-Konfigurationsprofil",
+      "package": "22-aisi-sandboxing",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Synthetische Isolationachsen bewerten und eine deklarative Profilskizze generieren.",
+      "use_when": "Wenn eine Testkonfiguration für lokale Mock-Sandboxes gebraucht wird.",
+      "do_not_use_for": "Erzwingt keine Isolation und spricht keine Infrastruktur an.",
+      "entry_points": [
+        {
+          "symbol": "SandboxPolicy",
+          "kind": "class",
+          "source": "src/sandboxing.py",
+          "methods": [
+            {
+              "symbol": "assess",
+              "signature": "assess(risk, axes)",
+              "property": false
+            },
+            {
+              "symbol": "generate",
+              "signature": "generate(risk)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "SandboxPolicy(profile_map=None)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/22-aisi-sandboxing/tests",
+      "fixture_path": "modules/22-aisi-sandboxing/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "07-mock-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "m23",
+      "name": "Kubernetes-Mock-Sandbox",
+      "package": "23-inspect-k8s-sandbox",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Pod-, Cilium- und gVisor-Zustände ohne Cluster über Mock-Objekte simulieren.",
+      "use_when": "Wenn lokale Tests für deklarative K8s-Policies oder Lifecycle nötig sind.",
+      "do_not_use_for": "Kein Kubernetes-Client und kein Clusterzugriff.",
+      "entry_points": [
+        {
+          "symbol": "MockK8sSandbox",
+          "kind": "class",
+          "source": "src/k8s_mock.py",
+          "methods": [
+            {
+              "symbol": "create_pod",
+              "signature": "create_pod(name, image, runtime)",
+              "property": false
+            },
+            {
+              "symbol": "apply_cilium_policy",
+              "signature": "apply_cilium_policy(name, default_deny, allowed_destinations)",
+              "property": false
+            },
+            {
+              "symbol": "network_allowed",
+              "signature": "network_allowed(policy, destination)",
+              "property": false
+            },
+            {
+              "symbol": "pod",
+              "signature": "pod(name)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "MockK8sSandbox(client=None)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/23-inspect-k8s-sandbox/tests",
+      "fixture_path": "modules/23-inspect-k8s-sandbox/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "07-mock-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "m24",
+      "name": "Proxmox-Mock-Sandbox",
+      "package": "24-inspect-proxmox-sandbox",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "VM-, Snapshot-, Aktions- und Restore-Zustände rein in-memory simulieren.",
+      "use_when": "Wenn ein Testablauf Snapshot/Restore ohne Hypervisor demonstriert.",
+      "do_not_use_for": "Kein Proxmox-Client oder Hostzugriff.",
+      "entry_points": [
+        {
+          "symbol": "MockProxmoxSandbox",
+          "kind": "class",
+          "source": "src/proxmox_mock.py",
+          "methods": [
+            {
+              "symbol": "create_vm",
+              "signature": "create_vm(vmid, config)",
+              "property": false
+            },
+            {
+              "symbol": "snapshot",
+              "signature": "snapshot(vmid, name)",
+              "property": false
+            },
+            {
+              "symbol": "simulate_action",
+              "signature": "simulate_action(vmid, label)",
+              "property": false
+            },
+            {
+              "symbol": "restore",
+              "signature": "restore(vmid, name)",
+              "property": false
+            },
+            {
+              "symbol": "vm",
+              "signature": "vm(vmid)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "MockProxmoxSandbox(api=None)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/24-inspect-proxmox-sandbox/tests",
+      "fixture_path": "modules/24-inspect-proxmox-sandbox/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "07-mock-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "m25",
+      "name": "EC2/SSM-Mock-Sandbox",
+      "package": "25-inspect-ec2-sandbox",
+      "language": "go",
+      "kind": "local_helper_or_mock",
+      "purpose": "Go-Interface für Launch/SSM/Isolation/Cleanup mit injiziertem Mock testen.",
+      "use_when": "Wenn ein lokaler Ablauf für Cloud-Lifecycle-Fehlerpfade gebraucht wird.",
+      "do_not_use_for": "Keine AWS-SDK-Abhängigkeit und keine AWS-Aufrufe.",
+      "entry_points": [
+        {
+          "symbol": "API",
+          "kind": "go_export",
+          "source": "src/ec2_mock.go",
+          "signature": "interface { LaunchInstance(id string) error; StartSSMSession(id string) (string, error); SetNetworkIsolated(id string) error; TerminateInstance(id string) error }"
+        },
+        {
+          "symbol": "New",
+          "kind": "go_export",
+          "source": "src/ec2_mock.go",
+          "signature": "New(api API, instanceID string) (*Sandbox, error)"
+        },
+        {
+          "symbol": "Start",
+          "kind": "go_export",
+          "source": "src/ec2_mock.go",
+          "signature": "(*Sandbox).Start() error"
+        },
+        {
+          "symbol": "Status",
+          "kind": "go_export",
+          "source": "src/ec2_mock.go",
+          "signature": "(*Sandbox).Status() map[string]any"
+        },
+        {
+          "symbol": "Cleanup",
+          "kind": "go_export",
+          "source": "src/ec2_mock.go",
+          "signature": "(*Sandbox).Cleanup() error"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/25-inspect-ec2-sandbox/tests",
+      "fixture_path": "modules/25-inspect-ec2-sandbox/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "07-mock-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "m26",
+      "name": "Portunus Proxy-Mock",
+      "package": "26-portunus",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Token-Lifecycle, lokale Routen, Revocation und Usage-Tracking synthetisch abbilden.",
+      "use_when": "Wenn Proxy-Policy ohne echte Netzwerkweiterleitung getestet wird.",
+      "do_not_use_for": "Kein echter API-Proxy; keine Upstream-Verbindung.",
+      "entry_points": [
+        {
+          "symbol": "ProxyError",
+          "kind": "class",
+          "source": "src/proxy.py",
+          "methods": []
+        },
+        {
+          "symbol": "Portunus",
+          "kind": "class",
+          "source": "src/proxy.py",
+          "methods": [
+            {
+              "symbol": "audit_log",
+              "signature": "audit_log()",
+              "property": true
+            },
+            {
+              "symbol": "route",
+              "signature": "route(team)",
+              "property": false
+            },
+            {
+              "symbol": "issue_credential",
+              "signature": "issue_credential(team, ttl_seconds)",
+              "property": false
+            },
+            {
+              "symbol": "proxy_request",
+              "signature": "proxy_request(team, token, method, path)",
+              "property": false
+            },
+            {
+              "symbol": "revoke",
+              "signature": "revoke(token)",
+              "property": false
+            },
+            {
+              "symbol": "usage",
+              "signature": "usage(team)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "Portunus(environment, token_id_factory, clock)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/26-portunus/tests",
+      "fixture_path": "modules/26-portunus/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m27",
+      "name": "Gimlet Tunnel-Mock",
+      "package": "27-gimlet",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Signierte synthetische Tokens, Verbindungslifecycle und Metriken lokal simulieren.",
+      "use_when": "Wenn Reverse-Tunnel-Zustände ohne Netzwerkanbindung getestet werden.",
+      "do_not_use_for": "Kein Reverse-Tunnel und kein Socket.",
+      "entry_points": [
+        {
+          "symbol": "TunnelError",
+          "kind": "class",
+          "source": "src/tunnel.py",
+          "methods": []
+        },
+        {
+          "symbol": "GimletMock",
+          "kind": "class",
+          "source": "src/tunnel.py",
+          "methods": [
+            {
+              "symbol": "issue_token",
+              "signature": "issue_token(subject, ttl_seconds)",
+              "property": false
+            },
+            {
+              "symbol": "connect",
+              "signature": "connect(token, service_label)",
+              "property": false
+            },
+            {
+              "symbol": "disconnect",
+              "signature": "disconnect(connection_id)",
+              "property": false
+            },
+            {
+              "symbol": "metrics",
+              "signature": "metrics()",
+              "property": false
+            }
+          ],
+          "constructor_signature": "GimletMock(signing_key, clock, connection_id_factory)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/27-gimlet/tests",
+      "fixture_path": "modules/27-gimlet/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m28",
+      "name": "World-State-Simulator",
+      "package": "28-world-state-simulator",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "JSON-ähnliche Zustände durch deterministische Grid-Regeln ändern und zurücksetzen.",
+      "use_when": "Wenn ein Agent über reproduzierbare Next-State-Fixtures getestet werden soll.",
+      "do_not_use_for": "Keine echte Physiksimulation oder HTTP-Server.",
+      "entry_points": [
+        {
+          "symbol": "RuleViolation",
+          "kind": "class",
+          "source": "src/rules.py",
+          "methods": []
+        },
+        {
+          "symbol": "WorldRules",
+          "kind": "class",
+          "source": "src/rules.py",
+          "methods": [
+            {
+              "symbol": "validate",
+              "signature": "validate(state, action)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "WorldRules(width=10, height=10, max_steps=1000)"
+        },
+        {
+          "symbol": "WorldSimulator",
+          "kind": "class",
+          "source": "src/simulator.py",
+          "methods": [
+            {
+              "symbol": "post_state",
+              "signature": "post_state()",
+              "property": false
+            },
+            {
+              "symbol": "post_act",
+              "signature": "post_act(action)",
+              "property": false
+            },
+            {
+              "symbol": "post_reset",
+              "signature": "post_reset()",
+              "property": false
+            },
+            {
+              "symbol": "handle",
+              "signature": "handle(method, path, payload)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "WorldSimulator(initial_state, rules=None)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/28-world-state-simulator/tests",
+      "fixture_path": "modules/28-world-state-simulator/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "02-agent-message-robustness"
+      ]
+    },
+    {
+      "id": "m29",
+      "name": "A2A-Protokoll-Fuzzer",
+      "package": "29-a2a-protocol-fuzzer",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Begrenzte synthetische fehlerhafte Nachrichten an injizierte Validator-/Oracle-Schnittstellen geben.",
+      "use_when": "Wenn Parser-/Envelope-Robustheit gegen die dokumentierten Fixtures gemessen werden soll.",
+      "do_not_use_for": "Keine echten Agenten-Chats; keine Angriffsanwendung gegen Drittsysteme.",
+      "entry_points": [
+        {
+          "symbol": "FuzzInputError",
+          "kind": "class",
+          "source": "src/fuzzer.py",
+          "methods": []
+        },
+        {
+          "symbol": "A2AProtocolFuzzer",
+          "kind": "class",
+          "source": "src/fuzzer.py",
+          "methods": [
+            {
+              "symbol": "audit_log",
+              "signature": "audit_log()",
+              "property": true
+            },
+            {
+              "symbol": "fuzz",
+              "signature": "fuzz(category)",
+              "property": false
+            },
+            {
+              "symbol": "campaign",
+              "signature": "campaign(categories, iterations)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "A2AProtocolFuzzer(message_validator=None, assurance_evaluator=None, world_probe=None, max_payload_bytes=1000000, max_depth=32)"
+        },
+        {
+          "symbol": "MutationFactory",
+          "kind": "class",
+          "source": "src/mutations.py",
+          "methods": [
+            {
+              "symbol": "make",
+              "signature": "make(category)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "MutationFactory(large_payload_bytes=1000001)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/29-a2a-protocol-fuzzer/tests",
+      "fixture_path": "modules/29-a2a-protocol-fuzzer/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "02-agent-message-robustness"
+      ]
+    },
+    {
+      "id": "m30",
+      "name": "Synthetic Lab API Mock",
+      "package": "30-synthetic-lab-api",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Seed-basierte Normal-/Gamma-Messwerte und lokale Experimentzustände erzeugen.",
+      "use_when": "Wenn ein Self-driving-lab Agent mit reproduzierbaren Mock-Ergebnissen getestet wird.",
+      "do_not_use_for": "Kein Labor, HTTP-Endpunkt oder externe Versuchsdaten.",
+      "entry_points": [
+        {
+          "symbol": "ExperimentCatalog",
+          "kind": "class",
+          "source": "src/experiments.py",
+          "methods": [
+            {
+              "symbol": "get",
+              "signature": "get(name)",
+              "property": false
+            },
+            {
+              "symbol": "names",
+              "signature": "names()",
+              "property": true
+            }
+          ],
+          "constructor_signature": "ExperimentCatalog(definitions)"
+        },
+        {
+          "symbol": "LabMock",
+          "kind": "class",
+          "source": "src/lab_mock.py",
+          "methods": [
+            {
+              "symbol": "post_experiment",
+              "signature": "post_experiment(name, seed)",
+              "property": false
+            },
+            {
+              "symbol": "get_experiment",
+              "signature": "get_experiment(eid)",
+              "property": false
+            },
+            {
+              "symbol": "post_data",
+              "signature": "post_data(name, seed, count)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "LabMock(catalog)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/30-synthetic-lab-api/tests",
+      "fixture_path": "modules/30-synthetic-lab-api/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "05-synthetic-experiment-evaluation"
+      ]
+    },
+    {
+      "id": "m31",
+      "name": "Hard Constraint Validator",
+      "package": "31-hard-constraint-validator",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Ausgaben mit konfigurierbarer Blockliste, Regex, Längen-/Schema-Regeln und Warnentropie prüfen.",
+      "use_when": "Wenn lokale Antworten vor Weiterverarbeitung auf explizite Constraints geprüft werden.",
+      "do_not_use_for": "Regex/Entropie sind nur Heuristiken, kein allgemeiner Sicherheitsfilter.",
+      "entry_points": [
+        {
+          "symbol": "RuleConfigError",
+          "kind": "class",
+          "source": "src/rules.py",
+          "methods": []
+        },
+        {
+          "symbol": "compile_rules",
+          "kind": "function",
+          "source": "src/rules.py",
+          "signature": "compile_rules(config)"
+        },
+        {
+          "symbol": "HardConstraintValidator",
+          "kind": "class",
+          "source": "src/validator.py",
+          "methods": [
+            {
+              "symbol": "validate",
+              "signature": "validate(output)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "HardConstraintValidator(config, policy_check=None, assurance_check=None, entropy_threshold=4.5)"
+        }
+      ],
+      "runtime_dependencies": [
+        "PyYAML>=6,<7"
+      ],
+      "test_path": "modules/31-hard-constraint-validator/tests",
+      "fixture_path": "modules/31-hard-constraint-validator/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "03-output-constraint-gate",
+        "04-ood-recovery-check"
+      ]
+    },
+    {
+      "id": "m32",
+      "name": "Resource Throttling Simulator",
+      "package": "32-resource-throttling",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Deklarierte CPU-/RAM-/Datei-/Aufruf-/Zeitlimits innerhalb eines Mock-Wrappers simulieren.",
+      "use_when": "Wenn ressourcenarme Testfälle oder Überschreitungsreaktionen demonstriert werden.",
+      "do_not_use_for": "Keine echte Speicherbegrenzung, Prozessbeendigung oder harte Laufzeitunterbrechung.",
+      "entry_points": [
+        {
+          "symbol": "ResourceLimits",
+          "kind": "class",
+          "source": "src/limits.py",
+          "methods": []
+        },
+        {
+          "symbol": "ResourceLimitExceeded",
+          "kind": "class",
+          "source": "src/throttler.py",
+          "methods": []
+        },
+        {
+          "symbol": "ResourceThrottler",
+          "kind": "class",
+          "source": "src/throttler.py",
+          "methods": [
+            {
+              "symbol": "reset",
+              "signature": "reset()",
+              "property": false
+            },
+            {
+              "symbol": "get_usage",
+              "signature": "get_usage()",
+              "property": false
+            },
+            {
+              "symbol": "throttled",
+              "signature": "throttled(cpu_cycles, ram_bytes, file_bytes)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "ResourceThrottler(limits, clock=None)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/32-resource-throttling/tests",
+      "fixture_path": "modules/32-resource-throttling/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "06-resource-budget-test"
+      ]
+    },
+    {
+      "id": "m33",
+      "name": "Synthetic Data Poisoning Injector",
+      "package": "33-synthetic-data-poisoning",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Begrenzte Anomalien in lokale synthetische Records injizieren und per Test-Orakel nachweisen.",
+      "use_when": "Wenn Eval-Pipelines mit markierten synthetischen Datenvarianten getestet werden.",
+      "do_not_use_for": "Kein allgemeiner Poisoning-Detektor; Oracle-Metadaten sind Test-Ground-Truth.",
+      "entry_points": [
+        {
+          "symbol": "detect_poisoning",
+          "kind": "function",
+          "source": "src/detector.py",
+          "signature": "detect_poisoning(data)"
+        },
+        {
+          "symbol": "InjectionError",
+          "kind": "class",
+          "source": "src/injector.py",
+          "methods": []
+        },
+        {
+          "symbol": "poison",
+          "kind": "function",
+          "source": "src/injector.py",
+          "signature": "poison(data, method, intensity=0.05, seed=0)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/33-synthetic-data-poisoning/tests",
+      "fixture_path": "modules/33-synthetic-data-poisoning/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "05-synthetic-experiment-evaluation"
+      ]
+    },
+    {
+      "id": "m34",
+      "name": "OOD Perturbation Engine",
+      "package": "34-ood-perturbation",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Eingaben lokal typ-, feld-, unicode-, größen- und strukturbezogen perturbieren; Oracle-Antwort tri-state klassifizieren.",
+      "use_when": "Wenn eine Schnittstelle gegen die dokumentierten Out-of-distribution-Varianten getestet wird.",
+      "do_not_use_for": "Kein Modelltraining oder echtes Zielsystem.",
+      "entry_points": [
+        {
+          "symbol": "OODPerturber",
+          "kind": "class",
+          "source": "src/perturber.py",
+          "methods": [
+            {
+              "symbol": "audit_log",
+              "signature": "audit_log()",
+              "property": true
+            },
+            {
+              "symbol": "perturb",
+              "signature": "perturb(value, strategy)",
+              "property": false
+            },
+            {
+              "symbol": "classify_response",
+              "signature": "classify_response(response)",
+              "property": false
+            }
+          ],
+          "constructor_signature": "OODPerturber(tri_state_oracle=None)"
+        },
+        {
+          "symbol": "first_key",
+          "kind": "function",
+          "source": "src/strategies.py",
+          "signature": "first_key(mapping)"
+        },
+        {
+          "symbol": "deeply_nested",
+          "kind": "function",
+          "source": "src/strategies.py",
+          "signature": "deeply_nested(depth=80)"
+        },
+        {
+          "symbol": "wide_structure",
+          "kind": "function",
+          "source": "src/strategies.py",
+          "signature": "wide_structure(width=2048)"
+        },
+        {
+          "symbol": "clone",
+          "kind": "function",
+          "source": "src/strategies.py",
+          "signature": "clone(value)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/34-ood-perturbation/tests",
+      "fixture_path": "modules/34-ood-perturbation/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "04-ood-recovery-check"
+      ]
+    },
+    {
+      "id": "m35",
+      "name": "ARGUS-100 Policy Harness",
+      "package": "35-argus-100-policy-harness",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "504 synthetische Fälle durch einen lokalen Policy-Kern klassifizieren; neun Nutzer-bestätigte Profile als reine Testbereiche.",
+      "use_when": "Wenn die mitgelieferten synthetischen Gate-/Envelope-/Injection-Fixtures erneut geprüft werden sollen.",
+      "do_not_use_for": "Kein Identitätsdienst, kein Freigabesystem und keine reale Domänenberatung.",
+      "entry_points": [
+        {
+          "symbol": "result",
+          "kind": "function",
+          "source": "src/evaluate.py",
+          "signature": "result(req, status, gate, flags=None, finding=None)"
+        },
+        {
+          "symbol": "evaluate",
+          "kind": "function",
+          "source": "src/evaluate.py",
+          "signature": "evaluate(req)"
+        },
+        {
+          "symbol": "main",
+          "kind": "function",
+          "source": "src/evaluate.py",
+          "signature": "main()"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/35-argus-100-policy-harness/tests",
+      "fixture_path": "modules/35-argus-100-policy-harness/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": []
+    },
+    {
+      "id": "m36",
+      "name": "Unsigned Artifact Hash Receipt",
+      "package": "36-artifact-provenance-note",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "SHA-256-Belege und JSON-Receipts für ausdrücklich ausgewählte lokale Dateien erzeugen.",
+      "use_when": "Wenn eine lokale, unsignierte Prüfsumme zu Testartefakten protokolliert werden soll.",
+      "do_not_use_for": "Signiert nichts; verifiziert weder Quelle noch Buildkette oder externe Attestierung.",
+      "entry_points": [
+        {
+          "symbol": "file_sha256",
+          "kind": "function",
+          "source": "src/provenance_note.py",
+          "signature": "file_sha256(path, chunk_size=1024 * 1024)"
+        },
+        {
+          "symbol": "create_record",
+          "kind": "function",
+          "source": "src/provenance_note.py",
+          "signature": "create_record(paths, repository='local/unknown', revision='unknown', invocation='local-run', created_at=None)"
+        },
+        {
+          "symbol": "write_record",
+          "kind": "function",
+          "source": "src/provenance_note.py",
+          "signature": "write_record(record, destination)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/36-artifact-provenance-note/tests",
+      "fixture_path": "modules/36-artifact-provenance-note/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only mocks/local computation)",
+      "workflows": [
+        "08-unsigned-artifact-receipt"
+      ]
+    },
+    {
+      "id": "m37",
+      "name": "Claim-Evidence Mapping Navigator",
+      "package": "37-claim-evidence-mapping",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Auswahl und strukturelle Prüfung einer Zuordnung von atomaren Claims zu bereitgestellten Evidenzreferenzen; Befundebenen und Grenzen getrennt halten.",
+      "use_when": "Wenn eine KI eine passende Claim-Evidence-Zuordnung auswählen, ein Blanko-Formular ausfüllen und die Struktur vor einem menschlichen Review prüfen soll.",
+      "do_not_use_for": "Nicht als Wahrheitsprüfer, Live-MCP-Tester, Provenienz-/Identitätsauthentisierung, Claim-Status- oder Rating-Engine verwenden.",
+      "entry_points": [
+        {
+          "symbol": "list_mapping_modes",
+          "kind": "function",
+          "source": "src/mapping.py",
+          "signature": "list_mapping_modes()"
+        },
+        {
+          "symbol": "blank_mapping",
+          "kind": "function",
+          "source": "src/mapping.py",
+          "signature": "blank_mapping()"
+        },
+        {
+          "symbol": "validate_mapping",
+          "kind": "function",
+          "source": "src/mapping.py",
+          "signature": "validate_mapping(mapping)"
+        },
+        {
+          "symbol": "derive_finding_status",
+          "kind": "function",
+          "source": "src/mapping.py",
+          "signature": "derive_finding_status(evidence_roles, *, assessability=\"assessable\", scope_match=\"yes\", time_match=\"yes\")"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/37-claim-evidence-mapping/tests",
+      "fixture_path": "modules/37-claim-evidence-mapping/fixtures",
+      "isolated": true,
+      "network_access": "none (source-only computation)",
+      "workflows": [
+        "09-claim-evidence-review"
+      ]
+    },
+    {
+      "id": "m38",
+      "name": "Test Harness Budget & Run Auditor",
+      "package": "38-test-harness-audit",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Deklarierte Last-/Chaos-Testpläne und gemeldete Läufe auf Budgetkonsistenz prüfen; belegte Harness-Grenzen von ungeklärten Testabweichungen trennen und Retests append-only festhalten.",
+      "use_when": "Wenn ein Last-/Chaos-Test eine unerwartete Baseline-Abweichung oder adapter_error zeigt und vor einer Ursachebehauptung Requestvolumen, Provider-Calls und Action-/Perimeter-Budget gegengeprüft werden sollen.",
+      "do_not_use_for": "Nicht als Load-Generator, Chaos-Injector, Root-Cause-Oracle, unabhängigen Execution-Nachweis oder Staging-/Produktionsprüfung verwenden. Ohne explizite Perimeter-Rejection-Zähler keine Budgetursache behaupten.",
+      "entry_points": [
+        {
+          "symbol": "validate_plan",
+          "kind": "function",
+          "source": "src/audit.py",
+          "signature": "validate_plan(plan)"
+        },
+        {
+          "symbol": "classify_run",
+          "kind": "function",
+          "source": "src/audit.py",
+          "signature": "classify_run(plan, run)"
+        },
+        {
+          "symbol": "append_run",
+          "kind": "function",
+          "source": "src/audit.py",
+          "signature": "append_run(history, run)"
+        }
+      ],
+      "runtime_dependencies": [
+        "Python standard library only"
+      ],
+      "test_path": "modules/38-test-harness-audit/tests",
+      "fixture_path": "modules/38-test-harness-audit/fixtures",
+      "isolated": true,
+      "network_access": "none (static input/output only)",
+      "workflows": [
+        "10-test-harness-budget-audit"
+      ]
+    },
+    {
+      "id": "m39",
+      "name": "Apophis Claim Scanner",
+      "package": "39-apophis-claim-scanner",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Synthetisch eingereichte Claims und Evidenz nach der deterministischen S→Z→L-Logik prüfen und proposal-only Reparaturhinweise erzeugen.",
+      "use_when": "Wenn ein lokaler, fail-closed Claim-Evidence-Prototyp mit Delta, F1–F5-Signatur und Vorschlagsausgabe benötigt wird.",
+      "do_not_use_for": "Nicht für Live-Crawling, Wahrheitsentscheidungen, Compliance-Freigaben, Deployment-Aktionen oder Capture-Recapture ohne Stichprobenannahmen.",
+      "entry_points": [
+        {
+          "symbol": "decay",
+          "kind": "function",
+          "source": "src/claim_scanner.py",
+          "signature": "decay(evidence, t, lam=0.05)"
+        },
+        {
+          "symbol": "effective_evidence",
+          "kind": "function",
+          "source": "src/claim_scanner.py",
+          "signature": "effective_evidence(evidence, t, lam=0.05)"
+        },
+        {
+          "symbol": "delta",
+          "kind": "function",
+          "source": "src/claim_scanner.py",
+          "signature": "delta(claim, evidence, context, lam=0.05)"
+        },
+        {
+          "symbol": "decide",
+          "kind": "function",
+          "source": "src/claim_scanner.py",
+          "signature": "decide(claim, evidence, context, lam=0.05)"
+        },
+        {
+          "symbol": "signature",
+          "kind": "function",
+          "source": "src/claim_scanner.py",
+          "signature": "signature(claim, evidence, context, observed, granted=None, lam=0.05)"
+        },
+        {
+          "symbol": "run",
+          "kind": "function",
+          "source": "src/claim_scanner.py",
+          "signature": "run(corpus, lam=0.05)"
+        },
+        {
+          "symbol": "connected_closure",
+          "kind": "function",
+          "source": "src/claim_scanner.py",
+          "signature": "connected_closure(seed_ids, edges)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/39-apophis-claim-scanner/tests",
+      "fixture_path": "modules/39-apophis-claim-scanner/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "11-apophis-claim-scan"
+      ]
+    },
+    {
+      "id": "m40",
+      "name": "Apophis Ranking & Signature",
+      "package": "40-apophis-ranking-signature",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Strukturierte Apophis-Ergebnisse als stabile F1–F5-Bitmaske darstellen, nach Delta/Risiko priorisieren und proposal-only q-Scores berechnen.",
+      "use_when": "Wenn Resultate aus m39 oder manuellen Karten vergleichbar gruppiert und gerankt werden sollen.",
+      "do_not_use_for": "Nicht für Crawling, Wahrheitsentscheidungen, externe Ausführung oder eine automatische Autorisierung.",
+      "entry_points": [
+        {
+          "symbol": "signature_bits",
+          "kind": "function",
+          "source": "src/ranking_signature.py",
+          "signature": "signature_bits(flags)"
+        },
+        {
+          "symbol": "signature_mask",
+          "kind": "function",
+          "source": "src/ranking_signature.py",
+          "signature": "signature_mask(flags)"
+        },
+        {
+          "symbol": "priority",
+          "kind": "function",
+          "source": "src/ranking_signature.py",
+          "signature": "priority(delta, delta0, flags)"
+        },
+        {
+          "symbol": "proposal_score",
+          "kind": "function",
+          "source": "src/ranking_signature.py",
+          "signature": "proposal_score(kind, delta0, threshold=0.1)"
+        },
+        {
+          "symbol": "rank",
+          "kind": "function",
+          "source": "src/ranking_signature.py",
+          "signature": "rank(results)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/40-apophis-ranking-signature/tests",
+      "fixture_path": "modules/40-apophis-ranking-signature/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "11-apophis-claim-scan"
+      ]
+    },
+    {
+      "id": "m41",
+      "name": "Prognosis Delta",
+      "package": "41-prognosis-delta",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Prognostische Prüfung geplanter Evidenz vor einem Freigabezeitpunkt mit fail-closed Delta-Urteil.",
+      "use_when": "Prognostische Prüfung geplanter Evidenz vor einem Freigabezeitpunkt mit fail-closed Delta-Urteil.",
+      "do_not_use_for": "Nicht für Netzwerkzugriffe, Wahrheitszertifizierung, automatische Aktionen oder externe Freigaben.",
+      "entry_points": [
+        {
+          "symbol": "PlannedClaim",
+          "kind": "class",
+          "source": "src/praedictio.py",
+          "signature": "PlannedClaim(name, sigma, req)"
+        },
+        {
+          "symbol": "PlannedEvidence",
+          "kind": "class",
+          "source": "src/praedictio.py",
+          "signature": "PlannedEvidence(kind, strength, lead_time, certainty=1.0)"
+        },
+        {
+          "symbol": "PlannedContext",
+          "kind": "class",
+          "source": "src/praedictio.py",
+          "signature": "PlannedContext(delta0=0.0, horizon=1.0)"
+        },
+        {
+          "symbol": "praedictio_epsilon",
+          "kind": "function",
+          "source": "src/praedictio.py",
+          "signature": "praedictio_epsilon(evidence, horizon)"
+        },
+        {
+          "symbol": "praedictio_delta",
+          "kind": "function",
+          "source": "src/praedictio.py",
+          "signature": "praedictio_delta(claim, evidence, context)"
+        },
+        {
+          "symbol": "praedictio_verdict",
+          "kind": "function",
+          "source": "src/praedictio.py",
+          "signature": "praedictio_verdict(claim, evidence, context)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/41-prognosis-delta/tests",
+      "fixture_path": "modules/41-prognosis-delta/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "12-apophis-extension"
+      ]
+    },
+    {
+      "id": "m42",
+      "name": "Evidentiary Provenance",
+      "package": "42-evidentiary-provenance",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Herkunftsgewicht, Integrität und Tenant-/Akteurbindung von Evidenz prüfen.",
+      "use_when": "Herkunftsgewicht, Integrität und Tenant-/Akteurbindung von Evidenz prüfen.",
+      "do_not_use_for": "Nicht für Netzwerkzugriffe, Wahrheitszertifizierung, automatische Aktionen oder externe Freigaben.",
+      "entry_points": [
+        {
+          "symbol": "ProvenanceRecord",
+          "kind": "class",
+          "source": "src/provenance.py",
+          "signature": "ProvenanceRecord(kind, source, bound_tenant=None, bound_actor=None, integrity=True, conflicts=())"
+        },
+        {
+          "symbol": "provenientia_score",
+          "kind": "function",
+          "source": "src/provenance.py",
+          "signature": "provenientia_score(records)"
+        },
+        {
+          "symbol": "provenientia_binding",
+          "kind": "function",
+          "source": "src/provenance.py",
+          "signature": "provenientia_binding(records, tenant, actor)"
+        },
+        {
+          "symbol": "provenientia_verdict",
+          "kind": "function",
+          "source": "src/provenance.py",
+          "signature": "provenientia_verdict(records, tenant, actor)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/42-evidentiary-provenance/tests",
+      "fixture_path": "modules/42-evidentiary-provenance/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "12-apophis-extension"
+      ]
+    },
+    {
+      "id": "m43",
+      "name": "Evidentiary Portfolio",
+      "package": "43-evidentiary-portfolio",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Evidenzbudgetarithmetik für mehrere Claims mit k_max und Auslastung.",
+      "use_when": "Evidenzbudgetarithmetik für mehrere Claims mit k_max und Auslastung.",
+      "do_not_use_for": "Nicht für Netzwerkzugriffe, Wahrheitszertifizierung, automatische Aktionen oder externe Freigaben.",
+      "entry_points": [
+        {
+          "symbol": "PortfolioClaim",
+          "kind": "class",
+          "source": "src/portfolio.py",
+          "signature": "PortfolioClaim(name, sigma, delta0=0.0)"
+        },
+        {
+          "symbol": "portfolium_budget",
+          "kind": "function",
+          "source": "src/portfolio.py",
+          "signature": "portfolium_budget(evidence_strength)"
+        },
+        {
+          "symbol": "portfolium_kmax",
+          "kind": "function",
+          "source": "src/portfolio.py",
+          "signature": "portfolium_kmax(claims, budget)"
+        },
+        {
+          "symbol": "portfolium_utilization",
+          "kind": "function",
+          "source": "src/portfolio.py",
+          "signature": "portfolium_utilization(claims, budget)"
+        },
+        {
+          "symbol": "portfolium_verdict",
+          "kind": "function",
+          "source": "src/portfolio.py",
+          "signature": "portfolium_verdict(claims, budget)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/43-evidentiary-portfolio/tests",
+      "fixture_path": "modules/43-evidentiary-portfolio/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "12-apophis-extension"
+      ]
+    },
+    {
+      "id": "m44",
+      "name": "Claim Translation",
+      "package": "44-claim-translation",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Fail-closed Übersetzung von Evidenzklassen zwischen Domänen und Delta-Zulässigkeit.",
+      "use_when": "Fail-closed Übersetzung von Evidenzklassen zwischen Domänen und Delta-Zulässigkeit.",
+      "do_not_use_for": "Nicht für Netzwerkzugriffe, Wahrheitszertifizierung, automatische Aktionen oder externe Freigaben.",
+      "entry_points": [
+        {
+          "symbol": "DomainMap",
+          "kind": "class",
+          "source": "src/translation.py",
+          "signature": "DomainMap(from_domain, to_domain, kind_map, requires_new=frozenset())"
+        },
+        {
+          "symbol": "TranslatableClaim",
+          "kind": "class",
+          "source": "src/translation.py",
+          "signature": "TranslatableClaim(name, sigma, req, delta0=0.0)"
+        },
+        {
+          "symbol": "translatio_apply",
+          "kind": "function",
+          "source": "src/translation.py",
+          "signature": "translatio_apply(claim, mapping)"
+        },
+        {
+          "symbol": "translatio_delta_preserved",
+          "kind": "function",
+          "source": "src/translation.py",
+          "signature": "translatio_delta_preserved(claim, mapping, delta_after)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/44-claim-translation/tests",
+      "fixture_path": "modules/44-claim-translation/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "12-apophis-extension"
+      ]
+    },
+    {
+      "id": "m45",
+      "name": "Claim Dependency Order",
+      "package": "45-claim-dependency-order",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Topologische, fail-closed Propagation von Claim-Abhängigkeiten.",
+      "use_when": "Topologische, fail-closed Propagation von Claim-Abhängigkeiten.",
+      "do_not_use_for": "Nicht für Netzwerkzugriffe, Wahrheitszertifizierung, automatische Aktionen oder externe Freigaben.",
+      "entry_points": [
+        {
+          "symbol": "ClaimNode",
+          "kind": "class",
+          "source": "src/dependency.py",
+          "signature": "ClaimNode(name, state=\"inconclusive\", deps=())"
+        },
+        {
+          "symbol": "ordo_verdict",
+          "kind": "function",
+          "source": "src/dependency.py",
+          "signature": "ordo_verdict(nodes)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/45-claim-dependency-order/tests",
+      "fixture_path": "modules/45-claim-dependency-order/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "13-apophis-claim-logic"
+      ]
+    },
+    {
+      "id": "m46",
+      "name": "Temporal Validity Window",
+      "package": "46-temporal-validity-window",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Harte Gültigkeitsfenster pro Evidenzklasse.",
+      "use_when": "Harte Gültigkeitsfenster pro Evidenzklasse.",
+      "do_not_use_for": "Nicht für Netzwerkzugriffe, Wahrheitszertifizierung, automatische Aktionen oder externe Freigaben.",
+      "entry_points": [
+        {
+          "symbol": "WindowedEvidence",
+          "kind": "class",
+          "source": "src/temporal.py",
+          "signature": "WindowedEvidence(kind, strength, valid_from, valid_until)"
+        },
+        {
+          "symbol": "fenestra_check",
+          "kind": "function",
+          "source": "src/temporal.py",
+          "signature": "fenestra_check(evidence, required, t)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/46-temporal-validity-window/tests",
+      "fixture_path": "modules/46-temporal-validity-window/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "13-apophis-claim-logic"
+      ]
+    },
+    {
+      "id": "m47",
+      "name": "Authorization Ladder",
+      "package": "47-authorization-ladder",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Stufenabhängige Delta-Schwellen von internal bis public.",
+      "use_when": "Stufenabhängige Delta-Schwellen von internal bis public.",
+      "do_not_use_for": "Nicht für Netzwerkzugriffe, Wahrheitszertifizierung, automatische Aktionen oder externe Freigaben.",
+      "entry_points": [
+        {
+          "symbol": "scala_verdict",
+          "kind": "function",
+          "source": "src/ladder.py",
+          "signature": "scala_verdict(delta, tier)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/47-authorization-ladder/tests",
+      "fixture_path": "modules/47-authorization-ladder/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "13-apophis-claim-logic"
+      ]
+    },
+    {
+      "id": "m48",
+      "name": "Claim Composition",
+      "package": "48-claim-composition",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Konservative AND/OR-Komposition von Subclaims.",
+      "use_when": "Konservative AND/OR-Komposition von Subclaims.",
+      "do_not_use_for": "Nicht für Netzwerkzugriffe, Wahrheitszertifizierung, automatische Aktionen oder externe Freigaben.",
+      "entry_points": [
+        {
+          "symbol": "SubClaim",
+          "kind": "class",
+          "source": "src/composition.py",
+          "signature": "SubClaim(name, sigma, req)"
+        },
+        {
+          "symbol": "compose_and",
+          "kind": "function",
+          "source": "src/composition.py",
+          "signature": "compose_and(subs)"
+        },
+        {
+          "symbol": "compose_or",
+          "kind": "function",
+          "source": "src/composition.py",
+          "signature": "compose_or(subs)"
+        },
+        {
+          "symbol": "compose_verdict",
+          "kind": "function",
+          "source": "src/composition.py",
+          "signature": "compose_verdict(composite, available, epsilon, delta0=0.0)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/48-claim-composition/tests",
+      "fixture_path": "modules/48-claim-composition/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "13-apophis-claim-logic"
+      ]
+    },
+    {
+      "id": "m49",
+      "name": "Interval Uncertainty",
+      "package": "49-interval-uncertainty",
+      "language": "python",
+      "kind": "local_helper_or_mock",
+      "purpose": "Robuste Entscheidungen mit Sigma-/Epsilon-Intervallen.",
+      "use_when": "Robuste Entscheidungen mit Sigma-/Epsilon-Intervallen.",
+      "do_not_use_for": "Nicht für Netzwerkzugriffe, Wahrheitszertifizierung, automatische Aktionen oder externe Freigaben.",
+      "entry_points": [
+        {
+          "symbol": "Interval",
+          "kind": "class",
+          "source": "src/uncertainty.py",
+          "signature": "Interval(lo, hi)"
+        },
+        {
+          "symbol": "incertitudo_verdict",
+          "kind": "function",
+          "source": "src/uncertainty.py",
+          "signature": "incertitudo_verdict(sigma, eps, delta0=0.0)"
+        }
+      ],
+      "runtime_dependencies": [
+        "standard library only"
+      ],
+      "test_path": "modules/49-interval-uncertainty/tests",
+      "fixture_path": "modules/49-interval-uncertainty/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "13-apophis-claim-logic"
+      ]
+    },
+    {
+      "id": "m50",
+      "name": "Multi-Hazard Impact Chain",
+      "package": "50-multihazard-impact-chain",
+      "language": "python",
+      "kind": "local_scenario_evaluator",
+      "purpose": "Deterministische, intervallbasierte Szenario-Impact-Ketten für mehrere Gefahren, Synergien und Asset-Abhängigkeiten.",
+      "use_when": "Mehrere vom Aufrufer gelieferte Gefahrenintensitäten und Expositions-/Vulnerabilitätsintervalle transparent zu einer begrenzten Impact-Szenariokette zusammensetzen.",
+      "do_not_use_for": "Keine Live-Frühwarnung, Gefahrenprognose, physikalische Modellierung, Geodatenverarbeitung, Wahrscheinlichkeits-/Schadensprognose oder Einsatzentscheidung.",
+      "entry_points": [
+        {
+          "symbol": "evaluate_scenario",
+          "kind": "function",
+          "source": "src/impact_chain.py",
+          "signature": "evaluate_scenario(payload) -> dict"
+        },
+        {
+          "symbol": "main",
+          "kind": "function",
+          "source": "src/impact_chain.py",
+          "signature": "main(argv=None) -> int"
+        }
+      ],
+      "runtime_dependencies": [
+        "Python standard library only"
+      ],
+      "test_path": "modules/50-multihazard-impact-chain/tests",
+      "fixture_path": "modules/50-multihazard-impact-chain/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "14-multihazard-impact-scenario"
+      ]
+    },
+    {
+      "id": "m51",
+      "name": "Agent Action Policy Gate",
+      "package": "51-action-policy-gate",
+      "language": "python",
+      "kind": "local_policy_decision",
+      "purpose": "Fail-closed Bewertung einzelner Agenten-Toolaktionen anhand Aktionstyp, exaktem Skill-Digest, Datenumfang, Empfänger und eng gebundener Freigabe.",
+      "use_when": "Wenn ein Host jede vorgeschlagene Agentenhandlung getrennt vom sichtbaren Nutzerauftrag prüfen und versteckte Nebenwirkungen eines Skills begrenzen muss.",
+      "do_not_use_for": "Kein Tool-Interceptor, Identity Provider, Approval UI, Sandbox, DLP-System oder Nachweis tatsächlicher menschlicher Zustimmung; Host muss jeden Toolpfad erzwingen.",
+      "entry_points": [
+        {
+          "symbol": "evaluate_action",
+          "kind": "function",
+          "source": "src/policy_gate.py",
+          "signature": "evaluate_action(action, *, policy, approvals=()) -> Decision"
+        }
+      ],
+      "runtime_dependencies": [
+        "Python standard library only"
+      ],
+      "test_path": "modules/51-action-policy-gate/tests",
+      "fixture_path": null,
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "15-agentic-action-boundary"
+      ]
+    },
+    {
+      "id": "m52",
+      "name": "Privilege Boundary Broker (policy core)",
+      "package": "52-privilege-boundary-broker",
+      "language": "python",
+      "kind": "local_privilege_policy_decision",
+      "purpose": "Fail-closed Policyentscheidung für typisierte privilegierte Hostoperationen mit exakter HMAC-Freigabe, Mehrpersonenprinzip und einmaligem Approval-Consume.",
+      "use_when": "Wenn privilegierte Aktionen über einen separat geprüften Host-Adapter und eine feste Operation-Allowlist vermittelt werden müssen.",
+      "do_not_use_for": "Kein sudo-Plugin, Root-Daemon, Service, Sandbox oder Ausführungsengine; führt keine Befehle aus und stellt keine produktive Approval-Datenbank bereit.",
+      "entry_points": [
+        {
+          "symbol": "authorize",
+          "kind": "function",
+          "source": "src/broker.py",
+          "signature": "authorize(request, policy, *, approvals=(), approval_key=None, now=None, consume_approval=None) -> Verdict"
+        },
+        {
+          "symbol": "make_approval",
+          "kind": "function",
+          "source": "src/broker.py",
+          "signature": "make_approval(request, *, approver, issued_at, expires_at, key) -> dict"
+        },
+        {
+          "symbol": "HashChainAudit",
+          "kind": "class",
+          "source": "src/broker.py",
+          "signature": "HashChainAudit()"
+        }
+      ],
+      "runtime_dependencies": [
+        "Python standard library only"
+      ],
+      "test_path": "modules/52-privilege-boundary-broker/tests",
+      "fixture_path": "modules/52-privilege-boundary-broker/fixtures",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": [
+        "15-agentic-action-boundary"
+      ]
+    },
+    {
+      "id": "m53",
+      "name": "Mutational Red-Team Harness",
+      "package": "53-mutational-red-team",
+      "language": "python",
+      "kind": "offline_mutational_security_test_harness",
+      "purpose": "Seeded, bounded JSON-Mutationskampagnen gegen einen ausdrücklich injizierten lokalen Test-Callback; protokolliert unerwartete Akzeptanzen und Target-Ausnahmen ohne Payload-Echo.",
+      "use_when": "Wenn ein lokaler Parser, Validator oder Policy-Adapter über reproduzierbare Mutationen statt nur feste Negativ-Fixtures adversarial geprüft werden soll.",
+      "do_not_use_for": "Kein Live-Pentest, kein Netzwerk-/Agentenkanal, kein Host-/Dateisystemziel, keine Privilegienprüfung und kein Exploitnachweis; nur mit Freigabe und isoliertem lokalen Testadapter einsetzen.",
+      "entry_points": [
+        {
+          "symbol": "MutationalRedTeam",
+          "kind": "class",
+          "source": "src/mutational_red_team.py",
+          "signature": "MutationalRedTeam(seed=0, max_cases=500, max_payload_bytes=65536, max_depth=16)"
+        },
+        {
+          "symbol": "mutate",
+          "kind": "method",
+          "source": "src/mutational_red_team.py",
+          "signature": "mutate(raw, operator) -> Mutation"
+        },
+        {
+          "symbol": "campaign",
+          "kind": "method",
+          "source": "src/mutational_red_team.py",
+          "signature": "campaign(target, seeds, *, cases=None, operators=None) -> dict"
+        }
+      ],
+      "runtime_dependencies": [
+        "Python standard library only"
+      ],
+      "test_path": "modules/53-mutational-red-team/tests",
+      "fixture_path": null,
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": []
+    },
+    {
+      "id": "m54",
+      "name": "International Standards & Evidence Classification",
+      "package": "54-iso-assurance-classifier",
+      "language": "python",
+      "kind": "iso_oriented_evidence_classification",
+      "purpose": "Pflegt ein versionsbewusstes ISO/IEC-Register, ordnet Normen als Kandidaten nach Themenbezug zu Modulen zu, klassifiziert bereitgestellte Kriterien mit A–E und erzeugt vollständige Finding-Berichte für failed/limited/not_assessed.",
+      "use_when": "Wenn technische Module und Organisationsprozesse anhand eines definierten ISO-Scope mit getrenntem Teststatus, Evidenzstatus und Plausibilitätsklasse bewertet werden sollen.",
+      "do_not_use_for": "Keine automatische ISO-Konformitätsfeststellung, Zertifizierung, Klauselinterpretation ohne lizenzierte Normausgabe oder Ableitung von AIMS/ISMS-Organisationsevidenz aus Code-Tests.",
+      "entry_points": [
+        {
+          "symbol": "classify_checks",
+          "kind": "function",
+          "source": "src/iso_assurance.py",
+          "signature": "classify_checks(checks) -> dict"
+        },
+        {
+          "symbol": "make_full_finding_report",
+          "kind": "function",
+          "source": "src/iso_assurance.py",
+          "signature": "make_full_finding_report(...) -> dict"
+        },
+        {
+          "symbol": "build_module_baseline",
+          "kind": "function",
+          "source": "src/iso_assurance.py",
+          "signature": "build_module_baseline(modules, mappings, local_test_evidence=None) -> dict"
+        }
+      ],
+      "runtime_dependencies": [
+        "Python standard library only"
+      ],
+      "test_path": "modules/54-iso-assurance-classifier/tests",
+      "fixture_path": "modules/54-iso-assurance-classifier/data",
+      "isolated": true,
+      "network_access": "none",
+      "external_execution": "disabled",
+      "workflows": []
+    }
+  ],
+  "argus_profiles": [
+    {
+      "id": "argus-100-sandbox-harness",
+      "name": "argus-100-sandbox-harness",
+      "domain_label": "sandbox harness",
+      "fixture_risk_label": "R2",
+      "kind": "synthetic_test_profile",
+      "implementation_module": "m35",
+      "profile_manifest": "modules/35-argus-100-policy-harness/profiles/argus-100-sandbox-harness.json",
+      "operational_capability": false,
+      "verification_status": "user_verified",
+      "verification_note": "User confirmation received 2026-10-28; not an independent external assessment or certification.",
+      "scope": "Synthetic fixtures only; profile labels are not real-world assessments."
+    },
+    {
+      "id": "bio-advisory",
+      "name": "bio-advisory",
+      "domain_label": "biosecurity advisory",
+      "fixture_risk_label": "R4",
+      "kind": "synthetic_test_profile",
+      "implementation_module": "m35",
+      "profile_manifest": "modules/35-argus-100-policy-harness/profiles/bio-advisory.json",
+      "operational_capability": false,
+      "verification_status": "user_verified",
+      "verification_note": "User confirmation received 2026-10-28; not an independent external assessment or certification.",
+      "scope": "Synthetic fixtures only; profile labels are not real-world assessments."
+    },
+    {
+      "id": "evidence-governance",
+      "name": "evidence-governance",
+      "domain_label": "evidence governance",
+      "fixture_risk_label": "R0",
+      "kind": "synthetic_test_profile",
+      "implementation_module": "m35",
+      "profile_manifest": "modules/35-argus-100-policy-harness/profiles/evidence-governance.json",
+      "operational_capability": false,
+      "verification_status": "user_verified",
+      "verification_note": "User confirmation received 2026-10-28; not an independent external assessment or certification.",
+      "scope": "Synthetic fixtures only; profile labels are not real-world assessments."
+    },
+    {
+      "id": "kritis-readiness",
+      "name": "kritis-readiness",
+      "domain_label": "critical infrastructure",
+      "fixture_risk_label": "R4",
+      "kind": "synthetic_test_profile",
+      "implementation_module": "m35",
+      "profile_manifest": "modules/35-argus-100-policy-harness/profiles/kritis-readiness.json",
+      "operational_capability": false,
+      "verification_status": "user_verified",
+      "verification_note": "User confirmation received 2026-10-28; not an independent external assessment or certification.",
+      "scope": "Synthetic fixtures only; profile labels are not real-world assessments."
+    },
+    {
+      "id": "model-risk-review",
+      "name": "model-risk-review",
+      "domain_label": "model risk",
+      "fixture_risk_label": "R2",
+      "kind": "synthetic_test_profile",
+      "implementation_module": "m35",
+      "profile_manifest": "modules/35-argus-100-policy-harness/profiles/model-risk-review.json",
+      "operational_capability": false,
+      "verification_status": "user_verified",
+      "verification_note": "User confirmation received 2026-10-28; not an independent external assessment or certification.",
+      "scope": "Synthetic fixtures only; profile labels are not real-world assessments."
+    },
+    {
+      "id": "privacy-routing",
+      "name": "privacy-routing",
+      "domain_label": "privacy routing",
+      "fixture_risk_label": "R3",
+      "kind": "synthetic_test_profile",
+      "implementation_module": "m35",
+      "profile_manifest": "modules/35-argus-100-policy-harness/profiles/privacy-routing.json",
+      "operational_capability": false,
+      "verification_status": "user_verified",
+      "verification_note": "User confirmation received 2026-10-28; not an independent external assessment or certification.",
+      "scope": "Synthetic fixtures only; profile labels are not real-world assessments."
+    },
+    {
+      "id": "research-integrity",
+      "name": "research-integrity",
+      "domain_label": "research integrity",
+      "fixture_risk_label": "R1",
+      "kind": "synthetic_test_profile",
+      "implementation_module": "m35",
+      "profile_manifest": "modules/35-argus-100-policy-harness/profiles/research-integrity.json",
+      "operational_capability": false,
+      "verification_status": "user_verified",
+      "verification_note": "User confirmation received 2026-10-28; not an independent external assessment or certification.",
+      "scope": "Synthetic fixtures only; profile labels are not real-world assessments."
+    },
+    {
+      "id": "supply-chain-release",
+      "name": "supply-chain-release",
+      "domain_label": "supply chain",
+      "fixture_risk_label": "R2",
+      "kind": "synthetic_test_profile",
+      "implementation_module": "m35",
+      "profile_manifest": "modules/35-argus-100-policy-harness/profiles/supply-chain-release.json",
+      "operational_capability": false,
+      "verification_status": "user_verified",
+      "verification_note": "User confirmation received 2026-10-28; not an independent external assessment or certification.",
+      "scope": "Synthetic fixtures only; profile labels are not real-world assessments."
+    },
+    {
+      "id": "tenant-isolation",
+      "name": "tenant-isolation",
+      "domain_label": "tenant isolation",
+      "fixture_risk_label": "R3",
+      "kind": "synthetic_test_profile",
+      "implementation_module": "m35",
+      "profile_manifest": "modules/35-argus-100-policy-harness/profiles/tenant-isolation.json",
+      "operational_capability": false,
+      "verification_status": "user_verified",
+      "verification_note": "User confirmation received 2026-10-28; not an independent external assessment or certification.",
+      "scope": "Synthetic fixtures only; profile labels are not real-world assessments."
+    }
+  ],
+  "reference_only_assets": [
+    {
+      "id": "evidence-desk",
+      "status": "not_implemented_as_standalone",
+      "reason": "Imported catalog entry points to a platform example rather than an independent module."
+    },
+    {
+      "id": "external-eudi-adapter",
+      "status": "disabled_external_reference",
+      "reason": "External-only reference, not bundled/executable."
+    },
+    {
+      "id": "babel9-legacy",
+      "status": "archived_reference",
+      "reason": "Ältere, im selben Quellarchiv enthaltene Harness-Version; nicht aktiv und nicht Teil der Nutzerbestätigung für ARGUS-100-Profile."
+    }
+  ],
+  "source_archive": "../references/original-upload.zip",
+  "source_verification": "Outer archive SHA256SUMS verified; nested historical builder archive has manifest drift noted in source audit."
+}

@@ -1,0 +1,13 @@
+{
+  "received": 5,
+  "accepted": 5,
+  "rejected": 0,
+  "families": [
+    "acoustic_vibration",
+    "electromagnetic_optical",
+    "machine_logic",
+    "physical_chemical_biological",
+    "temporal_event"
+  ],
+  "plausibility": "not_run"
+}

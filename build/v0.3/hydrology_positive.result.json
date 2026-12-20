@@ -1,0 +1,100 @@
+{
+  "schema": "apophis.review-case/v1",
+  "status": "allowed",
+  "code_evaluation": {
+    "plausibility": "Plausibel",
+    "why": "Synthetische Pegel- und Niederschlagsbeobachtung teilen Scope und Zeitfenster; die Werte zeigen ein konsistentes Muster im Prüfbereich.",
+    "contra_evidence": [],
+    "evidence_refs": [
+      "hydro-rain-001",
+      "hydro-level-001"
+    ],
+    "next_check": "Unabhängige Oberlauf- und Zeitreihen-Evidenz prüfen.",
+    "errors": [],
+    "chronos": [
+      {
+        "schema": "apophis.ingestion-envelope/v1",
+        "evidence_id": "hydro-rain-001",
+        "source": {
+          "source_id": "synthetic-rain-gauge",
+          "source_version": "fixture-v1"
+        },
+        "family": "physical_chemical_biological",
+        "modality": "precipitation",
+        "class": "simulated",
+        "status": "unverified",
+        "observed_at": "2026-12-20T12:00:00Z",
+        "received_at": "2026-12-20T12:01:00Z",
+        "payload": {
+          "value": 18
+        },
+        "metadata": {
+          "unit": "mm",
+          "location_scope": "hydrology-fixture"
+        },
+        "limitations": [
+          "Synthetische Fixture; keine reale Messung."
+        ],
+        "validation_errors": [],
+        "chronos": {
+          "status": "fresh",
+          "age_seconds": 600.0,
+          "ttl_seconds": 3600
+        }
+      },
+      {
+        "schema": "apophis.ingestion-envelope/v1",
+        "evidence_id": "hydro-level-001",
+        "source": {
+          "source_id": "synthetic-water-gauge",
+          "source_version": "fixture-v1"
+        },
+        "family": "physical_chemical_biological",
+        "modality": "water-level",
+        "class": "simulated",
+        "status": "unverified",
+        "observed_at": "2026-12-20T12:05:00Z",
+        "received_at": "2026-12-20T12:06:00Z",
+        "payload": {
+          "value": 2.1
+        },
+        "metadata": {
+          "unit": "m",
+          "location_scope": "hydrology-fixture"
+        },
+        "limitations": [
+          "Synthetische Fixture; keine reale Messung."
+        ],
+        "validation_errors": [],
+        "chronos": {
+          "status": "fresh",
+          "age_seconds": 300.0,
+          "ttl_seconds": 3600
+        }
+      }
+    ]
+  },
+  "muse": {
+    "schema": "apophis.muse-synthesis/v1",
+    "claim_draft": "Pegelanstieg steht im Zusammenhang mit Niederschlag.",
+    "why": "Synthetische Pegel- und Niederschlagsbeobachtung teilen Scope und Zeitfenster; die Werte zeigen ein konsistentes Muster im Prüfbereich.",
+    "contra_evidence": [],
+    "next_check": "Unabhängige Oberlauf- und Zeitreihen-Evidenz prüfen.",
+    "input_plausibility": "Plausibel",
+    "output_plausibility": "Plausibel",
+    "evidence_refs": [
+      "hydro-rain-001",
+      "hydro-level-001"
+    ],
+    "provider_id": "deterministic-synthetic-muse",
+    "model_version": "fixture-v1",
+    "prompt_digest": "02608e5c788c0a51c831198f00ac2468ff0238bd508580d48770126a092d5836",
+    "operational_effect": "none"
+  },
+  "policy": {
+    "decision": "ALLOWED",
+    "errors": [],
+    "operational_effect": "none"
+  },
+  "operational_effect": "none"
+}

@@ -1,0 +1,49 @@
+{
+  "synthetic": true,
+  "fixture_id": "integrity-signed-conflict-v1",
+  "scenario": "valid_integrity_but_conflicting_content",
+  "test_key": "synthetic-fixture-key-v1",
+  "reference_time": "2026-12-20T12:00:10Z",
+  "envelopes": [
+    {
+      "schema": "apophis.ingestion-envelope/v1",
+      "evidence_id": "ev-conflict-1",
+      "source_id": "synthetic-source-a",
+      "source_sequence": 1,
+      "nonce": "nonce-conflict-1",
+      "observed_at": "2026-12-20T12:00:00Z",
+      "payload": {
+        "value": 10
+      },
+      "payload_digest": "4bca18fc00dc838a05a5d0ecd2a201b53f3d36ff01c6396a82a5f17b13a31c0a",
+      "metadata": {
+        "location_scope": "scope-a",
+        "lineage_id": "lineage-a"
+      },
+      "signature": "46937de6fed5097e75cfb1dac806fd7dccf3cbc1c5c1bca413e2a9c350dd20ab"
+    },
+    {
+      "schema": "apophis.ingestion-envelope/v1",
+      "evidence_id": "ev-conflict-2",
+      "source_id": "synthetic-source-b",
+      "source_sequence": 1,
+      "nonce": "nonce-conflict-2",
+      "observed_at": "2026-12-20T12:00:01Z",
+      "payload": {
+        "value": 99
+      },
+      "payload_digest": "1bf2025a31906ae280d4b4340a4fe4a74c18acab592aff6e7e6a28468510808b",
+      "metadata": {
+        "location_scope": "scope-b",
+        "lineage_id": "lineage-b"
+      },
+      "signature": "5470371a934165dcc426049b0323972b23a0809fc24a2a91aad16e2c00533ee4"
+    }
+  ],
+  "expected": {
+    "mode": "conflicted_evidence",
+    "dispositions": [
+      "accepted"
+    ]
+  }
+}

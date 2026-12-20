@@ -1,0 +1,582 @@
+{
+  "checkedAt": "2026-12-20T15:11:21.482Z",
+  "total": 29,
+  "retries": [
+    {
+      "id": "oepnv_rest",
+      "afterRetry": "unavailable",
+      "count": null
+    },
+    {
+      "id": "opensky",
+      "afterRetry": "unavailable",
+      "count": null
+    }
+  ],
+  "results": [
+    {
+      "id": "yahoo_dax",
+      "name": "DAX / TecDAX (Yahoo Chart)",
+      "cat": "Börse & Märkte",
+      "entity": "IndexPrice",
+      "sync": "poll-5m",
+      "auth": "none",
+      "status": "measured",
+      "count": 1,
+      "ms": 1744,
+      "via": "superFetch",
+      "bytes": 8798,
+      "lines": [
+        "DAX 25464.88 EUR (1.15%) · Europe/Berlin"
+      ],
+      "error": null,
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGDAXI?range=1d&interval=5m",
+      "at": "2026-12-20T15:10:21.327Z"
+    },
+    {
+      "id": "ecb_fx",
+      "name": "EZB Euro-Referenzkurse",
+      "cat": "Börse & Märkte",
+      "entity": "ExchangeRate",
+      "sync": "poll-1h",
+      "auth": "none",
+      "status": "measured",
+      "count": 29,
+      "ms": 212,
+      "via": "superFetch",
+      "bytes": 1546,
+      "lines": [
+        "1 EUR = 1.0704 USD",
+        "1 EUR = 0.9293 CHF",
+        "1 EUR = 0.83648 GBP"
+      ],
+      "error": null,
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+      "at": "2026-12-20T15:10:19.796Z"
+    },
+    {
+      "id": "coingecko",
+      "name": "CoinGecko BTC/ETH (EUR)",
+      "cat": "Börse & Märkte",
+      "entity": "CryptoPrice",
+      "sync": "poll-5m",
+      "auth": "none",
+      "status": "measured",
+      "count": 2,
+      "ms": 317,
+      "via": "direct",
+      "bytes": 52,
+      "lines": [
+        "bitcoin: 43323.00 EUR",
+        "ethereum: 1431.16 EUR"
+      ],
+      "error": null,
+      "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=eur",
+      "at": "2026-12-20T15:10:19.902Z"
+    },
+    {
+      "id": "openmeteo",
+      "name": "Open-Meteo Wetter (Wiesbaden)",
+      "cat": "Wetter & Umwelt",
+      "entity": "Weather",
+      "sync": "poll-15m",
+      "auth": "none",
+      "status": "measured",
+      "count": 1,
+      "ms": 207,
+      "via": "direct",
+      "bytes": 478,
+      "lines": [
+        "9.4 °C · Wind 5 km/h · Feuchte 88 % · 2026-12-20T16:00"
+      ],
+      "error": null,
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=50.082&longitude=8.242&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m&timezone=Europe%2FBerlin",
+      "at": "2026-12-20T15:10:19.794Z"
+    },
+    {
+      "id": "openmeteo_aq",
+      "name": "Open-Meteo Luftqualität (Wiesbaden)",
+      "cat": "Wetter & Umwelt",
+      "entity": "AirQuality",
+      "sync": "poll-1h",
+      "auth": "none",
+      "status": "measured",
+      "count": 1,
+      "ms": 204,
+      "via": "direct",
+      "bytes": 424,
+      "lines": [
+        "PM2.5 6.1 · PM10 8.7 · Ozon 27.0 · NO₂ 29.5 µg/m³"
+      ],
+      "error": null,
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=50.082&longitude=8.242&current=pm2_5,pm10,ozone,nitrogen_dioxide&timezone=Europe%2FBerlin",
+      "at": "2026-12-20T15:10:21.534Z"
+    },
+    {
+      "id": "dwd_warnings",
+      "name": "DWD Amtliche Warnungen (DE)",
+      "cat": "Wetter & Umwelt",
+      "entity": "Warning",
+      "sync": "poll-10m",
+      "auth": "none",
+      "status": "measured",
+      "count": 218,
+      "ms": 208,
+      "via": "direct",
+      "bytes": 90778,
+      "lines": [
+        "Amtliche WARNUNG vor GLÄTTE — Kreis Esslingen (BW)",
+        "Amtliche WARNUNG vor FROST — Kreis Esslingen (BW)",
+        "Amtliche WARNUNG vor GLÄTTE — Kreis Göppingen (BW)"
+      ],
+      "error": null,
+      "url": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
+      "at": "2026-12-20T15:10:21.539Z"
+    },
+    {
+      "id": "ec_strompreis",
+      "name": "Strompreis Day-Ahead DE-LU",
+      "cat": "Energie",
+      "entity": "ElectricityPrice",
+      "sync": "poll-15m",
+      "auth": "none",
+      "status": "measured",
+      "count": 1,
+      "ms": 1221,
+      "via": "superFetch",
+      "bytes": 642,
+      "lines": [
+        "Day-Ahead (aktueller 15-min-Wert): 215.99 EUR/MWh · 20.12.2026, 16:00:00"
+      ],
+      "error": null,
+      "url": "https://api.energy-charts.info/v2/price_current?bzn=DE-LU",
+      "at": "2026-12-20T15:10:22.553Z"
+    },
+    {
+      "id": "ec_public_power",
+      "name": "Stromerzeugung DE (öffentliche Nettokraftwerke)",
+      "cat": "Energie",
+      "entity": "Generation",
+      "sync": "poll-15m",
+      "auth": "none",
+      "status": "measured",
+      "count": 21,
+      "ms": 2455,
+      "via": "superFetch",
+      "bytes": 34928,
+      "lines": [
+        "Solar: 5195 MW (letzter Wert 2026-12-20T14:00:00+01:00) · 21 Reihen · Stand 2026-12-20T16:10:23+01:00"
+      ],
+      "error": null,
+      "url": "https://api.energy-charts.info/v2/public_power?country=de",
+      "at": "2026-12-20T15:10:23.788Z"
+    },
+    {
+      "id": "pegel_stations",
+      "name": "Pegelonline WSV — Messstationen (Bund)",
+      "cat": "Wasser & Pegel",
+      "entity": "Station",
+      "sync": "poll-1h",
+      "auth": "none",
+      "status": "measured",
+      "count": 788,
+      "ms": 474,
+      "via": "direct",
+      "bytes": 297523,
+      "lines": [
+        "788 Stationen",
+        "Bsp.: RAUNHEIM (MAIN, km 12.213) — 50.016, 8.448"
+      ],
+      "error": null,
+      "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations.json",
+      "at": "2026-12-20T15:10:24.265Z"
+    },
+    {
+      "id": "osm_overpass",
+      "name": "OSM Overpass — Ladestationen (Ausschnitt WI)",
+      "cat": "Mobilität & Verkehr",
+      "entity": "ChargingStation",
+      "sync": "live",
+      "auth": "none",
+      "status": "measured",
+      "count": 180,
+      "ms": 42339,
+      "via": "direct",
+      "bytes": 63464,
+      "lines": [
+        "ESWE Versorgung — 50.101, 8.264",
+        "ESWE — 50.060, 8.254",
+        "Mainova AG — 50.013, 8.350"
+      ],
+      "error": null,
+      "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnode%5B%22amenity%22%3D%22charging_station%22%5D(50.000%2C8.130%2C50.180%2C8.380)%3Bout%20body%20300%3B",
+      "at": "2026-12-20T15:11:06.131Z"
+    },
+    {
+      "id": "oepnv_rest",
+      "name": "transport.rest — DB/ÖPNV-Stationen",
+      "cat": "Mobilität & Verkehr",
+      "entity": "Station",
+      "sync": "live",
+      "auth": "none",
+      "status": "unavailable",
+      "count": null,
+      "ms": 1167,
+      "via": null,
+      "bytes": null,
+      "lines": [],
+      "error": "Error: Failed to fetch",
+      "url": null,
+      "at": "2026-12-20T15:11:20.101Z"
+    },
+    {
+      "id": "opensky",
+      "name": "OpenSky — Flugzeuge über DE (Ausschnitt)",
+      "cat": "Mobilität & Verkehr",
+      "entity": "Flight",
+      "sync": "live",
+      "auth": "none",
+      "status": "unavailable",
+      "count": null,
+      "ms": 1375,
+      "via": null,
+      "bytes": null,
+      "lines": [],
+      "error": "Error: Failed to fetch",
+      "url": null,
+      "at": "2026-12-20T15:11:21.480Z"
+    },
+    {
+      "id": "osm_tiles",
+      "name": "OSM-Kacheln Deutschland (FOSSGIS)",
+      "cat": "Mobilität & Verkehr",
+      "entity": "Basemap",
+      "sync": "live",
+      "auth": "none",
+      "status": "configured",
+      "count": null,
+      "ms": 0,
+      "via": "image-layer",
+      "bytes": null,
+      "lines": [
+        "Bild-Layer (kein Daten-Fetch) — Tile-URL-Template {z}/{x}/{y}"
+      ],
+      "error": null,
+      "url": "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
+      "at": "2026-12-20T15:11:06.133Z"
+    },
+    {
+      "id": "piveau_search",
+      "name": "Open Data WI — Piveau-Suche „lade“",
+      "cat": "Wiesbaden & GovData",
+      "entity": "Dataset",
+      "sync": "daily-snapshot",
+      "auth": "none",
+      "status": "measured",
+      "count": 1,
+      "ms": 568,
+      "via": "direct",
+      "bytes": 7116,
+      "lines": [
+        "1 Treffer (Metadaten: Titel/Lizenz/Distributionen)"
+      ],
+      "error": null,
+      "url": "https://opendata.cloud.wiesbaden.de/api/hub/search/search?filter=dataset&limit=5&q=lade",
+      "at": "2026-12-20T15:11:06.701Z"
+    },
+    {
+      "id": "wiesbaden_csv",
+      "name": "Open Data WI — Ladesäulen-CSV (BNetzA-Register)",
+      "cat": "Wiesbaden & GovData",
+      "entity": "ChargingStation",
+      "sync": "daily-snapshot",
+      "auth": "none",
+      "status": "measured",
+      "count": 745,
+      "ms": 977,
+      "via": "direct",
+      "bytes": 495455,
+      "lines": [
+        "745 Stationen (CSV-Zeilen, Semikolon) — maßgeblicher Store"
+      ],
+      "error": null,
+      "url": "https://opendata.cloud.wiesbaden.de/api/hub/store//data/696ad14eab5ad02500bdfaa1",
+      "at": "2026-12-20T15:11:07.112Z"
+    },
+    {
+      "id": "govdata_search",
+      "name": "GovData CKAN-Suche „ladesaeulen“",
+      "cat": "Wiesbaden & GovData",
+      "entity": "Dataset",
+      "sync": "daily-snapshot",
+      "auth": "none",
+      "status": "measured",
+      "count": 6,
+      "ms": 14,
+      "via": "direct",
+      "bytes": 86819,
+      "lines": [
+        "6 Treffer gesamt; Meerbusch: E-Ladesäulen · Grevenbroich: E-Ladesäulen"
+      ],
+      "error": null,
+      "url": "https://www.govdata.de/ckan/api/3/action/package_search?q=ladesaeulen&rows=10",
+      "at": "2026-12-20T15:11:06.150Z"
+    },
+    {
+      "id": "wms_emobil",
+      "name": "WMS Wiesbaden — E-Ladesäulen Bestand/Planung",
+      "cat": "Wiesbaden & GovData",
+      "entity": "ImageOverlay",
+      "sync": "live",
+      "auth": "none",
+      "status": "configured",
+      "count": null,
+      "ms": 0,
+      "via": "image-layer",
+      "bytes": null,
+      "lines": [
+        "Layer: ladesaeulen (Bestand) · ladesaeulen_planung — nur Bild, keine Koordinaten-Übernahme"
+      ],
+      "error": null,
+      "url": "https://geoportal.wiesbaden.de/cgi-bin/mapserv.fcgi?map=d%3A%2Fopenwimap%2Fumn%2Fmap%2Fobjekte%2Fe-mobil.map",
+      "at": "2026-12-20T15:11:07.114Z"
+    },
+    {
+      "id": "wms_bezirke",
+      "name": "WMS Wiesbaden — Ortsbezirke",
+      "cat": "Wiesbaden & GovData",
+      "entity": "ImageOverlay",
+      "sync": "live",
+      "auth": "none",
+      "status": "configured",
+      "count": null,
+      "ms": 0,
+      "via": "image-layer",
+      "bytes": null,
+      "lines": [
+        "Layer: wms_ortsbezirke — nur Bild"
+      ],
+      "error": null,
+      "url": "https://geoportal.wiesbaden.de/cgi-bin/mapserv.fcgi?map=d%3A%2Fopenwimap%2Fumn%2Fmap%2Fgrundlagen%2Fortsbezirke.map",
+      "at": "2026-12-20T15:11:07.115Z"
+    },
+    {
+      "id": "commune_0",
+      "name": "Kommunen-GeoJSON — Meerbusch",
+      "cat": "Wiesbaden & GovData",
+      "entity": "ChargingStation",
+      "sync": "daily-snapshot",
+      "auth": "none",
+      "status": "measured",
+      "count": 40,
+      "ms": 1788,
+      "via": "direct",
+      "bytes": 29807,
+      "lines": [
+        "40 Stationen mit echten Koordinaten"
+      ],
+      "error": null,
+      "url": "https://opendata.rhein-kreis-neuss.de/api/v2/catalog/datasets/meerbusch-e-ladesaeulen0/exports/geojson",
+      "at": "2026-12-20T15:11:08.903Z"
+    },
+    {
+      "id": "commune_1",
+      "name": "Kommunen-GeoJSON — Grevenbroich",
+      "cat": "Wiesbaden & GovData",
+      "entity": "ChargingStation",
+      "sync": "daily-snapshot",
+      "auth": "none",
+      "status": "measured",
+      "count": 46,
+      "ms": 3137,
+      "via": "direct",
+      "bytes": 34949,
+      "lines": [
+        "46 Stationen mit echten Koordinaten"
+      ],
+      "error": null,
+      "url": "https://opendata.rhein-kreis-neuss.de/api/v2/catalog/datasets/grevenbroich-e-ladesaeulen/exports/geojson",
+      "at": "2026-12-20T15:11:10.254Z"
+    },
+    {
+      "id": "usgs_quakes",
+      "name": "USGS Erdbeben (M≥4.5, 24h)",
+      "cat": "Warnungen & Geo",
+      "entity": "Earthquake",
+      "sync": "poll-5m",
+      "auth": "none",
+      "status": "measured",
+      "count": 18,
+      "ms": 195,
+      "via": "direct",
+      "bytes": 12803,
+      "lines": [
+        "M 5.2 — 185 km NE of Neiafu, Tonga",
+        "M 4.7 — 60 km E of Madang, Papua New Guinea",
+        "M 4.7 — southern Mid-Atlantic Ridge"
+      ],
+      "error": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
+      "at": "2026-12-20T15:11:10.451Z"
+    },
+    {
+      "id": "nominatim",
+      "name": "Nominatim Geocoding (Wiesbaden)",
+      "cat": "Warnungen & Geo",
+      "entity": "GeoPlace",
+      "sync": "live",
+      "auth": "none",
+      "status": "measured",
+      "count": 1,
+      "ms": 217,
+      "via": "direct",
+      "bytes": 425,
+      "lines": [
+        "Wiesbaden, Hessen — 50.0820384, 8.2416556"
+      ],
+      "error": null,
+      "url": "https://nominatim.openstreetmap.org/search?q=Wiesbaden&format=json&limit=1",
+      "at": "2026-12-20T15:11:10.474Z"
+    },
+    {
+      "id": "iss",
+      "name": "ISS-Position (live)",
+      "cat": "Weltraum & Netze",
+      "entity": "Satellite",
+      "sync": "live",
+      "auth": "none",
+      "status": "measured",
+      "count": 1,
+      "ms": 1706,
+      "via": "direct",
+      "bytes": 311,
+      "lines": [
+        "ISS 35.40, -73.73 · 415 km · 27610 km/h"
+      ],
+      "error": null,
+      "url": "https://api.wheretheiss.at/v1/satellites/25544",
+      "at": "2026-12-20T15:11:11.965Z"
+    },
+    {
+      "id": "nasa_neo",
+      "name": "NASA NeoWs — Asteroiden (heute/morgen)",
+      "cat": "Weltraum & Netze",
+      "entity": "Asteroid",
+      "sync": "poll-1h",
+      "auth": "demo-key",
+      "status": "measured",
+      "count": 11,
+      "ms": 293,
+      "via": "direct",
+      "bytes": 13051,
+      "lines": [
+        "11 Objekte (2 Tage)"
+      ],
+      "error": null,
+      "url": "https://api.nasa.gov/neo/rest/v1/feed?start_date=2026-12-20&end_date=2026-12-21&api_key=DEMO_KEY",
+      "at": "2026-12-20T15:11:10.553Z"
+    },
+    {
+      "id": "ripestat",
+      "name": "RIPEstat — Präfixe AS3320 (DTAG)",
+      "cat": "Weltraum & Netze",
+      "entity": "NetworkPrefix",
+      "sync": "poll-1h",
+      "auth": "none",
+      "status": "measured",
+      "count": 983,
+      "ms": 633,
+      "via": "direct",
+      "bytes": 109681,
+      "lines": [
+        "AS3320 kündigt 983 Präfixe an"
+      ],
+      "error": null,
+      "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS3320",
+      "at": "2026-12-20T15:11:12.601Z"
+    },
+    {
+      "id": "wikimedia_sse",
+      "name": "Wikimedia EventStreams (RecentChange, SSE)",
+      "cat": "Streams & Sensoren",
+      "entity": "WikiEdit",
+      "sync": "live (SSE-Stream)",
+      "auth": "none",
+      "status": "measured",
+      "count": 5,
+      "ms": 708,
+      "via": "EventSource(sample)",
+      "bytes": null,
+      "lines": [
+        "5 Events im Sample (erste erhalten, Stream dann geschlossen)",
+        "edit · commonswiki · „File:Τρίκερι DJI 5236.jpg“ (Emijrpbot)",
+        "categorize · enwiki · „Category:American expatriates in Germany“ (NerdAssembledy)"
+      ],
+      "error": null,
+      "url": "https://stream.wikimedia.org/v2/stream/recentchange",
+      "at": "2026-12-20T15:11:12.677Z"
+    },
+    {
+      "id": "sensor_community",
+      "name": "Sensor.Community — Feinstaub/Wetter (Umkreis WI)",
+      "cat": "Streams & Sensoren",
+      "entity": "SensorMeasurement",
+      "sync": "poll-5m",
+      "auth": "none",
+      "status": "measured",
+      "count": 24,
+      "ms": 6956,
+      "via": "direct",
+      "bytes": 11520,
+      "lines": [
+        "BME280 #93892: temperature=7.22 · pressure=97395.94",
+        "SDS011 #93891: P1=3.37 · P2=2.20",
+        "DHT22 #25134: temperature=11.40 · humidity=99.90"
+      ],
+      "error": null,
+      "url": "https://data.sensor.community/airrohr/v1/filter/area=50.082,8.242,5",
+      "at": "2026-12-20T15:11:18.926Z"
+    },
+    {
+      "id": "radio_browser",
+      "name": "Radio-Browser — Top-Radiosendungen (Votes)",
+      "cat": "Streams & Sensoren",
+      "entity": "RadioStation",
+      "sync": "poll-1h",
+      "auth": "none",
+      "status": "measured",
+      "count": 10,
+      "ms": 397,
+      "via": "direct",
+      "bytes": 12059,
+      "lines": [
+        "MANGORADIO — 834685 Votes · 1941 Klicks · DE",
+        "Dance Wave! — 580257 Votes · 970 Klicks",
+        "Radio Paradise Main Mix (EU) 320k AAC — 327500 Votes · 1501 Klicks · US"
+      ],
+      "error": null,
+      "url": "https://de1.api.radio-browser.info/json/stations/topvote/10?order=votes&reverse=true",
+      "at": "2026-12-20T15:11:12.368Z"
+    },
+    {
+      "id": "tankerkönig",
+      "name": "Tankerkönig — Benzinpreise (Wiesbaden 5 km)",
+      "cat": "Benzinpreise",
+      "entity": "FuelStation",
+      "sync": "poll-5m",
+      "auth": "free-key",
+      "status": "not_configured",
+      "count": null,
+      "ms": 0,
+      "via": null,
+      "bytes": null,
+      "lines": [
+        "Kein Key hinterlegt — Adapter bereit (kostenlos registrieren, Key serverseitig/Env)."
+      ],
+      "error": null,
+      "url": null,
+      "at": "2026-12-20T15:11:18.929Z"
+    }
+  ],
+  "summaryNote": "26 live/bild · 2 nicht erreichbar · 1 Key-Adapter · 0 offen"
+}

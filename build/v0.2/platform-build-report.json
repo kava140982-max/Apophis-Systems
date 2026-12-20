@@ -1,0 +1,335 @@
+{
+  "schema": "apophis-platform-build/v0.2",
+  "status": "built",
+  "work_packages": 10,
+  "evidence_gate": {
+    "price-001-a": [],
+    "price-001-b": [],
+    "price-001-c": [],
+    "price-002-a": [],
+    "price-002-b": []
+  },
+  "price_pilot": {
+    "schema": "apophis-price-pilot/v1",
+    "profile": "evidence-lab",
+    "operational_effect": "none",
+    "results": [
+      {
+        "product_id": "coffee-500g",
+        "observations": 3,
+        "median_price_eur": 6.79,
+        "assessment": {
+          "claim_id": "price-coffee-500g",
+          "claim": "Der beobachtete Marktpreis für coffee-500g liegt nahe 6.79 EUR.",
+          "scope": {
+            "region": "EU/DE",
+            "as_of": "2026-12-20",
+            "domain": "retail-price"
+          },
+          "as_of": "2026-12-20",
+          "plausibility": "Plausibel",
+          "why": "Mindestens zwei Quellen liefern zeitnahe, korroborierte Evidenz im angegebenen Scope.",
+          "evidence_refs": [
+            "price-001-a",
+            "price-001-b",
+            "price-001-c"
+          ],
+          "contra_evidence": [],
+          "source_status": "corroborated",
+          "limitations": [
+            "Mindestens eine Evidenz ist Simulation oder Schätzung."
+          ],
+          "next_check": "Neue unabhängige Evidenz im festgelegten Scope prüfen.",
+          "review": {
+            "state": "pending_human_review",
+            "reviewer_role": "domain-reviewer",
+            "operational_effect": "none"
+          }
+        }
+      },
+      {
+        "product_id": "olive-oil-1l",
+        "observations": 2,
+        "median_price_eur": 15.899999999999999,
+        "assessment": {
+          "claim_id": "price-olive-oil-1l",
+          "claim": "Der beobachtete Marktpreis für olive-oil-1l liegt nahe 15.90 EUR.",
+          "scope": {
+            "region": "EU/DE",
+            "as_of": "2026-12-20",
+            "domain": "retail-price"
+          },
+          "as_of": "2026-12-20",
+          "plausibility": "Widerlegt im geprüften Scope",
+          "why": "Die Mehrheit der geprüften Evidenzen ist widersprüchlich oder widerlegt den Claim.",
+          "evidence_refs": [
+            "price-002-a",
+            "price-002-b"
+          ],
+          "contra_evidence": [
+            "price-002-b"
+          ],
+          "source_status": "corroborated",
+          "limitations": [
+            "Keine zusätzliche Einschränkung im lokalen Prüfscope erkannt."
+          ],
+          "next_check": "Neue unabhängige Evidenz im festgelegten Scope prüfen.",
+          "review": {
+            "state": "pending_human_review",
+            "reviewer_role": "domain-reviewer",
+            "operational_effect": "none"
+          }
+        }
+      }
+    ],
+    "limitations": [
+      "Synthetische öffentliche Preis-Snapshots; keine automatische Preisänderung.",
+      "Median ist eine Lagebeschreibung, kein fairer Preis und keine Gewinnempfehlung."
+    ]
+  },
+  "federation": {
+    "schema": "apophis-federated-simulation/v1",
+    "accepted": [
+      {
+        "record_id": "org-a-001",
+        "owner": "org-a",
+        "classification": "synthetic",
+        "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "rejected": [
+      {
+        "record_id": "org-b-001",
+        "reason": "policy_denied",
+        "missing": []
+      }
+    ],
+    "data_exchange": "synthetic-only",
+    "external_effect": "none",
+    "exit_test": {
+      "exportable": true,
+      "central_copy_required": false
+    }
+  },
+  "governance": {
+    "authorized": true,
+    "reasons": [],
+    "required_roles": [
+      "analyst",
+      "domain_reviewer",
+      "data_owner",
+      "approver"
+    ],
+    "operational_effect": "none"
+  },
+  "claim_contract_errors": [],
+  "nordstern": {
+    "schema": "apophis-nordstern/v1",
+    "title": "Nordstern — zivile europäische Decision-Intelligence-Architektur",
+    "status": "design-only",
+    "module_count": 8,
+    "module_ids": [
+      "assurance_review",
+      "civil_signals_media",
+      "critical_infrastructure",
+      "environment_hydrology",
+      "geo_space",
+      "governance_legal_budget",
+      "mobility_logistics",
+      "population_buildings"
+    ],
+    "validation": "valid",
+    "errors": [],
+    "external_effect": "none"
+  },
+  "ingestion": {
+    "schema": "apophis.ingestion-batch/v1",
+    "received": 3,
+    "accepted": 3,
+    "rejected": 0,
+    "duplicate_digests": [],
+    "envelopes": [
+      {
+        "schema": "apophis.ingestion-envelope/v1",
+        "evidence_id": "ingest-hydro-001",
+        "source": {
+          "source_id": "synthetic-gauge",
+          "source_version": "unknown"
+        },
+        "family": "physical_chemical_biological",
+        "modality": "water-level",
+        "class": "measured",
+        "status": "unverified",
+        "observed_at": "2026-12-20T11:59:00Z",
+        "received_at": "2026-12-20T12:00:00Z",
+        "payload_digest": "5f9d3149493f2f274dcb239e604dca370894c152fa7963ddb20fe4b7d29de292",
+        "metadata": {
+          "unit": "m",
+          "nordstern_domain": "environment_hydrology"
+        },
+        "data_classification": "synthetic",
+        "limitations": [
+          "Raw payload received; semantic interpretation pending."
+        ],
+        "validation_errors": [],
+        "external_effect": "none",
+        "payload_execution": false
+      },
+      {
+        "schema": "apophis.ingestion-envelope/v1",
+        "evidence_id": "ingest-geo-001",
+        "source": {
+          "source_id": "synthetic-radar",
+          "source_version": "unknown"
+        },
+        "family": "electromagnetic_optical",
+        "modality": "radar",
+        "class": "measured",
+        "status": "unverified",
+        "observed_at": "2026-12-20T12:01:00Z",
+        "received_at": "2026-12-20T12:00:00Z",
+        "payload_digest": "bb1b5d44e941ec7edec02731d598d6b941848a2393a17be43c67db423fa976da",
+        "metadata": {
+          "sensor_type": "SAR",
+          "unit_or_band": "GHz",
+          "nordstern_domain": "geo_space"
+        },
+        "data_classification": "synthetic",
+        "limitations": [
+          "Raw payload received; semantic interpretation pending."
+        ],
+        "validation_errors": [],
+        "external_effect": "none",
+        "payload_execution": false
+      },
+      {
+        "schema": "apophis.ingestion-envelope/v1",
+        "evidence_id": "ingest-signal-001",
+        "source": {
+          "source_id": "synthetic-alert",
+          "source_version": "unknown"
+        },
+        "family": "temporal_event",
+        "modality": "warning",
+        "class": "review",
+        "status": "unverified",
+        "observed_at": "2026-12-20T12:03:00Z",
+        "received_at": "2026-12-20T12:00:00Z",
+        "payload_digest": "ca55d10704df06c2870ee6603435a97228e1c945e7a638372da684176a078948",
+        "metadata": {
+          "event_type": "warning",
+          "location_scope": "region",
+          "nordstern_domain": "civil_signals_media"
+        },
+        "data_classification": "synthetic",
+        "limitations": [
+          "Raw payload received; semantic interpretation pending."
+        ],
+        "validation_errors": [],
+        "external_effect": "none",
+        "payload_execution": false
+      }
+    ],
+    "external_effect": "none"
+  },
+  "heuristics": {
+    "temporal_proximity": [
+      {
+        "left": "ingest-hydro-001",
+        "right": "ingest-geo-001",
+        "relation": "temporally_near",
+        "minutes": 2.0
+      },
+      {
+        "left": "ingest-hydro-001",
+        "right": "ingest-signal-001",
+        "relation": "temporally_near",
+        "minutes": 4.0
+      },
+      {
+        "left": "ingest-geo-001",
+        "right": "ingest-signal-001",
+        "relation": "temporally_near",
+        "minutes": 2.0
+      }
+    ],
+    "source_diversity": {
+      "independent_source_ids": [
+        "synthetic-alert",
+        "synthetic-gauge",
+        "synthetic-radar"
+      ],
+      "source_count": 3,
+      "family_count": 3,
+      "triangulation": "present"
+    },
+    "cross_modal_alignment": {
+      "status": "aligned_for_review",
+      "matched_domains": [
+        "civil_signals_media",
+        "environment_hydrology",
+        "geo_space"
+      ],
+      "raw_families": [
+        "electromagnetic_optical",
+        "physical_chemical_biological",
+        "temporal_event"
+      ],
+      "required_for_high_confidence": [
+        "civil_signals_media",
+        "environment_hydrology",
+        "geo_space"
+      ],
+      "operational_effect": "none"
+    },
+    "robust_anomaly": {
+      "status": "no_anomaly_flagged",
+      "baseline_median": 1.05,
+      "flagged_indices": [],
+      "method": "median_absolute_deviation_like_screen",
+      "not_probability": true
+    }
+  },
+  "adapter_conformance": {
+    "received": 5,
+    "accepted": 5,
+    "rejected": 0,
+    "families": [
+      "acoustic_vibration",
+      "electromagnetic_optical",
+      "machine_logic",
+      "physical_chemical_biological",
+      "temporal_event"
+    ],
+    "plausibility": "not_run"
+  },
+  "live_sources": {
+    "source_count": 29,
+    "summary": {
+      "measured": 23,
+      "unavailable": 2,
+      "configured": 3,
+      "not_configured": 1
+    },
+    "live_activation": "disabled",
+    "plausibility": "not_run"
+  },
+  "product_family": {
+    "family": "Apophis-Systems",
+    "core": "Aether Core",
+    "product_lines": [
+      "Nyx Intelligence",
+      "Aegis Assurance",
+      "Atlas Response",
+      "Hermes Markets"
+    ],
+    "dashboard_status": "not_built",
+    "external_actions": "disabled",
+    "synthetic_first": true
+  },
+  "external_effect": "none",
+  "limitations": [
+    "All pilot and federation inputs are synthetic.",
+    "This build is not a certification or production approval."
+  ]
+}

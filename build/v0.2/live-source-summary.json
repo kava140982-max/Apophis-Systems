@@ -1,0 +1,11 @@
+{
+  "source_count": 29,
+  "summary": {
+    "measured": 23,
+    "unavailable": 2,
+    "configured": 3,
+    "not_configured": 1
+  },
+  "live_activation": "disabled",
+  "plausibility": "not_run"
+}

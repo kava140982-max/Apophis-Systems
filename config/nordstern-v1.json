@@ -1,0 +1,23 @@
+{
+  "schema": "apophis-nordstern/v1",
+  "title": "Nordstern — zivile europäische Decision-Intelligence-Architektur",
+  "status": "design-only",
+  "principle": "Kernlogik bleibt stabil; Domänenmodule lassen sich evidenz- und rechtegebunden zu- oder abschalten.",
+  "action_boundary": {"default_external_effect": "none", "automatic_actions": false, "live_connectors": false},
+  "layers": {
+    "basis": {"mode": "snapshot_or_cache", "refresh": "controlled", "modules": ["geo_space", "population_buildings"]},
+    "event": {"mode": "authorized_feed_or_snapshot", "refresh": "on_demand_or_scheduled", "modules": ["environment_hydrology", "mobility_logistics", "civil_signals_media"]},
+    "cross_module": {"mode": "evidence_linking_and_review", "modules": ["all"]}
+  },
+  "modules": [
+    {"id":"geo_space","name":"Erdbeobachtung & Fernerkundung","examples":["Copernicus Sentinel-1","Copernicus Sentinel-2","Copernicus EMS","DGM/LiDAR","WMS/WMTS Orthophotos"],"typical_classes":["measured","calculated","estimated"],"primary_use":"Umwelt-, Flächen- und Schadenslagebilder","safety_gate":"Nutzungsrechte, Auflösung, Aktualität, keine verdeckte Personenbeobachtung"},
+    {"id":"environment_hydrology","name":"Umwelt, Wetter & Hydrologie","examples":["Pegelonline","DWD Open Data","NINA","UBA","UFZ Dürremonitor"],"typical_classes":["measured","estimated"],"primary_use":"Krisenprävention und Resilienz","safety_gate":"Messstation, Zeitstempel, Warnstatus und Unsicherheit erhalten"},
+    {"id":"mobility_logistics","name":"Mobilität, Verkehr & Logistik","examples":["DATEX II","GTFS/GTFS-RT","AIS","ADS-B","OCPI","GBFS"],"typical_classes":["measured","estimated"],"primary_use":"Aggregierte Verkehrs- und Versorgungsanalyse","safety_gate":"Keine Personenverfolgung; öffentliche Kameras nur rechtmäßig und nicht zur Identifizierung"},
+    {"id":"critical_infrastructure","name":"Kritische Infrastruktur & Versorgung","examples":["Marktstammdatenregister","SMARD","Störungsportale","DIVI","kommunale Geoportale"],"typical_classes":["public","internal","measured"],"primary_use":"Versorgungs- und Ausfallresilienz","safety_gate":"Schutzbedarf, Betreiberfreigabe, aggregierte Darstellung, keine Angriffsoptimierung"},
+    {"id":"population_buildings","name":"Bevölkerung, Demografie & Gebäude","examples":["Destatis-Zensusgitter","ALKIS","OpenStreetMap","Sozioökonomische Indikatoren"],"typical_classes":["public","calculated","estimated"],"primary_use":"Auswirkungs- und Kapazitätsabschätzung","safety_gate":"Aggregation, Zweckbindung, keine Personenbewertung"},
+    {"id":"civil_signals_media","name":"Zivile Signal- & Medienlage","examples":["MoWaS","Katwarn","RSS/API Lokalmedien","Open311","öffentliche Statusmeldungen"],"typical_classes":["public","unverified","review"],"primary_use":"Frühwarnung und Kontext","safety_gate":"Strenge Triangulation, Bot-/Duplikatprüfung, keine verdeckte Sammlung"},
+    {"id":"governance_legal_budget","name":"Verwaltung, Recht & Haushalt","examples":["OParl","XPlanung","Schutzgebietspläne","Offene Haushaltsdaten"],"typical_classes":["public","calculated"],"primary_use":"Machbarkeit, Rechts- und Finanzrahmen","safety_gate":"Dokumentversion, Zuständigkeit und Rechtsstand prüfen"},
+    {"id":"assurance_review","name":"Assurance & Review","examples":["Evidence Matrix","Claim Registry","Human Review","Audit Ledger"],"typical_classes":["review","calculated"],"primary_use":"Cross-Modul-Plausibilität und Nachvollziehbarkeit","safety_gate":"Kein Claim ohne Scope, Evidenz, Gegen-Evidenz und nächste Prüfung"}
+  ],
+  "cross_module_example": {"claim":"Hochwasserlage im geprüften Gebiet ist plausibel.","required_evidence":["environment_hydrology","geo_space","civil_signals_media"],"output":"ReviewCase mit Plausibilitätsstufe; keine automatische Evakuierungs- oder Einsatzentscheidung"}
+}

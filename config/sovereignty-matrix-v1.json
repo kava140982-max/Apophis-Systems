@@ -1,0 +1,14 @@
+{
+  "schema": "apophis-european-sovereignty-matrix/v1",
+  "status": "assessment_template",
+  "dimensions": [
+    {"id":"operator_and_ownership","question":"Wer betreibt und kontrolliert die Plattform?","evidence_required":["legal_entity","ownership_record","operator_contract"]},
+    {"id":"jurisdiction","question":"Welcher Rechtsraum und welche Behördenzugriffe gelten?","evidence_required":["hosting_contract","legal_review"]},
+    {"id":"data_residency","question":"Wo liegen Daten, Backups, Logs und Schlüssel?","evidence_required":["residency_attestation","key_management_design"]},
+    {"id":"portability","question":"Kann der Nutzer Daten, Ontologie und Audit vollständig exportieren?","evidence_required":["export_test","open_schema"]},
+    {"id":"auditability","question":"Sind Entscheidungen, Adapter und Datenzugriffe reproduzierbar auditierbar?","evidence_required":["audit_report","test_evidence"]},
+    {"id":"exit","question":"Kann ein Betreiberwechsel ohne Lock-in erfolgen?","evidence_required":["exit_runbook","restore_test"]},
+    {"id":"security","question":"Sind Schlüssel, Identität, Trennung und Wiederanlauf geprüft?","evidence_required":["threat_model","independent_review"]}
+  ],
+  "current_assessment": "Nicht bewertbar ohne Betriebs-, Rechts- und Auditnachweise"
+}

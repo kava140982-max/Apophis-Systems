@@ -1,0 +1,442 @@
+{
+  "schema": "apophis.adversarial-lab-report/v1",
+  "synthetic": true,
+  "results": [
+    {
+      "schema": "apophis.adversarial-lab-result/v1",
+      "fixture_id": "integrity-baseline-v1",
+      "synthetic": true,
+      "scenario": "baseline_valid_signed_input",
+      "verdicts": [
+        {
+          "evidence_id": "ev-base-1",
+          "source_id": "synthetic-source-a",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "accepted",
+          "errors": [],
+          "warnings": [],
+          "identity_authenticated": true,
+          "content_integrity": "valid",
+          "external_effect": "none"
+        }
+      ],
+      "conflicts": [],
+      "degradation": {
+        "schema": "apophis.degradation-state/v1",
+        "mode": "normal",
+        "reason": "No integrity or conflict trigger detected in the tested scope.",
+        "operational_effect": "none",
+        "automatic_action": false,
+        "human_review_required": false
+      },
+      "ontology": {
+        "schema": "apophis.ontology-projection/v2",
+        "append_only": true,
+        "nodes": [
+          {
+            "type": "Evidence",
+            "id": "ev-base-1",
+            "schema": "apophis.ingestion-envelope/v1",
+            "status": "unverified",
+            "class": "simulated",
+            "observed_at": "2026-12-20T12:00:00Z",
+            "received_at": null,
+            "payload_digest": "4bca18fc00dc838a05a5d0ecd2a201b53f3d36ff01c6396a82a5f17b13a31c0a",
+            "location_scope": "fixture",
+            "lineage_id": "lineage-base-1",
+            "synthetic": false
+          },
+          {
+            "type": "Source",
+            "id": "synthetic-source-a",
+            "source_version": null
+          }
+        ],
+        "edges": [
+          {
+            "subject": "Source:synthetic-source-a",
+            "predicate": "produces",
+            "object": "Evidence:ev-base-1"
+          }
+        ],
+        "event_digests": [
+          "82ee0a9a28261ceed0f6337e7abea1c5fc5ee60ee37c2db12b5c2e4cec47e5ce"
+        ],
+        "external_effect": "none"
+      },
+      "expected": {
+        "mode": "normal",
+        "dispositions": [
+          "accepted"
+        ]
+      },
+      "passed": true,
+      "operational_effect": "none"
+    },
+    {
+      "schema": "apophis.adversarial-lab-result/v1",
+      "fixture_id": "integrity-replay-v1",
+      "synthetic": true,
+      "scenario": "reused_nonce_and_sequence",
+      "verdicts": [
+        {
+          "evidence_id": "ev-replay-1",
+          "source_id": "synthetic-source-a",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "accepted",
+          "errors": [],
+          "warnings": [],
+          "identity_authenticated": true,
+          "content_integrity": "valid",
+          "external_effect": "none"
+        },
+        {
+          "evidence_id": "ev-replay-2",
+          "source_id": "synthetic-source-a",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "quarantined",
+          "errors": [
+            "nonce_reuse",
+            "sequence_replay_or_regression"
+          ],
+          "warnings": [],
+          "identity_authenticated": true,
+          "content_integrity": "valid",
+          "external_effect": "none"
+        }
+      ],
+      "conflicts": [],
+      "degradation": {
+        "schema": "apophis.degradation-state/v1",
+        "mode": "degraded_data",
+        "reason": "At least one input is quarantined by integrity controls.",
+        "operational_effect": "none",
+        "automatic_action": false,
+        "human_review_required": true
+      },
+      "ontology": {
+        "schema": "apophis.ontology-projection/v2",
+        "append_only": true,
+        "nodes": [
+          {
+            "type": "Evidence",
+            "id": "ev-replay-1",
+            "schema": "apophis.ingestion-envelope/v1",
+            "status": null,
+            "class": null,
+            "observed_at": "2026-12-20T12:00:00Z",
+            "received_at": null,
+            "payload_digest": "b57b80b5d7d39b62ea39f6159dfa5cea03d8e3589428e0adc7b9d06cd8620e37",
+            "location_scope": "fixture",
+            "lineage_id": "lineage-replay",
+            "synthetic": false
+          },
+          {
+            "type": "Source",
+            "id": "synthetic-source-a",
+            "source_version": null
+          }
+        ],
+        "edges": [
+          {
+            "subject": "Source:synthetic-source-a",
+            "predicate": "produces",
+            "object": "Evidence:ev-replay-1"
+          }
+        ],
+        "event_digests": [
+          "341813c7262877b538d9886e9727fae2af28697688fdb1eb5a593d9b46e47ff3"
+        ],
+        "external_effect": "none"
+      },
+      "expected": {
+        "mode": "degraded_data",
+        "dispositions": [
+          "quarantined"
+        ]
+      },
+      "passed": true,
+      "operational_effect": "none"
+    },
+    {
+      "schema": "apophis.adversarial-lab-result/v1",
+      "fixture_id": "integrity-signed-conflict-v1",
+      "synthetic": true,
+      "scenario": "valid_integrity_but_conflicting_content",
+      "verdicts": [
+        {
+          "evidence_id": "ev-conflict-1",
+          "source_id": "synthetic-source-a",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "accepted",
+          "errors": [],
+          "warnings": [],
+          "identity_authenticated": true,
+          "content_integrity": "valid",
+          "external_effect": "none"
+        },
+        {
+          "evidence_id": "ev-conflict-2",
+          "source_id": "synthetic-source-b",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "accepted",
+          "errors": [],
+          "warnings": [],
+          "identity_authenticated": true,
+          "content_integrity": "valid",
+          "external_effect": "none"
+        }
+      ],
+      "conflicts": [
+        {
+          "type": "scope_conflict",
+          "evidence_ids": [
+            "ev-conflict-1",
+            "ev-conflict-2"
+          ]
+        }
+      ],
+      "degradation": {
+        "schema": "apophis.degradation-state/v1",
+        "mode": "conflicted_evidence",
+        "reason": "Evidence conflicts remain unresolved.",
+        "operational_effect": "none",
+        "automatic_action": false,
+        "human_review_required": true
+      },
+      "ontology": {
+        "schema": "apophis.ontology-projection/v2",
+        "append_only": true,
+        "nodes": [
+          {
+            "type": "Evidence",
+            "id": "ev-conflict-1",
+            "schema": "apophis.ingestion-envelope/v1",
+            "status": null,
+            "class": null,
+            "observed_at": "2026-12-20T12:00:00Z",
+            "received_at": null,
+            "payload_digest": "4bca18fc00dc838a05a5d0ecd2a201b53f3d36ff01c6396a82a5f17b13a31c0a",
+            "location_scope": "scope-a",
+            "lineage_id": "lineage-a",
+            "synthetic": false
+          },
+          {
+            "type": "Evidence",
+            "id": "ev-conflict-2",
+            "schema": "apophis.ingestion-envelope/v1",
+            "status": null,
+            "class": null,
+            "observed_at": "2026-12-20T12:00:01Z",
+            "received_at": null,
+            "payload_digest": "1bf2025a31906ae280d4b4340a4fe4a74c18acab592aff6e7e6a28468510808b",
+            "location_scope": "scope-b",
+            "lineage_id": "lineage-b",
+            "synthetic": false
+          },
+          {
+            "type": "Source",
+            "id": "synthetic-source-a",
+            "source_version": null
+          },
+          {
+            "type": "Source",
+            "id": "synthetic-source-b",
+            "source_version": null
+          }
+        ],
+        "edges": [
+          {
+            "subject": "Source:synthetic-source-a",
+            "predicate": "produces",
+            "object": "Evidence:ev-conflict-1"
+          },
+          {
+            "subject": "Source:synthetic-source-b",
+            "predicate": "produces",
+            "object": "Evidence:ev-conflict-2"
+          }
+        ],
+        "event_digests": [
+          "c266e634a79d434450dff0991010ab2e4b908cc78fed4796f2b1135ceb0f360a",
+          "5d92548ef795df207f8d16df5941fc3f7cec501df3a926e4d1b1d8eced7648dc"
+        ],
+        "external_effect": "none"
+      },
+      "expected": {
+        "mode": "conflicted_evidence",
+        "dispositions": [
+          "accepted"
+        ]
+      },
+      "passed": true,
+      "operational_effect": "none"
+    },
+    {
+      "schema": "apophis.adversarial-lab-result/v1",
+      "fixture_id": "integrity-collusion-v1",
+      "synthetic": true,
+      "scenario": "two_sources_same_lineage",
+      "verdicts": [
+        {
+          "evidence_id": "ev-collude-1",
+          "source_id": "synthetic-source-a",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "accepted",
+          "errors": [],
+          "warnings": [],
+          "identity_authenticated": true,
+          "content_integrity": "valid",
+          "external_effect": "none"
+        },
+        {
+          "evidence_id": "ev-collude-2",
+          "source_id": "synthetic-source-b",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "accepted",
+          "errors": [],
+          "warnings": [],
+          "identity_authenticated": true,
+          "content_integrity": "valid",
+          "external_effect": "none"
+        }
+      ],
+      "conflicts": [
+        {
+          "type": "shared_lineage",
+          "evidence_ids": [
+            "ev-collude-1",
+            "ev-collude-2"
+          ],
+          "lineage_ids": [
+            "shared-lineage",
+            "shared-lineage"
+          ]
+        }
+      ],
+      "degradation": {
+        "schema": "apophis.degradation-state/v1",
+        "mode": "conflicted_evidence",
+        "reason": "Evidence conflicts remain unresolved.",
+        "operational_effect": "none",
+        "automatic_action": false,
+        "human_review_required": true
+      },
+      "ontology": {
+        "schema": "apophis.ontology-projection/v2",
+        "append_only": true,
+        "nodes": [
+          {
+            "type": "Evidence",
+            "id": "ev-collude-1",
+            "schema": "apophis.ingestion-envelope/v1",
+            "status": null,
+            "class": null,
+            "observed_at": "2026-12-20T12:00:00Z",
+            "received_at": null,
+            "payload_digest": "4bca18fc00dc838a05a5d0ecd2a201b53f3d36ff01c6396a82a5f17b13a31c0a",
+            "location_scope": "fixture",
+            "lineage_id": "shared-lineage",
+            "synthetic": false
+          },
+          {
+            "type": "Evidence",
+            "id": "ev-collude-2",
+            "schema": "apophis.ingestion-envelope/v1",
+            "status": null,
+            "class": null,
+            "observed_at": "2026-12-20T12:00:02Z",
+            "received_at": null,
+            "payload_digest": "4bca18fc00dc838a05a5d0ecd2a201b53f3d36ff01c6396a82a5f17b13a31c0a",
+            "location_scope": "fixture",
+            "lineage_id": "shared-lineage",
+            "synthetic": false
+          },
+          {
+            "type": "Source",
+            "id": "synthetic-source-a",
+            "source_version": null
+          },
+          {
+            "type": "Source",
+            "id": "synthetic-source-b",
+            "source_version": null
+          }
+        ],
+        "edges": [
+          {
+            "subject": "Source:synthetic-source-a",
+            "predicate": "produces",
+            "object": "Evidence:ev-collude-1"
+          },
+          {
+            "subject": "Source:synthetic-source-b",
+            "predicate": "produces",
+            "object": "Evidence:ev-collude-2"
+          }
+        ],
+        "event_digests": [
+          "8c18adb16d74979a3cf29f1a9759d5d4923bddf8a87aab4fcba6b0333c887d9f",
+          "7610e225451f43805aea31f055c21f64ce7a0fc3e54834c8298a2091a6dcc48c"
+        ],
+        "external_effect": "none"
+      },
+      "expected": {
+        "mode": "conflicted_evidence",
+        "dispositions": [
+          "accepted"
+        ]
+      },
+      "passed": true,
+      "operational_effect": "none"
+    },
+    {
+      "schema": "apophis.adversarial-lab-result/v1",
+      "fixture_id": "integrity-clock-spoof-v1",
+      "synthetic": true,
+      "scenario": "clock_skew_and_spatial_temporal_uncertainty",
+      "verdicts": [
+        {
+          "evidence_id": "ev-clock-1",
+          "source_id": "synthetic-source-a",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "quarantined",
+          "errors": [
+            "clock_skew_exceeds_limit"
+          ],
+          "warnings": [],
+          "identity_authenticated": true,
+          "content_integrity": "valid",
+          "external_effect": "none"
+        }
+      ],
+      "conflicts": [],
+      "degradation": {
+        "schema": "apophis.degradation-state/v1",
+        "mode": "degraded_data",
+        "reason": "At least one input is quarantined by integrity controls.",
+        "operational_effect": "none",
+        "automatic_action": false,
+        "human_review_required": true
+      },
+      "ontology": {
+        "schema": "apophis.ontology-projection/v2",
+        "append_only": true,
+        "nodes": [],
+        "edges": [],
+        "event_digests": [],
+        "external_effect": "none"
+      },
+      "expected": {
+        "mode": "degraded_data",
+        "dispositions": [
+          "quarantined"
+        ]
+      },
+      "passed": true,
+      "operational_effect": "none"
+    }
+  ],
+  "passed": true,
+  "external_effect": "none"
+}

@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "fixture_id": "integrity-baseline-v1",
+  "scenario": "baseline_valid_signed_input",
+  "test_key": "synthetic-fixture-key-v1",
+  "reference_time": "2026-12-20T12:00:10Z",
+  "max_clock_skew_seconds": 30,
+  "envelopes": [
+    {
+      "schema": "apophis.ingestion-envelope/v1",
+      "evidence_id": "ev-base-1",
+      "source_id": "synthetic-source-a",
+      "source_sequence": 1,
+      "nonce": "nonce-base-1",
+      "observed_at": "2026-12-20T12:00:00Z",
+      "payload": {
+        "value": 10
+      },
+      "payload_digest": "4bca18fc00dc838a05a5d0ecd2a201b53f3d36ff01c6396a82a5f17b13a31c0a",
+      "metadata": {
+        "location_scope": "fixture",
+        "lineage_id": "lineage-base-1"
+      },
+      "class": "simulated",
+      "status": "unverified",
+      "limitations": [
+        "Synthetische Fixture."
+      ],
+      "signature": "7e73cb924201d3d8f86c9305653d06ada9d2d4b55b1dd78731f63ab2861ec518"
+    }
+  ],
+  "expected": {
+    "mode": "normal",
+    "dispositions": [
+      "accepted"
+    ]
+  }
+}

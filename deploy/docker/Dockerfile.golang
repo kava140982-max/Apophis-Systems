@@ -1,0 +1,10 @@
+FROM golang:1.27 AS build
+WORKDIR /src
+COPY go.mod .
+COPY internal ./internal
+COPY cmd ./cmd
+RUN go build -o /out/apophis-loadtest ./cmd/apophis-loadtest
+FROM gcr.io/distroless/static-debian12
+COPY --from=build /out/apophis-loadtest /apophis-loadtest
+USER 65532:65532
+ENTRYPOINT ["/apophis-loadtest"]

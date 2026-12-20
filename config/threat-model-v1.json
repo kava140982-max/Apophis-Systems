@@ -1,0 +1,13 @@
+{
+  "schema": "apophis-threat-model/v1",
+  "scope": "local synthetic platform build",
+  "assets": ["evidence_integrity", "source_policy", "review_identity", "tenant_separation", "audit_log", "exportability"],
+  "threats": [
+    {"id":"T01","name":"source_impersonation","control":"provenance plus independent source verification","residual":"not_assessable"},
+    {"id":"T02","name":"prompt_or_data_injection","control":"schema validation, isolated adapters, catalog-only modules","residual":"plausible with limitation"},
+    {"id":"T03","name":"cross-tenant_leakage","control":"tenant-boundary tests and policy-denied federation","residual":"not_assessable"},
+    {"id":"T04","name":"automation_overreach","control":"external_effect none, human review, expiry and segregation of duties","residual":"plausible with limitation"},
+    {"id":"T05","name":"false_confidence","control":"plausibility levels, counter-evidence and visible limitations","residual":"plausible with limitation"}
+  ],
+  "non_goals": ["targeting", "weapon_guidance", "covert_collection", "person_risk_scores", "automated_intervention"]
+}

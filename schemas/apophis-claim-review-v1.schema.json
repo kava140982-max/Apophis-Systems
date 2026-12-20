@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apophis-systems.example/schemas/claim-review-v1.json",
+  "title": "Apophis Claim Review v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claim_id", "claim", "scope", "plausibility", "why", "evidence_refs", "contra_evidence", "limitations", "next_check", "review"],
+  "properties": {
+    "claim_id": {"type": "string", "minLength": 1},
+    "claim": {"type": "string", "minLength": 1},
+    "scope": {"type": "object", "required": ["region", "as_of", "domain"], "additionalProperties": false, "properties": {"region": {"type": "string"}, "as_of": {"type": "string", "format": "date"}, "domain": {"type": "string"}}},
+    "plausibility": {"enum": ["Plausibel", "Plausibel mit Einschränkung", "Offen / nicht entscheidbar", "Unplausibel", "Widerlegt im geprüften Scope", "Nicht bewertbar"]},
+    "why": {"type": "string", "minLength": 1},
+    "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "contra_evidence": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "next_check": {"type": "string", "minLength": 1},
+    "review": {"type": "object", "required": ["state", "operational_effect"], "additionalProperties": false, "properties": {"state": {"enum": ["pending_human_review", "approved_for_information", "rejected"]}, "reviewer_role": {"type": "string"}, "operational_effect": {"const": "none"}}}
+  }
+}

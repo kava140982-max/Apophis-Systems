@@ -1,0 +1,9 @@
+{
+  "schema": "apophis-european-platform/ontology-model-v2",
+  "projection": "append-only",
+  "node_types": ["Source", "Evidence", "Claim", "EvaluatorRun", "ReviewCase", "ConflictCluster", "IndependenceGroup"],
+  "edge_types": ["produces", "derived_to", "supports", "contradicts", "same_lineage_as", "temporally_inconsistent", "scoped_to", "evaluated_by"],
+  "immutable_fields": ["evidence_id", "payload_digest", "observed_at", "source_id", "lineage_id"],
+  "required_provenance": ["source_version", "adapter_version", "received_at", "reference_time", "input_digest"],
+  "external_effect": "none"
+}

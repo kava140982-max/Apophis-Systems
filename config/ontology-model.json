@@ -1,0 +1,29 @@
+{
+  "schema": "apophis-european-platform/ontology-model-v1",
+  "status": "design plus local demo projection; not a hosted ontology service",
+  "objects": {
+    "Source": {"key": "source_id", "properties": ["source_class", "source_version", "owner", "jurisdiction", "trust_status", "data_policy_ref"]},
+    "Evidence": {"key": "evidence_id", "properties": ["schema", "schema_version", "source_id", "source_class", "evidence_status", "observed_at", "received_at", "payload_digest", "adapter_version", "limitations", "data_classification"]},
+    "Capability": {"key": "capability_id", "properties": ["module_id", "version", "execution_mode", "input_contract", "output_contract", "network_policy", "permissions", "maturity", "provenance"]},
+    "ReviewCase": {"key": "case_id", "properties": ["claim_refs", "evidence_refs", "review_state", "reviewer_identity_ref", "decision_scope", "operational_effect"]},
+    "OperationProposal": {"key": "proposal_id", "properties": ["action_type", "target_ref", "parameters_digest", "policy_result", "approval_refs", "expires_at", "external_effect"]}
+  },
+  "links": [
+    {"type": "produced", "from": "Source", "to": "Evidence"},
+    {"type": "derived_from", "from": "Evidence", "to": "Evidence"},
+    {"type": "evaluated_by", "from": "Evidence", "to": "Capability"},
+    {"type": "supports_or_contradicts", "from": "Evidence", "to": "ReviewCase"},
+    {"type": "proposes", "from": "ReviewCase", "to": "OperationProposal"}
+  ],
+  "action_types": {
+    "ingest_evidence": {"effect": "append local event", "requires": ["schema_valid", "source_class_preserved", "duplicate_check"], "external_side_effect": false},
+    "create_review_case": {"effect": "local pending review record", "requires": ["evidence_refs_exist", "scope_present"], "external_side_effect": false},
+    "propose_operation": {"effect": "declarative proposal only", "requires": ["policy_evaluation", "human approval reference", "expiry"], "external_side_effect": false}
+  },
+  "invariants": [
+    "Simulation, measured, calculated, estimated, simulated and unavailable statuses are not interchangeable.",
+    "Digest agreement is not source authentication or content truth.",
+    "Policy library output is not host enforcement.",
+    "Every operation is local-only and has no external operational effect until a future, separately reviewed adapter exists."
+  ]
+}

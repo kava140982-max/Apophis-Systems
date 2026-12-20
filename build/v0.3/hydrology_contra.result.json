@@ -1,0 +1,104 @@
+{
+  "schema": "apophis.review-case/v1",
+  "status": "allowed",
+  "code_evaluation": {
+    "plausibility": "Offen / nicht entscheidbar",
+    "why": "Pegelanstieg und fehlender Niederschlag stehen im geprüften synthetischen Scope in Spannung; weitere Oberlauf-Evidenz ist erforderlich.",
+    "contra_evidence": [
+      "hydro-level-002"
+    ],
+    "evidence_refs": [
+      "hydro-rain-002",
+      "hydro-level-002"
+    ],
+    "next_check": "Unabhängige Oberlauf- und Zeitreihen-Evidenz prüfen.",
+    "errors": [],
+    "chronos": [
+      {
+        "schema": "apophis.ingestion-envelope/v1",
+        "evidence_id": "hydro-rain-002",
+        "source": {
+          "source_id": "synthetic-rain-gauge",
+          "source_version": "fixture-v1"
+        },
+        "family": "physical_chemical_biological",
+        "modality": "precipitation",
+        "class": "simulated",
+        "status": "unverified",
+        "observed_at": "2026-12-20T12:00:00Z",
+        "received_at": "2026-12-20T12:01:00Z",
+        "payload": {
+          "value": 0
+        },
+        "metadata": {
+          "unit": "mm",
+          "location_scope": "hydrology-fixture"
+        },
+        "limitations": [
+          "Synthetische Fixture; keine reale Messung."
+        ],
+        "validation_errors": [],
+        "chronos": {
+          "status": "fresh",
+          "age_seconds": 600.0,
+          "ttl_seconds": 3600
+        }
+      },
+      {
+        "schema": "apophis.ingestion-envelope/v1",
+        "evidence_id": "hydro-level-002",
+        "source": {
+          "source_id": "synthetic-water-gauge",
+          "source_version": "fixture-v1"
+        },
+        "family": "physical_chemical_biological",
+        "modality": "water-level",
+        "class": "simulated",
+        "status": "unverified",
+        "observed_at": "2026-12-20T12:05:00Z",
+        "received_at": "2026-12-20T12:06:00Z",
+        "payload": {
+          "value": 2.4
+        },
+        "metadata": {
+          "unit": "m",
+          "location_scope": "hydrology-fixture"
+        },
+        "limitations": [
+          "Synthetische Fixture; Gegen-Evidenz absichtlich eingebaut."
+        ],
+        "validation_errors": [],
+        "chronos": {
+          "status": "fresh",
+          "age_seconds": 300.0,
+          "ttl_seconds": 3600
+        }
+      }
+    ]
+  },
+  "muse": {
+    "schema": "apophis.muse-synthesis/v1",
+    "claim_draft": "Pegelanstieg steht im Zusammenhang mit Niederschlag.",
+    "why": "Pegelanstieg und fehlender Niederschlag stehen im geprüften synthetischen Scope in Spannung; weitere Oberlauf-Evidenz ist erforderlich.",
+    "contra_evidence": [
+      "hydro-level-002"
+    ],
+    "next_check": "Unabhängige Oberlauf- und Zeitreihen-Evidenz prüfen.",
+    "input_plausibility": "Offen / nicht entscheidbar",
+    "output_plausibility": "Offen / nicht entscheidbar",
+    "evidence_refs": [
+      "hydro-rain-002",
+      "hydro-level-002"
+    ],
+    "provider_id": "deterministic-synthetic-muse",
+    "model_version": "fixture-v1",
+    "prompt_digest": "63772934e92c09a178ec10cb28af4f96a3e8fcb4e074629a15283cb649c29e7e",
+    "operational_effect": "none"
+  },
+  "policy": {
+    "decision": "ALLOWED",
+    "errors": [],
+    "operational_effect": "none"
+  },
+  "operational_effect": "none"
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "apophis-governance/v1",
+  "default_external_effect": "none",
+  "roles": ["analyst", "domain_reviewer", "data_owner", "security_owner", "approver"],
+  "high_risk_scopes": ["personal", "sensitive", "critical_infrastructure", "law_enforcement", "military"],
+  "non_goals": ["automated_sanctions", "person_scoring", "covert_surveillance", "target_selection", "weapon_control", "operational_orders", "automatic_repricing"],
+  "approval_policy": {"segregation_of_duties": true, "expiry_required": true, "human_review_required": true}
+}

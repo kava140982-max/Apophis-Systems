@@ -1,0 +1,17 @@
+{
+  "schema": "apophis-adapters/v1",
+  "mode": "synthetic-first",
+  "live_default": "disabled",
+  "external_effect": "none",
+  "adapters": [
+    {"id":"file-json","family":"all","mode":"synthetic_and_live","transport":"local_file","formats":["json","ndjson"],"enabled":true},
+    {"id":"file-tabular","family":"all","mode":"synthetic_and_live","transport":"local_file","formats":["csv","geojson"],"enabled":true},
+    {"id":"http-readonly","family":"all","mode":"live_config_only","transport":"https","formats":["json","ndjson","csv","geojson"],"enabled":false,"requires":["url_allowlist","timeout","max_bytes","owner_authorization"]},
+    {"id":"acoustic-vibration-envelope","family":"acoustic_vibration","mode":"synthetic_and_hardware_gate","transport":"envelope","formats":["wav-metadata","json"],"enabled":false,"requires":["calibration_ref","sensor_authorization"]},
+    {"id":"electromagnetic-optical-envelope","family":"electromagnetic_optical","mode":"synthetic_and_hardware_gate","transport":"envelope","formats":["image-metadata","pointcloud-metadata","json"],"enabled":false,"requires":["sensor_authorization","collection_scope"]},
+    {"id":"machine-protocol-envelope","family":"machine_logic","mode":"synthetic_and_gateway_gate","transport":"envelope","formats":["protobuf","mqtt-envelope","can-envelope","modbus-envelope"],"enabled":false,"requires":["schema_registry","gateway_authorization","no_command_path"]},
+    {"id":"physical-chemical-envelope","family":"physical_chemical_biological","mode":"synthetic_and_sensor_gate","transport":"envelope","formats":["json","csv"],"enabled":false,"requires":["unit","calibration_ref","sensitive_data_policy"]},
+    {"id":"temporal-event-envelope","family":"temporal_event","mode":"synthetic_and_live_config","transport":"envelope","formats":["log-event","json","ndjson"],"enabled":false,"requires":["event_schema","retention_policy","purpose"]}
+  ],
+  "principle": "Live adapter means read-only receipt into an Evidence Envelope; no automatic action and no payload execution."
+}

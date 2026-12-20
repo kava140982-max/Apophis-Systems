@@ -1,0 +1,95 @@
+{
+  "schema": "apophis.review-case/v1",
+  "status": "not_assessable",
+  "code_evaluation": {
+    "plausibility": "Offen / nicht entscheidbar",
+    "why": "Die synthetische Evidenz ist unvollständig, widersprüchlich oder nicht vergleichbar.",
+    "contra_evidence": [],
+    "evidence_refs": [
+      "hydro-rain-003",
+      "hydro-level-003"
+    ],
+    "next_check": "Unabhängige Oberlauf- und Zeitreihen-Evidenz prüfen.",
+    "errors": [
+      "hydro-level-003:not_assessable",
+      "hydro-rain-003:not_assessable",
+      "hydro-rain-003:unit_mm_required",
+      "two_independent_envelopes_required"
+    ],
+    "chronos": [
+      {
+        "schema": "apophis.ingestion-envelope/v1",
+        "evidence_id": "hydro-rain-003",
+        "source": {
+          "source_id": "synthetic-rain-gauge",
+          "source_version": "fixture-v1"
+        },
+        "family": "physical_chemical_biological",
+        "modality": "precipitation",
+        "class": "simulated",
+        "status": "stale",
+        "observed_at": "2026-12-20T10:00:00Z",
+        "received_at": "2026-12-20T10:01:00Z",
+        "payload": {
+          "value": 12
+        },
+        "metadata": {
+          "location_scope": "hydrology-fixture"
+        },
+        "limitations": [
+          "Synthetische Fixture; Einheit absichtlich fehlend.",
+          "TTL überschritten: 14400.000s > 3600s."
+        ],
+        "validation_errors": [],
+        "chronos": {
+          "status": "stale",
+          "age_seconds": 14400.0,
+          "ttl_seconds": 3600
+        }
+      },
+      {
+        "schema": "apophis.ingestion-envelope/v1",
+        "evidence_id": "hydro-level-003",
+        "source": {
+          "source_id": "synthetic-water-gauge",
+          "source_version": "fixture-v1"
+        },
+        "family": "physical_chemical_biological",
+        "modality": "water-level",
+        "class": "simulated",
+        "status": "stale",
+        "observed_at": "2026-12-20T10:05:00Z",
+        "received_at": "2026-12-20T10:06:00Z",
+        "payload": {
+          "value": 2.0
+        },
+        "metadata": {
+          "unit": "m",
+          "location_scope": "hydrology-fixture"
+        },
+        "limitations": [
+          "Synthetische Fixture; TTL absichtlich überschritten.",
+          "TTL überschritten: 14100.000s > 3600s."
+        ],
+        "validation_errors": [],
+        "chronos": {
+          "status": "stale",
+          "age_seconds": 14100.0,
+          "ttl_seconds": 3600
+        }
+      }
+    ]
+  },
+  "muse": null,
+  "policy": {
+    "decision": "DENIED",
+    "errors": [
+      "hydro-level-003:not_assessable",
+      "hydro-rain-003:not_assessable",
+      "hydro-rain-003:unit_mm_required",
+      "two_independent_envelopes_required"
+    ],
+    "operational_effect": "none"
+  },
+  "operational_effect": "none"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "apophis.build-report/v0.3",
+  "synthetic": true,
+  "external_effect": "none",
+  "payload_execution": false,
+  "module": "atlas.hydrology-review",
+  "results": {
+    "hydrology_positive.json": {
+      "status": "allowed",
+      "plausibility": "Plausibel",
+      "muse_called": true
+    },
+    "hydrology_contra.json": {
+      "status": "allowed",
+      "plausibility": "Offen / nicht entscheidbar",
+      "muse_called": true
+    },
+    "hydrology_fail_closed.json": {
+      "status": "not_assessable",
+      "plausibility": "Offen / nicht entscheidbar",
+      "muse_called": false
+    }
+  },
+  "known_limits": [
+    "Keine realen Daten; keine externe Modellanbindung; keine Produktionsfreigabe."
+  ]
+}

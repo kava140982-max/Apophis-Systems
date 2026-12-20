@@ -1,0 +1,15 @@
+{
+  "schema": "apophis.aether-module-manifest/v1",
+  "id": "atlas.hydrology-review",
+  "version": "0.3.0",
+  "classification": "synthetic-first",
+  "purpose": "Evidence-bound hydrology review; no operational effect.",
+  "input_families": ["physical_chemical_biological", "temporal_event"],
+  "modalities": ["water-level", "precipitation"],
+  "external_actions": "disabled",
+  "network": "disabled",
+  "payload_execution": false,
+  "human_review_required": true,
+  "evaluator": "src/apophis_platform/modules/atlas_hydrology.py",
+  "fixtures": ["fixtures/atlas/hydrology_positive.json", "fixtures/atlas/hydrology_contra.json", "fixtures/atlas/hydrology_fail_closed.json"]
+}

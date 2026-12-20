@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aether-core
+  namespace: aether-core
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: aether-core}}
+  template:
+    metadata: {labels: {app: aether-core}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: core
+          image: apophis/aether-core:0.3.0
+          imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          env:
+            - {name: EXTERNAL_ACTIONS, value: disabled}
+            - {name: NETWORK_DEFAULT, value: disabled}
+          ports: [{name: http, containerPort: 8080}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: aether-core, namespace: aether-core}
+spec:
+  selector: {app: aether-core}
+  ports: [{name: http, port: 8080, targetPort: http}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: go-ingest, namespace: aether-ingress}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: go-ingest}}
+  template:
+    metadata: {labels: {app: go-ingest}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: ingest
+          image: apophis/go-ingest:0.3.0
+          imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          env: [{name: EXTERNAL_ACTIONS, value: disabled}]
+          ports: [{name: http, containerPort: 8080}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: go-ingest, namespace: aether-ingress}
+spec:
+  selector: {app: go-ingest}
+  ports: [{name: http, port: 8080, targetPort: http}]

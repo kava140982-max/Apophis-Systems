@@ -1,0 +1,17 @@
+{
+  "schema": "apophis-ingestion-registry/v1",
+  "mode": "receive-normalize-validate",
+  "network_default": "disabled",
+  "external_effect": "none",
+  "ingress_formats": ["json", "ndjson", "csv", "geojson", "cbor", "protobuf", "mqtt-envelope", "can-envelope", "modbus-envelope", "wav-metadata", "image-metadata", "pointcloud-metadata", "log-event"],
+  "modality_families": [
+    {"id":"acoustic_vibration","examples":["ultrasound","infrasound","seismic","structural vibration","hydroacoustic"],"required_metadata":["sample_rate_hz","unit","location_scope"],"default_class":"measured","safety":"no_person_identification; preserve calibration"},
+    {"id":"electromagnetic_optical","examples":["radar","lidar","infrared","thermal","multispectral","hyperspectral","rf"],"required_metadata":["sensor_type","unit_or_band","location_scope"],"default_class":"measured","safety":"authorized sensing only; no covert collection"},
+    {"id":"machine_logic","examples":["embedding","graph","ontology","protobuf","mqtt","can","modbus","hash","signature","zk-proof"],"required_metadata":["schema_or_protocol","producer","payload_digest"],"default_class":"calculated","safety":"schema validation; no automatic command execution"},
+    {"id":"physical_chemical_biological","examples":["electric field","magnetic field","gas","water quality","dna environmental","imu","biosignal"],"required_metadata":["unit","calibration_ref","location_scope"],"default_class":"measured","safety":"sensitive/health data requires explicit authorization and aggregation"},
+    {"id":"temporal_event","examples":["log","audit trail","time series","trajectory","event pattern"],"required_metadata":["observed_at","event_type","location_scope"],"default_class":"measured","safety":"purpose limitation; no person scoring"}
+  ],
+  "quality_gates": ["schema_present", "source_present", "received_at_valid", "classification_present", "unit_or_protocol_present", "limitations_present", "duplicate_digest_check", "authorization_check"],
+  "heuristics": ["temporal_proximity", "source_diversity", "counter_evidence", "robust_baseline_anomaly", "cross_modal_alignment"],
+  "storage_policy": {"raw_payload": "append_only_authorized_store", "normalized_envelope": "audit_store", "derived_features": "reviewable_only", "retention": "policy_defined"}
+}

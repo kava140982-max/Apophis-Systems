@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apophis-systems.example/schemas/platform-evidence-v1.json",
+  "title": "Apophis Platform Evidence Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "evidence_id", "source", "class", "status", "observed_at", "received_at", "payload_digest", "adapter", "limitations"],
+  "properties": {
+    "schema": {"const": "apophis.platform-evidence/v1"},
+    "evidence_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "source": {"type": "object", "additionalProperties": false, "required": ["source_id", "source_version"], "properties": {"source_id": {"type": "string", "minLength": 1}, "source_version": {"type": "string", "minLength": 1}, "artifact_ref": {"type": ["string", "null"]}}},
+    "class": {"enum": ["simulation", "measured", "calculated", "estimated", "simulated", "unavailable", "review"]},
+    "status": {"enum": ["unverified", "corroborated", "disputed", "stale", "not_assessable"]},
+    "observed_at": {"type": ["string", "null"], "format": "date-time"},
+    "received_at": {"type": "string", "format": "date-time"},
+    "payload_digest": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "adapter": {"type": "object", "additionalProperties": false, "required": ["id", "version"], "properties": {"id": {"type": "string"}, "version": {"type": "string"}}},
+    "data_classification": {"enum": ["synthetic", "public", "internal", "personal", "sensitive", "unknown"]},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "derivation_refs": {"type": "array", "items": {"type": "string"}}
+  }
+}

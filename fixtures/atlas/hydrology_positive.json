@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "fixture_id": "hydrology-positive-v1",
+  "reference_time": "2026-12-20T12:10:00Z",
+  "envelopes": [
+    {"schema":"apophis.ingestion-envelope/v1","evidence_id":"hydro-rain-001","source":{"source_id":"synthetic-rain-gauge","source_version":"fixture-v1"},"family":"physical_chemical_biological","modality":"precipitation","class":"simulated","status":"unverified","observed_at":"2026-12-20T12:00:00Z","received_at":"2026-12-20T12:01:00Z","payload":{"value":18},"metadata":{"unit":"mm","location_scope":"hydrology-fixture"},"limitations":["Synthetische Fixture; keine reale Messung."],"validation_errors":[]},
+    {"schema":"apophis.ingestion-envelope/v1","evidence_id":"hydro-level-001","source":{"source_id":"synthetic-water-gauge","source_version":"fixture-v1"},"family":"physical_chemical_biological","modality":"water-level","class":"simulated","status":"unverified","observed_at":"2026-12-20T12:05:00Z","received_at":"2026-12-20T12:06:00Z","payload":{"value":2.1},"metadata":{"unit":"m","location_scope":"hydrology-fixture"},"limitations":["Synthetische Fixture; keine reale Messung."],"validation_errors":[]}
+  ]
+}

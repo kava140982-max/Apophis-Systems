@@ -1,0 +1,68 @@
+{
+  "schema": "apophis-european-platform/profiles-v1",
+  "platform_name": "Apophis-Systems",
+  "core": "aether",
+  "product_family_ref": "config/product-family-v1.json",
+  "profiles": [
+    {
+      "id": "evidence-lab",
+      "name": "Lokales Evidence Lab",
+      "purpose": "CSP-Simulation und Green_Eye-Beobachtungen getrennt importieren, validieren und im lokalen ACSC-Ledger prüfen.",
+      "components": ["csp", "green-eye-geic", "acsc", "toolbox-workbench"],
+      "capabilities": ["m36", "m37", "m42", "m54"],
+      "activation": {"csp": "adapter", "green-eye-geic": "adapter", "acsc": "local-ledger", "toolbox-workbench": "case-evaluator", "toolbox-modules": "catalog-only"},
+      "network": "disabled",
+      "data_default": "synthetic",
+      "external_actions": "disabled",
+      "maturity": "local integration prototype"
+    },
+    {
+      "id": "simulation-workbench",
+      "name": "Simulationswerkbank",
+      "purpose": "Deklarierte CSP-Simulationsergebnisse versioniert vergleichen und als Simulationsevidenz dokumentieren.",
+      "components": ["csp", "acsc", "toolbox-workbench"],
+      "capabilities": ["m19", "m20", "m28", "m30", "m41", "m49", "m50", "m53"],
+      "activation": {"csp": "adapter", "acsc": "local-ledger", "toolbox-modules": "catalog-only"},
+      "network": "disabled",
+      "data_default": "synthetic",
+      "external_actions": "disabled",
+      "maturity": "configuration target; profile-specific end-to-end checks pending"
+    },
+    {
+      "id": "green-eye-lab",
+      "name": "Green_Eye-Laborprofil",
+      "purpose": "Lokale Green_Eye-Snapshots mit GEIC-Invarianten und ACSC-Evidenzhülle prüfen.",
+      "components": ["green-eye-geic", "acsc", "toolbox-workbench"],
+      "capabilities": ["m02", "m36", "m42", "m49", "m54"],
+      "activation": {"green-eye-geic": "adapter", "acsc": "local-ledger", "toolbox-modules": "catalog-only"},
+      "network": "disabled",
+      "data_default": "explicitly authorized local snapshot or synthetic fixture",
+      "external_actions": "disabled",
+      "maturity": "configuration target; hardware reference measurement pending"
+    },
+    {
+      "id": "assurance-engineering",
+      "name": "Assurance- und Engineering-Profil",
+      "purpose": "Claims, Tests, Artefakte und Grenzen anhand lokaler Assurance-Cases strukturieren.",
+      "components": ["toolbox-workbench", "toolbox-m54", "acsc"],
+      "capabilities": ["m17", "m18", "m31", "m36", "m37", "m38", "m42", "m54"],
+      "activation": {"toolbox-workbench": "case-evaluator", "toolbox-m54": "evidence-classification-only", "toolbox-modules": "catalog-only", "acsc": "local-ledger"},
+      "network": "disabled",
+      "data_default": "synthetic or explicitly authorized local artifacts",
+      "external_actions": "disabled",
+      "maturity": "Workbench locally tested; not certification or independent audit"
+    },
+    {
+      "id": "federated-data-space",
+      "name": "Federierter Datenraum (Zielprofil)",
+      "purpose": "Zukünftiger Adapterverbund mit kontrolliertem Datenaustausch, Semantik und Betreibergrenzen.",
+      "components": ["ontology-core", "data-space-connectors", "policy-service", "deployment-control"],
+      "capabilities": ["m08", "m12", "m14", "m42", "m47", "m52", "m54"],
+      "activation": {"all": "design-only"},
+      "network": "not implemented",
+      "data_default": "no data exchange",
+      "external_actions": "disabled",
+      "maturity": "roadmap; no federation, identity, or connector service implemented"
+    }
+  ]
+}

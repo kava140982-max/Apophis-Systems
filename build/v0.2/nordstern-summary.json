@@ -1,0 +1,19 @@
+{
+  "schema": "apophis-nordstern/v1",
+  "title": "Nordstern — zivile europäische Decision-Intelligence-Architektur",
+  "status": "design-only",
+  "module_count": 8,
+  "module_ids": [
+    "assurance_review",
+    "civil_signals_media",
+    "critical_infrastructure",
+    "environment_hydrology",
+    "geo_space",
+    "governance_legal_budget",
+    "mobility_logistics",
+    "population_buildings"
+  ],
+  "validation": "valid",
+  "errors": [],
+  "external_effect": "none"
+}

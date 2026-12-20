@@ -1,0 +1,13 @@
+{
+  "family": "Apophis-Systems",
+  "core": "Aether Core",
+  "product_lines": [
+    "Nyx Intelligence",
+    "Aegis Assurance",
+    "Atlas Response",
+    "Hermes Markets"
+  ],
+  "dashboard_status": "not_built",
+  "external_actions": "disabled",
+  "synthetic_first": true
+}

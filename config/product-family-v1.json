@@ -1,0 +1,87 @@
+{
+  "schema": "apophis-systems/product-family-v1",
+  "family": {
+    "id": "apophis-systems",
+    "name": "Apophis-Systems",
+    "positioning": "Europäische Decision-Intelligence-Familie für evidenzgebundene Analyse, Resilienz und kontrollierte Datenräume.",
+    "external_effect": "none",
+    "dashboard_status": "not_built"
+  },
+  "core": {
+    "id": "aether",
+    "name": "Aether Core",
+    "role": "Gemeinsamer Vertrauens-, Daten-, Evidenz- und Governance-Kern für alle Produktlinien.",
+    "services": [
+      "identity_access",
+      "data_intake",
+      "ontology",
+      "evidence_provenance",
+      "adapter_conformance",
+      "replay_simulation",
+      "plausibility_engine",
+      "governance_policy",
+      "audit_export",
+      "federation_data_spaces"
+    ],
+    "activation": "local_synthetic_first",
+    "external_actions": "disabled"
+  },
+  "product_lines": [
+    {
+      "id": "nyx",
+      "name": "Nyx Intelligence",
+      "domain": "strategic_intelligence",
+      "purpose": "Evidenzgebundene strategische Analyse, Quellenvergleich, Mustererkennung und Szenarien.",
+      "audiences": ["öffentliche Lagebildstellen", "Unternehmen", "autorisierte Sicherheitsorganisationen"],
+      "allowed_modes": ["evidence_lab", "simulation_workbench", "review"],
+      "forbidden_uses": ["verdeckte Beschaffung", "Personenprofilbildung ohne Rechtsgrundlage", "automatische Maßnahmen"],
+      "data_default": "synthetic_or_explicitly_authorized",
+      "external_actions": "disabled",
+      "maturity": "product-profile-design"
+    },
+    {
+      "id": "aegis",
+      "name": "Aegis Assurance",
+      "domain": "defensive_security_resilience",
+      "purpose": "Defensive Sicherheitslagebilder, Kritische-Infrastruktur-Assurance und Resilienzanalysen.",
+      "audiences": ["Betreiber kritischer Infrastruktur", "öffentliche Hand", "autorisierte Verteidigungs- und Sicherheitsorganisationen"],
+      "allowed_modes": ["assurance_engineering", "evidence_lab", "simulation_workbench"],
+      "forbidden_uses": ["Zielauswahl", "Waffensteuerung", "offensive Schadensoptimierung", "automatische Einsatzbefehle"],
+      "data_default": "synthetic_or_explicitly_authorized",
+      "external_actions": "disabled",
+      "maturity": "product-profile-design"
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas Response",
+      "domain": "crisis_infrastructure_civil_protection",
+      "purpose": "Zivile Krisenlagebilder für Katastrophenschutz, Infrastruktur, Hydrologie, Mobilität und Logistik.",
+      "audiences": ["Katastrophenschutz", "Krisenstäbe", "Infrastrukturbetreiber", "Kommunen"],
+      "allowed_modes": ["evidence_lab", "federated_data_space", "review"],
+      "forbidden_uses": ["automatisierte Evakuierung", "Personenpriorisierung", "automatische Eingriffe"],
+      "data_default": "synthetic_or_explicitly_authorized",
+      "external_actions": "disabled",
+      "maturity": "product-profile-design"
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes Markets",
+      "domain": "markets_trade_economic_signals",
+      "purpose": "Zeitnahe Markt-, Handels-, Devisen- und Lieferkettensignale mit nachvollziehbarer Evidenz.",
+      "audiences": ["Händler", "Unternehmen", "Finanz- und Beschaffungsanalysten"],
+      "allowed_modes": ["evidence_lab", "simulation_workbench", "review"],
+      "forbidden_uses": ["nicht autorisierte Handelsausführung", "Marktmanipulation", "personenbezogene Finanzprofilbildung"],
+      "data_default": "synthetic_or_explicitly_authorized",
+      "external_actions": "disabled",
+      "maturity": "product-profile-design"
+    }
+  ],
+  "shared_rules": {
+    "provenance_required": true,
+    "plausibility_not_probability": true,
+    "human_review_for_high_impact": true,
+    "live_connectors_default": "disabled",
+    "synthetic_first": true,
+    "operational_effect": "none"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "synthetic": true,
+  "fixture_id": "integrity-replay-v1",
+  "scenario": "reused_nonce_and_sequence",
+  "test_key": "synthetic-fixture-key-v1",
+  "reference_time": "2026-12-20T12:00:10Z",
+  "envelopes": [
+    {
+      "schema": "apophis.ingestion-envelope/v1",
+      "evidence_id": "ev-replay-1",
+      "source_id": "synthetic-source-a",
+      "source_sequence": 2,
+      "nonce": "nonce-reused",
+      "observed_at": "2026-12-20T12:00:00Z",
+      "payload": {
+        "value": 11
+      },
+      "payload_digest": "b57b80b5d7d39b62ea39f6159dfa5cea03d8e3589428e0adc7b9d06cd8620e37",
+      "metadata": {
+        "location_scope": "fixture",
+        "lineage_id": "lineage-replay"
+      },
+      "signature": "382dd98d0bfceecda1086608b55ceeeff7233a1cc0e791300d2949972f8ecefa"
+    },
+    {
+      "schema": "apophis.ingestion-envelope/v1",
+      "evidence_id": "ev-replay-2",
+      "source_id": "synthetic-source-a",
+      "source_sequence": 2,
+      "nonce": "nonce-reused",
+      "observed_at": "2026-12-20T12:00:01Z",
+      "payload": {
+        "value": 11
+      },
+      "payload_digest": "b57b80b5d7d39b62ea39f6159dfa5cea03d8e3589428e0adc7b9d06cd8620e37",
+      "metadata": {
+        "location_scope": "fixture",
+        "lineage_id": "lineage-replay"
+      },
+      "signature": "13dc94180bd4067ed8c042adbbba4d0e5e5f11e1859d5efc9c80891cf54f2f1f"
+    }
+  ],
+  "expected": {
+    "mode": "degraded_data",
+    "dispositions": [
+      "quarantined"
+    ]
+  }
+}

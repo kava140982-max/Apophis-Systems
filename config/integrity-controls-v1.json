@@ -1,0 +1,11 @@
+{
+  "schema": "apophis-integrity-controls/v1",
+  "synthetic_first": true,
+  "external_effect": "none",
+  "payload_execution": false,
+  "required_envelope_fields": ["source_id", "evidence_id", "payload_digest", "observed_at", "source_sequence", "nonce", "signature"],
+  "gates": ["signature_verification", "payload_digest_verification", "nonce_replay_check", "source_sequence_check", "clock_skew_check", "schema_unit_scope_check", "lineage_independence_check", "cross_source_consistency_check"],
+  "dispositions": ["accepted", "observed_with_limits", "quarantined", "rejected", "not_assessable"],
+  "quarantine_policy": {"raw_input_preserved": true, "automatic_release": false, "human_review_required": true},
+  "degradation_modes": ["normal", "degraded_data", "conflicted_evidence", "disconnected", "manual_preplanned"]
+}
