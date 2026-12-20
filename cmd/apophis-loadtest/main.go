@@ -5,8 +5,8 @@ import (
 	"flag"
 	"fmt"
 	"os"
-	"sort"
 	"path/filepath"
+	"sort"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -53,7 +53,9 @@ func run(total, workers, queueCapacity int) (ingest.Metrics, error) {
 		}(w)
 	}
 	for i := 0; i < total; i++ {
-		q.Push(ingest.SyntheticRecord(i))
+		if !q.Push(ingest.SyntheticRecord(i)) {
+			rejected.Add(1)
+		}
 	}
 	q.Close()
 	wg.Wait()

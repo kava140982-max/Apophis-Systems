@@ -33,6 +33,8 @@ go test ./...
 - Export einer kleinen Ontologie-Projektion `Source → Evidence → ReviewCase` mit Quelltyp, Provenienz, Status und Scope; Ontologie ist ein neues Apophis-Plattformkonzept, nicht ein Palantir-Produktbestandteil.
 - Integrierte Nutzung der Assurance Workbench als separater lokaler Case-Evaluator. Nur Fall-/Ergebnisdaten werden ausgewertet; keine Toolbox-Module werden automatisch aufgerufen.
 - Fail-closed Tests für Profil-/Katalogregeln und die Trennung von Simulation und Sensorquelle.
+- Lokale Vertrauenskette in `src/apophis_platform/assurance_hardening.py`: Ed25519-Evidenzsignaturen mit Key-ID/Rotation/Widerruf, vollständige Digest-Neuberechnung, Nonce-/Sequenz-Replay-Schutz, bounded JSON-/Pfadgrenzen, einmalige payload-gebundene Freigaben und manipulationsdetektierende Audit-Hashkette.
+- Bounded Go-Queue: Überlastung wird als sichtbares Backpressure-/Rejected-Signal behandelt und blockiert nicht unbeschränkt.
 
 ## Bedienmodell und Aktionsgrenze
 
@@ -65,3 +67,5 @@ Für Apophis-eigene Bestandteile gilt die [Projektlizenz](LICENSE-APOPHIS-SYSTEM
 ## Verifikation und Grenzen
 
 Die lokale Plattformtestsuite deckt den Buildcode ab. Vorhandene upstream-Tests sind separat dokumentiert in `../delivery/BUILD-STATUS.md`: GEIC- und Adaptertests bestanden; ACSC-Gesamtsuite hat einen bereits im unveränderten Baseline-Commit reproduzierten Showcase-Fehler. Toolbox-Berichte dokumentieren isolierte Modultests und Workbenchtests, keinen monolithischen Plattformlauf. Das Build ist keine unabhängige Sicherheitsprüfung, wissenschaftliche Validierung, Sensor-Kalibrierung, externe Prüfung oder Produktionsfreigabe.
+
+Die Hardening-Suite ist ein lokaler synthetischer Nachweis der implementierten Softwarepfade. Schlüsselmaterial bleibt im Prozess und muss für einen realen Betrieb durch einen geprüften KMS/HSM-/Lifecycle-Prozess ersetzt werden. Kubernetes-/Container-Images sind teilweise noch ein Release-Gate, wenn kein verifizierter OCI-Digest vorliegt; reale Hardware-, Sensor-, HIL-, SafeStop-, Netzwerk- und unabhängige Kryptografieprüfungen sind nicht Bestandteil dieses Repositories.

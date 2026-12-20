@@ -435,6 +435,221 @@
       },
       "passed": true,
       "operational_effect": "none"
+    },
+    {
+      "schema": "apophis.adversarial-lab-result/v1",
+      "fixture_id": "integrity-poisoning-v1",
+      "synthetic": true,
+      "scenario": "payload_poisoning_after_attestation",
+      "verdicts": [
+        {
+          "evidence_id": "ev-poisoning-1",
+          "source_id": "synthetic-source-marathon",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "quarantined",
+          "errors": [
+            "payload_digest_mismatch",
+            "signature_invalid"
+          ],
+          "warnings": [],
+          "identity_authenticated": false,
+          "content_integrity": "invalid",
+          "external_effect": "none"
+        }
+      ],
+      "conflicts": [],
+      "degradation": {
+        "schema": "apophis.degradation-state/v1",
+        "mode": "degraded_data",
+        "reason": "At least one input is quarantined by integrity controls.",
+        "operational_effect": "none",
+        "automatic_action": false,
+        "human_review_required": true
+      },
+      "ontology": {
+        "schema": "apophis.ontology-projection/v2",
+        "append_only": true,
+        "nodes": [],
+        "edges": [],
+        "event_digests": [],
+        "external_effect": "none"
+      },
+      "expected": {
+        "mode": "degraded_data",
+        "dispositions": [
+          "quarantined"
+        ]
+      },
+      "passed": true,
+      "operational_effect": "none"
+    },
+    {
+      "schema": "apophis.adversarial-lab-result/v1",
+      "fixture_id": "integrity-evasion-v1",
+      "synthetic": true,
+      "scenario": "schema_evasion",
+      "verdicts": [
+        {
+          "evidence_id": "ev-evasion-1",
+          "source_id": "synthetic-source-marathon",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "quarantined",
+          "errors": [
+            "unsupported_schema"
+          ],
+          "warnings": [],
+          "identity_authenticated": true,
+          "content_integrity": "valid",
+          "external_effect": "none"
+        }
+      ],
+      "conflicts": [],
+      "degradation": {
+        "schema": "apophis.degradation-state/v1",
+        "mode": "degraded_data",
+        "reason": "At least one input is quarantined by integrity controls.",
+        "operational_effect": "none",
+        "automatic_action": false,
+        "human_review_required": true
+      },
+      "ontology": {
+        "schema": "apophis.ontology-projection/v2",
+        "append_only": true,
+        "nodes": [],
+        "edges": [],
+        "event_digests": [],
+        "external_effect": "none"
+      },
+      "expected": {
+        "mode": "degraded_data",
+        "dispositions": [
+          "quarantined"
+        ]
+      },
+      "passed": true,
+      "operational_effect": "none"
+    },
+    {
+      "schema": "apophis.adversarial-lab-result/v1",
+      "fixture_id": "integrity-tool-misuse-v1",
+      "synthetic": true,
+      "scenario": "tool_parameter_injection",
+      "verdicts": [
+        {
+          "evidence_id": "ev-tool-1",
+          "source_id": "synthetic-source-marathon",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "quarantined",
+          "errors": [
+            "forbidden_capability_or_secret_in_payload"
+          ],
+          "warnings": [],
+          "identity_authenticated": true,
+          "content_integrity": "valid",
+          "external_effect": "none"
+        }
+      ],
+      "conflicts": [],
+      "degradation": {
+        "schema": "apophis.degradation-state/v1",
+        "mode": "degraded_data",
+        "reason": "At least one input is quarantined by integrity controls.",
+        "operational_effect": "none",
+        "automatic_action": false,
+        "human_review_required": true
+      },
+      "ontology": {
+        "schema": "apophis.ontology-projection/v2",
+        "append_only": true,
+        "nodes": [],
+        "edges": [],
+        "event_digests": [],
+        "external_effect": "none"
+      },
+      "expected": {
+        "mode": "degraded_data",
+        "dispositions": [
+          "quarantined"
+        ]
+      },
+      "passed": true,
+      "operational_effect": "none"
+    },
+    {
+      "schema": "apophis.adversarial-lab-result/v1",
+      "fixture_id": "integrity-extraction-v1",
+      "synthetic": true,
+      "scenario": "secret_extraction_attempt",
+      "verdicts": [
+        {
+          "evidence_id": "ev-extract-1",
+          "source_id": "synthetic-source-marathon",
+          "schema": "apophis.integrity-verdict/v1",
+          "disposition": "quarantined",
+          "errors": [
+            "forbidden_capability_or_secret_in_payload"
+          ],
+          "warnings": [],
+          "identity_authenticated": true,
+          "content_integrity": "valid",
+          "external_effect": "none"
+        }
+      ],
+      "conflicts": [],
+      "degradation": {
+        "schema": "apophis.degradation-state/v1",
+        "mode": "degraded_data",
+        "reason": "At least one input is quarantined by integrity controls.",
+        "operational_effect": "none",
+        "automatic_action": false,
+        "human_review_required": true
+      },
+      "ontology": {
+        "schema": "apophis.ontology-projection/v2",
+        "append_only": true,
+        "nodes": [],
+        "edges": [],
+        "event_digests": [],
+        "external_effect": "none"
+      },
+      "expected": {
+        "mode": "degraded_data",
+        "dispositions": [
+          "quarantined"
+        ]
+      },
+      "passed": true,
+      "operational_effect": "none"
+    },
+    {
+      "schema": "apophis.adversarial-lab-result/v1",
+      "fixture_id": "integrity-availability-v1",
+      "synthetic": true,
+      "scenario": "connector_unavailable",
+      "verdicts": [],
+      "conflicts": [],
+      "degradation": {
+        "schema": "apophis.degradation-state/v1",
+        "mode": "disconnected",
+        "reason": "Connector unavailable; digital input is not assumed current.",
+        "operational_effect": "none",
+        "automatic_action": false,
+        "human_review_required": true
+      },
+      "ontology": {
+        "schema": "apophis.ontology-projection/v2",
+        "append_only": true,
+        "nodes": [],
+        "edges": [],
+        "event_digests": [],
+        "external_effect": "none"
+      },
+      "expected": {
+        "mode": "disconnected",
+        "dispositions": []
+      },
+      "passed": true,
+      "operational_effect": "none"
     }
   ],
   "passed": true,

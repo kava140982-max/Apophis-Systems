@@ -33,3 +33,17 @@ func TestReplayIsSafeAndDeterministic(t *testing.T) {
 		t.Fatalf("replay failed: %v", err)
 	}
 }
+
+func TestQueueOverflowIsBoundedAndObservable(t *testing.T) {
+	q := NewQueue(1)
+	if !q.Push(SyntheticRecord(1)) {
+		t.Fatal("first push must be accepted")
+	}
+	if q.Push(SyntheticRecord(2)) {
+		t.Fatal("full queue must reject newest record")
+	}
+	_, backpressure := q.Stats()
+	if backpressure != 1 {
+		t.Fatalf("backpressure=%d, want 1", backpressure)
+	}
+}

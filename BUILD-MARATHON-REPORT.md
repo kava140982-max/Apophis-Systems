@@ -21,6 +21,19 @@ Die Matrix umfasst nun Baseline, Replay, signierten Scope-Konflikt, gemeinsame L
 
 Tool-/Credential-artige Payload-Schlüssel führen zu Quarantäne. Widerrufene Schlüssel führen zu Quarantäne und `identity_authenticated: false`. Connector-Ausfall führt zu `disconnected` ohne Annahme aktueller digitaler Evidenz.
 
+## Vertrauenskettensprint — 2026-12-20
+
+Die sechs vom Auftrag geforderten Bereiche wurden lokal zusammengeführt:
+
+1. **Technische Sicherheit:** bounded JSON-/Payload-Größen, Nesting-/Item-Limits, Fail-closed Parsing und symlink-/traversal-sichere Pfade.
+2. **Kryptografische Härtung:** Ed25519-Signaturen, eindeutige Key-IDs, aktive/revokierte Schlüssel, Rotation, Payload-Digest-Neuberechnung sowie Nonce-/Sequenz-Replay-Prüfung.
+3. **Governance:** Capability und Authority bleiben getrennt; Proposal → Approval → einmaliger simulierter Consume bindet Actor, Zweck, Ablauf und Payload-Hash. Selbstfreigabe und Wiederverwendung werden abgelehnt.
+4. **Integration:** Go-Queue-Überlastung ist bounded und sichtbar; der bestehende Container-/Kubernetes-Stand bleibt non-root, no-new-privileges, read-only und network-restricted.
+5. **Adversarial/Resilience:** Mutation, ungültige Signatur, Replay, Key-Widerruf, Audit-Manipulation, Duplicate-Event, Path-Traversal, Symlink-Escape, Input-Limits und Queue-Overflow regressiv getestet.
+6. **Nachweisbarkeit:** Tests, JSON-Reports und `build/release-manifest.json` werden maschinenlesbar erzeugt; positive Ergebnisse bleiben auf `external_effect: none` bzw. `simulated_execution_only` begrenzt.
+
+Zusatznachweise dieses Laufs: Python **48/48** Tests, Go `go test ./...`, `go vet ./...`, Schema-/Build-/Security-/Resilienz-Gates bestanden; bounded Go-Lasttest mit 10.000 synthetischen Events und Queue 16 erzeugte sichtbar Backpressure-Rejections ohne Blockierung und ohne externe Wirkung.
+
 ## Deploymentstatus
 
 PostgreSQL ist mit einem verifizierten OCI-Digest gepinnt. MinIO ist nur versioniert getaggt, weil in der Arbeitsumgebung kein verifizierbarer Digest der offiziellen Registry abgerufen werden konnte. Die internen Aether-Images benötigen nach dem signierten Build ebenfalls Digests. Diese drei Punkte bleiben Release-Gates und werden nicht als erledigt behauptet.
@@ -31,3 +44,4 @@ PostgreSQL ist mit einem verifizierten OCI-Digest gepinnt. MinIO ist nur version
 - Kein Kubernetes-Apply und kein Cluster-Test.
 - Kein öffentlicher Release oder Tag.
 - Keine realen Daten, Credentials, Live-Konnektoren oder externen Aktionen.
+- Kein unabhängiger kryptografischer Review, kein KMS/HSM-Key-Lifecycle, kein Kubernetes-Apply und kein HIL-/Hardware-/Sensor-/SafeStop-Nachweis. MinIO und interne Images bleiben bis zu verifizierten OCI-Digests Release-Gates.

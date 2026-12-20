@@ -147,20 +147,24 @@ type Queue struct {
 func NewQueue(capacity int) *Queue {
 	return &Queue{ch: make(chan Record, capacity)}
 }
-func (q *Queue) Push(r Record) {
+
+// Push is bounded: a full queue rejects the newest record and returns false.
+// It never blocks indefinitely and never drops silently.
+func (q *Queue) Push(r Record) bool {
 	select {
 	case q.ch <- r:
+		q.mu.Lock()
+		if len(q.ch) > q.maxDepth {
+			q.maxDepth = len(q.ch)
+		}
+		q.mu.Unlock()
+		return true
 	default:
 		q.mu.Lock()
 		q.backpressure++
 		q.mu.Unlock()
-		q.ch <- r
+		return false
 	}
-	q.mu.Lock()
-	if len(q.ch) > q.maxDepth {
-		q.maxDepth = len(q.ch)
-	}
-	q.mu.Unlock()
 }
 func (q *Queue) Pop() (Record, bool) {
 	r, ok := <-q.ch
