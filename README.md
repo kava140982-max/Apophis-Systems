@@ -4,6 +4,8 @@
 
 Der lokale MVP führt weiterhin die vier bereitgestellten Apophis-Artefakte als technische Profile und Integrationsgrenzen zusammen: CivilianSafetyPlattform (CSP), Command Center (ACSC), Green_Eye/GEIC sowie Apophis AI Toolbox v0.3.0 einschließlich Assurance Workbench und M54.
 
+[Deutsch] · [English](README.en.md) · [Français](README.fr.md)
+
 **Dies ist ein tatsächlich ausführbarer lokaler Integrationsbuild, aber noch keine verteilte europäische Cloud-/Edge-Plattform.** Der erste Build demonstriert ein Evidence Lab: Ein synthetischer CSP-Report und ein synthetischer Green_Eye-Datensatz werden vom ACSC-Adapter und dem GEIC-Invariant-Core geprüft und gemeinsam in dieselbe lokale ACSC-Ledgerinstanz importiert. Beide bleiben daher als `simulation` klassifiziert. Mit realem, entsprechend markiertem Sensorinput nutzt der Adapter `local_sensor`, weiterhin `unverified`. Eine synthetische Assurance-Case-Datei wird mit der Toolbox Workbench separat bewertet.
 
 ## Schnellstart (im Manus-Arbeitsbereich)
