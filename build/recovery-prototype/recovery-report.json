@@ -1,0 +1,24 @@
+{
+  "schema": "apophis.recovery-prototype-report/v1",
+  "synthetic": true,
+  "results": [
+    {
+      "case": "crash_before_commit",
+      "passed": true
+    },
+    {
+      "case": "response_loss_after_commit",
+      "passed": true
+    },
+    {
+      "case": "process_restart",
+      "passed": true
+    },
+    {
+      "case": "tampered_storage_quarantine",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "external_effect": "none"
+}
