@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"sort"
+	"path/filepath"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -80,6 +81,9 @@ func main() {
 	report := map[string]any{"schema": "apophis-go-load-report/v1", "runtime": "go", "mode": "synthetic", "metrics": metrics, "limits": []string{"Synthetic only; no live connectors; no dashboard; plausibility not run."}}
 	raw, _ := json.MarshalIndent(report, "", "  ")
 	raw = append(raw, '\n')
+	if err := os.MkdirAll(filepath.Dir(*out), 0755); err != nil {
+		panic(err)
+	}
 	if err := os.WriteFile(*out, raw, 0644); err != nil {
 		panic(err)
 	}

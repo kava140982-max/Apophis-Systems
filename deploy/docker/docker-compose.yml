@@ -23,6 +23,8 @@ services:
       context: ../..
       dockerfile: deploy/docker/Dockerfile.golang
     environment: {EXTERNAL_ACTIONS: disabled}
+    command: ["-out", "/app/build/v0.2/go-load-report.json"]
+    tmpfs: [/app/build]
     networks: [ingress, core]
   aether-core:
     build:
@@ -32,6 +34,7 @@ services:
     networks: [core, storage]
     cap_drop: [ALL]
     read_only: true
+    tmpfs: [/app/build]
     security_opt: [no-new-privileges:true]
 networks:
   ingress: {}
