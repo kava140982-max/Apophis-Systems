@@ -1,0 +1,9 @@
+{
+  "name": "apophis-systems-gitpage",
+  "private": true,
+  "description": "Static Apophis-Systems GitHub Pages site",
+  "scripts": {
+    "test": "node --test tests/live-register-filter.test.cjs",
+    "test:live-register": "node --test tests/live-register-filter.test.cjs"
+  }
+}

@@ -1,0 +1,565 @@
+{
+  "schema": "apophis-live-source-registry/v1",
+  "source_check_at": "2026-12-20T15:11:21.482Z",
+  "source_check_total": 29,
+  "live_activation": "disabled",
+  "external_effect": "none",
+  "plausibility": "not_run",
+  "sources": [
+    {
+      "source_id": "yahoo_dax",
+      "name": "DAX / TecDAX (Yahoo Chart)",
+      "category": "Börse & Märkte",
+      "entity": "IndexPrice",
+      "sync": "poll-5m",
+      "auth": "none",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGDAXI?range=1d&interval=5m",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 1,
+      "latency_ms": 1744,
+      "via": "superFetch",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "ecb_fx",
+      "name": "EZB Euro-Referenzkurse",
+      "category": "Börse & Märkte",
+      "entity": "ExchangeRate",
+      "sync": "poll-1h",
+      "auth": "none",
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 29,
+      "latency_ms": 212,
+      "via": "superFetch",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "coingecko",
+      "name": "CoinGecko BTC/ETH (EUR)",
+      "category": "Börse & Märkte",
+      "entity": "CryptoPrice",
+      "sync": "poll-5m",
+      "auth": "none",
+      "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=eur",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 2,
+      "latency_ms": 317,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "openmeteo",
+      "name": "Open-Meteo Wetter (Wiesbaden)",
+      "category": "Wetter & Umwelt",
+      "entity": "Weather",
+      "sync": "poll-15m",
+      "auth": "none",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=50.082&longitude=8.242&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m&timezone=Europe%2FBerlin",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 1,
+      "latency_ms": 207,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "openmeteo_aq",
+      "name": "Open-Meteo Luftqualität (Wiesbaden)",
+      "category": "Wetter & Umwelt",
+      "entity": "AirQuality",
+      "sync": "poll-1h",
+      "auth": "none",
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=50.082&longitude=8.242&current=pm2_5,pm10,ozone,nitrogen_dioxide&timezone=Europe%2FBerlin",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 1,
+      "latency_ms": 204,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "dwd_warnings",
+      "name": "DWD Amtliche Warnungen (DE)",
+      "category": "Wetter & Umwelt",
+      "entity": "Warning",
+      "sync": "poll-10m",
+      "auth": "none",
+      "url": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 218,
+      "latency_ms": 208,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "ec_strompreis",
+      "name": "Strompreis Day-Ahead DE-LU",
+      "category": "Energie",
+      "entity": "ElectricityPrice",
+      "sync": "poll-15m",
+      "auth": "none",
+      "url": "https://api.energy-charts.info/v2/price_current?bzn=DE-LU",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 1,
+      "latency_ms": 1221,
+      "via": "superFetch",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "ec_public_power",
+      "name": "Stromerzeugung DE (öffentliche Nettokraftwerke)",
+      "category": "Energie",
+      "entity": "Generation",
+      "sync": "poll-15m",
+      "auth": "none",
+      "url": "https://api.energy-charts.info/v2/public_power?country=de",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 21,
+      "latency_ms": 2455,
+      "via": "superFetch",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "pegel_stations",
+      "name": "Pegelonline WSV — Messstationen (Bund)",
+      "category": "Wasser & Pegel",
+      "entity": "Station",
+      "sync": "poll-1h",
+      "auth": "none",
+      "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations.json",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 788,
+      "latency_ms": 474,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "osm_overpass",
+      "name": "OSM Overpass — Ladestationen (Ausschnitt WI)",
+      "category": "Mobilität & Verkehr",
+      "entity": "ChargingStation",
+      "sync": "live",
+      "auth": "none",
+      "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnode%5B%22amenity%22%3D%22charging_station%22%5D(50.000%2C8.130%2C50.180%2C8.380)%3Bout%20body%20300%3B",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 180,
+      "latency_ms": 42339,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "oepnv_rest",
+      "name": "transport.rest — DB/ÖPNV-Stationen",
+      "category": "Mobilität & Verkehr",
+      "entity": "Station",
+      "sync": "live",
+      "auth": "none",
+      "url": null,
+      "observed_status": "unavailable",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": null,
+      "latency_ms": 1167,
+      "via": null,
+      "limitations": [
+        "Error: Failed to fetch"
+      ]
+    },
+    {
+      "source_id": "opensky",
+      "name": "OpenSky — Flugzeuge über DE (Ausschnitt)",
+      "category": "Mobilität & Verkehr",
+      "entity": "Flight",
+      "sync": "live",
+      "auth": "none",
+      "url": null,
+      "observed_status": "unavailable",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": null,
+      "latency_ms": 1375,
+      "via": null,
+      "limitations": [
+        "Error: Failed to fetch"
+      ]
+    },
+    {
+      "source_id": "osm_tiles",
+      "name": "OSM-Kacheln Deutschland (FOSSGIS)",
+      "category": "Mobilität & Verkehr",
+      "entity": "Basemap",
+      "sync": "live",
+      "auth": "none",
+      "url": "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
+      "observed_status": "configured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": null,
+      "latency_ms": 0,
+      "via": "image-layer",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "piveau_search",
+      "name": "Open Data WI — Piveau-Suche „lade“",
+      "category": "Wiesbaden & GovData",
+      "entity": "Dataset",
+      "sync": "daily-snapshot",
+      "auth": "none",
+      "url": "https://opendata.cloud.wiesbaden.de/api/hub/search/search?filter=dataset&limit=5&q=lade",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 1,
+      "latency_ms": 568,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "wiesbaden_csv",
+      "name": "Open Data WI — Ladesäulen-CSV (BNetzA-Register)",
+      "category": "Wiesbaden & GovData",
+      "entity": "ChargingStation",
+      "sync": "daily-snapshot",
+      "auth": "none",
+      "url": "https://opendata.cloud.wiesbaden.de/api/hub/store//data/696ad14eab5ad02500bdfaa1",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 745,
+      "latency_ms": 977,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "govdata_search",
+      "name": "GovData CKAN-Suche „ladesaeulen“",
+      "category": "Wiesbaden & GovData",
+      "entity": "Dataset",
+      "sync": "daily-snapshot",
+      "auth": "none",
+      "url": "https://www.govdata.de/ckan/api/3/action/package_search?q=ladesaeulen&rows=10",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 6,
+      "latency_ms": 14,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "wms_emobil",
+      "name": "WMS Wiesbaden — E-Ladesäulen Bestand/Planung",
+      "category": "Wiesbaden & GovData",
+      "entity": "ImageOverlay",
+      "sync": "live",
+      "auth": "none",
+      "url": "https://geoportal.wiesbaden.de/cgi-bin/mapserv.fcgi?map=d%3A%2Fopenwimap%2Fumn%2Fmap%2Fobjekte%2Fe-mobil.map",
+      "observed_status": "configured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": null,
+      "latency_ms": 0,
+      "via": "image-layer",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "wms_bezirke",
+      "name": "WMS Wiesbaden — Ortsbezirke",
+      "category": "Wiesbaden & GovData",
+      "entity": "ImageOverlay",
+      "sync": "live",
+      "auth": "none",
+      "url": "https://geoportal.wiesbaden.de/cgi-bin/mapserv.fcgi?map=d%3A%2Fopenwimap%2Fumn%2Fmap%2Fgrundlagen%2Fortsbezirke.map",
+      "observed_status": "configured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": null,
+      "latency_ms": 0,
+      "via": "image-layer",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "commune_0",
+      "name": "Kommunen-GeoJSON — Meerbusch",
+      "category": "Wiesbaden & GovData",
+      "entity": "ChargingStation",
+      "sync": "daily-snapshot",
+      "auth": "none",
+      "url": "https://opendata.rhein-kreis-neuss.de/api/v2/catalog/datasets/meerbusch-e-ladesaeulen0/exports/geojson",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 40,
+      "latency_ms": 1788,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "commune_1",
+      "name": "Kommunen-GeoJSON — Grevenbroich",
+      "category": "Wiesbaden & GovData",
+      "entity": "ChargingStation",
+      "sync": "daily-snapshot",
+      "auth": "none",
+      "url": "https://opendata.rhein-kreis-neuss.de/api/v2/catalog/datasets/grevenbroich-e-ladesaeulen/exports/geojson",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 46,
+      "latency_ms": 3137,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "usgs_quakes",
+      "name": "USGS Erdbeben (M≥4.5, 24h)",
+      "category": "Warnungen & Geo",
+      "entity": "Earthquake",
+      "sync": "poll-5m",
+      "auth": "none",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 18,
+      "latency_ms": 195,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "nominatim",
+      "name": "Nominatim Geocoding (Wiesbaden)",
+      "category": "Warnungen & Geo",
+      "entity": "GeoPlace",
+      "sync": "live",
+      "auth": "none",
+      "url": "https://nominatim.openstreetmap.org/search?q=Wiesbaden&format=json&limit=1",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 1,
+      "latency_ms": 217,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "iss",
+      "name": "ISS-Position (live)",
+      "category": "Weltraum & Netze",
+      "entity": "Satellite",
+      "sync": "live",
+      "auth": "none",
+      "url": "https://api.wheretheiss.at/v1/satellites/25544",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 1,
+      "latency_ms": 1706,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "nasa_neo",
+      "name": "NASA NeoWs — Asteroiden (heute/morgen)",
+      "category": "Weltraum & Netze",
+      "entity": "Asteroid",
+      "sync": "poll-1h",
+      "auth": "demo-key",
+      "url": "https://api.nasa.gov/neo/rest/v1/feed?start_date=2026-12-20&end_date=2026-12-21&api_key=DEMO_KEY",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 11,
+      "latency_ms": 293,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "ripestat",
+      "name": "RIPEstat — Präfixe AS3320 (DTAG)",
+      "category": "Weltraum & Netze",
+      "entity": "NetworkPrefix",
+      "sync": "poll-1h",
+      "auth": "none",
+      "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS3320",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 983,
+      "latency_ms": 633,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "wikimedia_sse",
+      "name": "Wikimedia EventStreams (RecentChange, SSE)",
+      "category": "Streams & Sensoren",
+      "entity": "WikiEdit",
+      "sync": "live (SSE-Stream)",
+      "auth": "none",
+      "url": "https://stream.wikimedia.org/v2/stream/recentchange",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 5,
+      "latency_ms": 708,
+      "via": "EventSource(sample)",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "sensor_community",
+      "name": "Sensor.Community — Feinstaub/Wetter (Umkreis WI)",
+      "category": "Streams & Sensoren",
+      "entity": "SensorMeasurement",
+      "sync": "poll-5m",
+      "auth": "none",
+      "url": "https://data.sensor.community/airrohr/v1/filter/area=50.082,8.242,5",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 24,
+      "latency_ms": 6956,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "radio_browser",
+      "name": "Radio-Browser — Top-Radiosendungen (Votes)",
+      "category": "Streams & Sensoren",
+      "entity": "RadioStation",
+      "sync": "poll-1h",
+      "auth": "none",
+      "url": "https://de1.api.radio-browser.info/json/stations/topvote/10?order=votes&reverse=true",
+      "observed_status": "measured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": 10,
+      "latency_ms": 397,
+      "via": "direct",
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    },
+    {
+      "source_id": "tankerkönig",
+      "name": "Tankerkönig — Benzinpreise (Wiesbaden 5 km)",
+      "category": "Benzinpreise",
+      "entity": "FuelStation",
+      "sync": "poll-5m",
+      "auth": "free-key",
+      "url": null,
+      "observed_status": "not_configured",
+      "live_enabled": false,
+      "last_checked_at": "2026-12-20T15:11:21.482Z",
+      "sample_count": null,
+      "latency_ms": 0,
+      "via": null,
+      "limitations": [
+        "Imported from external API check; freshness must be revalidated before use.",
+        "No plausibility level assigned at registry import."
+      ]
+    }
+  ],
+  "summary": {
+    "measured": 23,
+    "unavailable": 2,
+    "configured": 3,
+    "not_configured": 1
+  }
+}

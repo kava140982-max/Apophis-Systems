@@ -6,6 +6,7 @@
   <meta name="description" content="Apophis-Systems — Informationen zusammenführen, Herkunft prüfen und Entscheidungen nachvollziehbar machen.">
   <meta name="theme-color" content="#0b0d0d">
   <title>Apophis-Systems | Information · Prüfung · Entscheidung</title>
+  <link rel="icon" href="assets/brand/apophis-favicon.svg" type="image/svg+xml">
   <style>
     :root {
       --ink: #090b0b;
@@ -119,13 +120,55 @@
       h1 { font-size: 3.2rem; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; transform: none !important; } }
+
+    .api-summary { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1px; border: 1px solid var(--line); background: var(--line); }
+    .api-intro, .api-ledger { padding: 30px; background: var(--ink); }
+    .api-intro h3 { margin: 18px 0 10px; font-size: 2rem; letter-spacing: -.04em; }
+    .api-intro p { max-width: 650px; color: var(--muted); }
+    .api-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .api-badge { padding: 8px 10px; border: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+    .api-badge b { color: var(--text); font-size: 1.1rem; margin-right: 5px; }
+    .api-ledger { display: grid; gap: 13px; align-content: start; }
+    .api-ledger-row { display: flex; justify-content: space-between; gap: 18px; padding-bottom: 13px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    .api-ledger-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .api-ledger-row strong { color: var(--text); font-weight: 550; text-align: right; }
+    .api-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 28px 0 16px; }
+    .api-controls label { color: var(--quiet); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+    .api-controls select { padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--ink); color: var(--text); font: inherit; font-size: .8rem; }
+    .api-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+    .api-card { min-height: 205px; padding: 22px; background: var(--ink); }
+    .api-card:hover, .api-card:focus-within { background: var(--panel); }
+    .api-card-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .api-card h3 { margin: 13px 0 8px; font-size: 1rem; letter-spacing: -.02em; }
+    .api-card p { margin-bottom: 0; color: var(--muted); font-size: .82rem; }
+    .api-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; color: var(--quiet); font-size: .7rem; }
+    .api-meta span { padding: 5px 7px; border: 1px solid var(--line); }
+    .api-status { display: inline-flex; align-items: center; gap: 6px; color: var(--signal); font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; }
+    .api-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px var(--signal-soft); }
+    .api-status[data-status="unavailable"] { color: var(--warm); }
+    .api-status[data-status="configured"] { color: var(--muted); }
+    .api-status[data-status="not_configured"] { color: #e7a37d; }
+    .api-footnote { margin-top: 16px; color: var(--quiet); font-size: .75rem; }
+    @media (max-width: 850px) { .api-summary { grid-template-columns: 1fr; } .api-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .api-grid { grid-template-columns: 1fr; } .api-intro, .api-ledger { padding: 22px; } }
+
+    .catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+    .catalog-card { min-height: 285px; padding: 27px; background: var(--ink); }
+    .catalog-card:hover { background: var(--panel); }
+    .catalog-card h3 { margin: 42px 0 12px; font-size: 1.55rem; letter-spacing: -.04em; }
+    .catalog-card p { max-width: 480px; margin-bottom: 20px; color: var(--muted); }
+    .catalog-question { color: var(--signal); font-size: .78rem; }
+    .catalog-output { display: inline-flex; padding: 7px 9px; border: 1px solid var(--line); color: var(--text); font-size: .74rem; }
+    .catalog-principle { margin-top: 28px; padding: 24px 28px; border-left: 2px solid var(--signal); background: var(--signal-soft); }
+    .catalog-principle p { max-width: 760px; margin: 0; color: var(--text); font-size: 1.2rem; letter-spacing: -.02em; }
+    @media (max-width: 560px) { .catalog-grid { grid-template-columns: 1fr; } .catalog-card { min-height: 235px; } }
   </style>
 </head>
 <body>
   <div class="topline"><div class="shell"><span>Apophis-Systems · Kai Valenta</span><span>Information · Prüfung · Entscheidung</span></div></div>
   <header class="shell nav">
     <a class="wordmark" href="#top" aria-label="Apophis-Systems Startseite"><img src="assets/brand/apophis-mark-dark.png" alt="Apophis-Systems Logo"> <span>Apophis-Systems</span></a>
-    <nav class="navlinks" aria-label="Hauptnavigation"><a href="#system">System</a><a href="#produkte">Produktlinien</a><a href="#nachweis">Nachweis</a><a href="https://github.com/kava140982-max/Apophis-Systems">GitHub ↗</a><span class="lang-switch" aria-label="Sprache auswählen"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></span></nav>
+    <nav class="navlinks" aria-label="Hauptnavigation"><a href="#system">System</a><a href="#produkte">Produktlinien</a><a href="#katalog">Katalog</a><a href="#nachweis">Nachweis</a><a href="#live">Live-Register</a><a href="https://github.com/kava140982-max/Apophis-Systems">GitHub ↗</a><span class="lang-switch" aria-label="Sprache auswählen"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></span></nav>
   </header>
 
   <main id="top">
@@ -154,6 +197,20 @@
       </div>
     </section>
 
+
+    <section class="section" id="katalog">
+      <div class="shell">
+        <div class="section-head"><div class="kicker">03 · Anwendungskatalog</div><div><h2>Wenn Informationen schneller wachsen als Vertrauen.</h2><p class="section-intro">Künstliche Intelligenz beschleunigt Analyse und Handlung. Damit steigt der Wert eines Systems, das Herkunft, Widerspruch und Verantwortung sichtbar hält. Gute Entscheidungen brauchen gute Informationen und ein Team, das sie prüfen kann.</p></div></div>
+        <div class="catalog-grid">
+          <article class="catalog-card"><span class="card-index">NYX INTELLIGENCE</span><h3>Aus verstreuten Quellen ein belastbares Lagebild machen.</h3><p class="catalog-question">Für Intelligence-, Analyse- und Strategieteams</p><p>Quellen vergleichen, Beziehungen erkennen und Unsicherheit markieren, bevor aus einer Hypothese eine scheinbare Tatsache wird.</p><span class="catalog-output">Output · vergleichbare Evidenz</span></article>
+          <article class="catalog-card"><span class="card-index">AEGIS ASSURANCE</span><h3>Prüfungen so dokumentieren, dass andere sie nachvollziehen können.</h3><p class="catalog-question">Für Engineering-, Security- und Compliance-Teams</p><p>Nachweise, Tests, Signaturen und Freigaben in einen kontrollierten Prüfpfad bringen, statt Entscheidungen in Einzeldateien zu verlieren.</p><span class="catalog-output">Output · prüfbarer Review Case</span></article>
+          <article class="catalog-card"><span class="card-index">ATLAS RESPONSE</span><h3>In Krisenlagen schneller orientieren, ohne Unsicherheit zu verstecken.</h3><p class="catalog-question">Für Leitstellen, Infrastruktur- und Katastrophenschutzteams</p><p>Informationen aus Wetter, Wasser, Verkehr und Infrastruktur zusammenführen und sichtbar machen, welche Quelle welchen Teil des Bildes trägt.</p><span class="catalog-output">Output · begründetes Lagebild</span></article>
+          <article class="catalog-card"><span class="card-index">HERMES MARKETS</span><h3>Markt- und Lieferkettenentscheidungen mit Herkunft versehen.</h3><p class="catalog-question">Für Risiko-, Einkaufs- und Operations-Teams</p><p>Preis-, Liefer- und Partnerinformationen auswerten, Datenlücken erkennen und die Freigabe an eine nachvollziehbare Begründung binden.</p><span class="catalog-output">Output · verantwortbare Entscheidung</span></article>
+        </div>
+        <div class="catalog-principle"><p>Feuer mit Feuer zu bekämpfen heißt heute oft: noch mehr Daten auf noch mehr Daten zu stapeln. Apophis setzt davor einen prüfbaren Zusammenhang: Woher kommt die Information, worauf bezieht sie sich, was stützt oder widerlegt sie, wer hat geprüft und wer darf handeln?</p></div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="shell">
         <div class="section-head"><div class="kicker">03 · So funktioniert es</div><div><h2>Von der Quelle zur begründeten Entscheidung.</h2><p class="section-intro">Apophis trennt technische Verarbeitung von menschlicher Verantwortung. Das Ergebnis ist ein prüfbarer Ablauf, keine automatische Krisenentscheidung.</p></div></div>
@@ -163,32 +220,47 @@
 
     <section class="section" id="nachweis">
       <div class="shell">
-        <div class="section-head"><div class="kicker">04 · Technischer Nachweis</div><div><h2>Heute ausführbar. Transparent begrenzt.</h2><p class="section-intro">Der aktuelle Stand ist ein lokaler Integrationsprototyp mit automatisierten Gates. Die Seite trennt bewusst zwischen implementierten Nachweisen und den nächsten Produktionsfragen.</p></div></div>
+        <div class="section-head"><div class="kicker">05 · Technischer Nachweis</div><div><h2>Heute ausführbar. Transparent begrenzt.</h2><p class="section-intro">Der aktuelle Stand ist ein lokaler Integrationsprototyp mit automatisierten Gates. Die Seite trennt bewusst zwischen implementierten Nachweisen und den nächsten Produktionsfragen.</p></div></div>
         <div class="status-panel"><div class="status-main"><div class="eyebrow">Baseline status</div><h3>Technische Baseline · acd8be7</h3><p>Der Aether Core verarbeitet synthetische Evidenz, prüft Integrität, kontrolliert Freigaben und dokumentiert den Ablauf. Der persistente Ledger-/Recovery-Prototyp ist als nächster Entwicklungsstand im Repository ergänzt.</p><div class="metric-row"><div class="metric"><b>57/57</b>Python-Tests</div><div class="metric"><b>4/4</b>Recovery-Szenarien</div><div class="metric"><b>SQLite + PostgreSQL</b>Ledger-Modelle</div><div class="metric"><b>0</b>externe Wirkung</div></div></div><aside class="status-side"><div class="kicker">Implementiert</div><ul><li>Ed25519, Digest- und Replay-Prüfungen</li><li>Governance mit gebundener Freigabe</li><li>Append-only-SQL-Modell und Recovery-Prototyp</li><li>CI, SAST, Dependency- und Container-Gates</li></ul></aside></div>
+      </div>
+    </section>
+
+
+    <section class="section" id="live">
+      <div class="shell">
+        <div class="section-head"><div class="kicker">06 · Quellenregister</div><div><h2>29 Quellen. Ein sichtbarer Status.</h2><p class="section-intro">Das ZIP enthält einen protokollierten API-Check vom 20.12.2026. Apophis übernimmt daraus Herkunft, Status und Begrenzungen — nicht blind die Behauptung, dass eine Quelle heute noch erreichbar ist.</p></div></div>
+        <div class="api-summary">
+          <div class="api-intro"><div class="eyebrow">Evidence Lab · importiert</div><h3>Live heißt hier: nachgewiesen, nicht aktiviert.</h3><p>Die Daten stammen aus einem historischen Check. Die Browser-Seite führt keine Live-Fetches aus, setzt keine Ersatzwerte ein und aktiviert keine externe Wirkung.</p><div class="api-badges" id="api-badges" aria-live="polite"><span class="api-badge"><b>29</b>Quellen</span><span class="api-badge"><b>…</b>Status wird geladen</span></div></div>
+          <div class="api-ledger"><div class="kicker">Registry-Gates</div><div class="api-ledger-row"><span>live_activation</span><strong>disabled</strong></div><div class="api-ledger-row"><span>external_effect</span><strong>none</strong></div><div class="api-ledger-row"><span>plausibility</span><strong>not_run</strong></div><div class="api-ledger-row"><span>checked_at</span><strong>20.12.2026 · 15:11 UTC</strong></div></div>
+        </div>
+        <div class="api-controls"><label for="api-filter">Filter</label><select id="api-filter"><option value="all">Alle Status</option><option value="measured">Measured</option><option value="unavailable">Unavailable</option><option value="configured">Configured</option><option value="not_configured">Not configured</option></select><select id="api-category" aria-label="Nach Kategorie filtern"><option value="all">Alle Kategorien</option></select></div>
+        <div class="api-grid" id="api-grid" aria-live="polite"><div class="api-card"><span class="api-status">Registry wird geladen</span><h3>Quellenregister</h3><p>Die importierten API-Artefakte werden aus dem Repository gelesen.</p></div></div>
+        <p class="api-footnote">Quelle: <code>data/live-apis/API-CHECK-2026-12-20.json</code> · Historischer Abrufnachweis, keine aktuelle Messung und keine Plausibilitätsstufe.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="shell">
-        <div class="section-head"><div class="kicker">05 · Einsatzfelder</div><div><h2>Gebaut für Informationslagen mit Verantwortung.</h2><p class="section-intro">Die fachliche Richtung ist breiter als ein einzelnes Modul. Der gemeinsame Nenner ist die nachvollziehbare Verbindung von Information, Prüfung und Zuständigkeit.</p></div></div>
+        <div class="section-head"><div class="kicker">07 · Einsatzfelder</div><div><h2>Gebaut für Informationslagen mit Verantwortung.</h2><p class="section-intro">Die fachliche Richtung ist breiter als ein einzelnes Modul. Der gemeinsame Nenner ist die nachvollziehbare Verbindung von Information, Prüfung und Zuständigkeit.</p></div></div>
         <div class="use-grid"><article class="card"><span class="card-index">KRISENSTÄBE</span><h3>Katastrophenschutz und zivile Lagebilder</h3><p>Unterschiedliche Lageinformationen zusammenführen, Quellen prüfen und Veränderungen dokumentieren.</p></article><article class="card"><span class="card-index">INFRASTRUKTUR</span><h3>Kritische Systeme und Versorgung</h3><p>Abweichungen, Datenlücken und fehlende Nachweise in Energie, Wasser, Verkehr und Technik sichtbar machen.</p></article><article class="card"><span class="card-index">ASSURANCE</span><h3>Technische Prüfung</h3><p>Behauptungen mit Dokumenten, Tests und Messwerten abgleichen und Freigaben nachvollziehbar festhalten.</p></article><article class="card"><span class="card-index">WIRTSCHAFT</span><h3>Logistik, Handel und Märkte</h3><p>Lieferketteninformationen und Marktbeobachtungen in einen gemeinsamen Prüfprozess bringen.</p></article></div>
       </div>
     </section>
 
     <section class="section">
       <div class="shell">
-        <div class="section-head"><div class="kicker">06 · Abgrenzung</div><div><h2>Ein ernsthafter Prototyp ist kein fertiges Einsatzsystem.</h2><p class="section-intro">Apophis nimmt eine ähnliche Problemklasse wie große Daten- und Operationsplattformen in den Blick. Es behauptet keine Funktionsgleichheit mit Palantir Foundry und keine Produktionsreife.</p></div></div>
+        <div class="section-head"><div class="kicker">08 · Abgrenzung</div><div><h2>Ein ernsthafter Prototyp ist kein fertiges Einsatzsystem.</h2><p class="section-intro">Apophis nimmt eine ähnliche Problemklasse wie große Daten- und Operationsplattformen in den Blick. Es behauptet keine Funktionsgleichheit mit Palantir Foundry und keine Produktionsreife.</p></div></div>
         <div class="boundary"><div><h3>Heute nachgewiesen</h3><ul><li>Lokaler, reproduzierbarer Integrationsstand</li><li>Synthetische Evidenz und kontrollierte Adapter</li><li>Prüfbare Signaturen, Hashketten und Freigaben</li><li>Automatisierte Tests und CI</li></ul></div><div><h3>Als Nächstes zu integrieren</h3><ul><li>Dauerhafte KMS-/HSM-Schlüsselverwaltung</li><li>Persistentes Ledger mit externem Integritätsanker</li><li>Recovery nach Datenbank- und Prozessausfall</li><li>Live-Konnektoren, Hardware und unabhängige Validierung</li></ul></div></div>
       </div>
     </section>
   </main>
   <footer><div class="shell"><span>Apophis-Systems | Kai Valenta</span><span><a href="https://github.com/kava140982-max/Apophis-Systems">Repository</a> · <a href="docs/PRODUCTION-ASSURANCE-DESIGN.md">Architektur</a> · <a href="BUILD-MARATHON-REPORT.md">Nachweise</a></span></div></footer>
+  <script src="assets/live-register-utils.js"></script>
   <script>
     // Inline translations keep GitHub Pages fully static: no build, server or external library required.
     const translations = {
       en: {
         '.topline .shell span:last-child': 'Information · Assurance · Decision',
-        '.navlinks a:nth-child(1)': 'System', '.navlinks a:nth-child(2)': 'Product lines', '.navlinks a:nth-child(3)': 'Evidence',
+        '.navlinks a:nth-child(1)': 'System', '.navlinks a:nth-child(2)': 'Product lines', '.navlinks a:nth-child(3)': 'Catalog', '.navlinks a:nth-child(4)': 'Evidence',
         '.hero .eyebrow': 'Modular information and assurance platform', 'h1': 'Understand information. Make decisions traceable.',
         '.hero-copy': '<strong>Apophis-Systems</strong> connects information from different sources, documents provenance and reliability, and makes the basis of assessments and approvals visible.',
         '.hero-actions .primary': 'Explore the system ↓', '.hero-actions .button:nth-child(2)': 'Technical basis ↗',
@@ -199,6 +271,7 @@
         '#produkte .card p': ['Evaluate, compare and connect information from different sources.', 'Make evidence, technical security, reviews and approvals controllable.', 'Bring civil emergencies and infrastructure information into one situation picture.', 'Evaluate market, trade and supply-chain information traceably.'],
         'main > .section:nth-of-type(3) .kicker': '03 · How it works', 'main > .section:nth-of-type(3) h2': 'From source to a reasoned decision.', 'main > .section:nth-of-type(3) .section-intro': 'Apophis separates technical processing from human responsibility. The result is a reviewable process, not an automatic crisis decision.',
         '.flow-step strong': ['Data and sources', 'Provenance', 'Assurance', 'Assessment', 'Human decision'], '.flow-step span:last-child': ['Documents · systems · reports', 'Source · time · purpose', 'Schema · digest · signature', 'Conflict · status · audit', 'Approval · owner · record'],
+        '#katalog .kicker': '03 · Application catalog', '#katalog h2': 'When information grows faster than trust.', '#katalog .section-intro': 'Artificial intelligence accelerates analysis and action. That raises the value of a system that keeps provenance, conflict and responsibility visible. Good decisions need good information and a team that can review it.', '#katalog .catalog-question': ['For intelligence, analysis and strategy teams', 'For engineering, security and compliance teams', 'For control rooms, infrastructure and civil-protection teams', 'For risk, procurement and operations teams'], '#katalog .catalog-output': ['Output · comparable evidence', 'Output · reviewable case', 'Output · reasoned situation picture', 'Output · accountable decision'],
         '#nachweis .kicker': '04 · Technical evidence', '#nachweis h2': 'Executable today. Transparently bounded.', '#nachweis .section-intro': 'The current state is a local integration prototype with automated gates. The page distinguishes implemented evidence from the next production questions.',
         '.status-main h3': 'Technical baseline · acd8be7', '.status-main p': 'The Aether Core processes synthetic evidence, checks integrity, controls approvals and records the flow. The persistent ledger and recovery prototype is now part of the repository.', '.status-side .kicker': 'Implemented', '.status-side li': ['Ed25519, digest and replay checks', 'Governance with bound approval', 'Append-only SQL model and recovery prototype', 'CI, SAST, dependency and container gates'],
         'main > .section:nth-of-type(5) .kicker': '05 · Fields of use', 'main > .section:nth-of-type(5) h2': 'Built for information situations with responsibility.', 'main > .section:nth-of-type(5) .section-intro': 'The direction is broader than one module. The common denominator is a traceable connection between information, assurance and ownership.',
@@ -207,7 +280,7 @@
       },
       fr: {
         '.topline .shell span:last-child': 'Information · Assurance · Décision',
-        '.navlinks a:nth-child(1)': 'Système', '.navlinks a:nth-child(2)': 'Lignes produit', '.navlinks a:nth-child(3)': 'Preuves',
+        '.navlinks a:nth-child(1)': 'Système', '.navlinks a:nth-child(2)': 'Lignes produit', '.navlinks a:nth-child(3)': 'Catalogue', '.navlinks a:nth-child(4)': 'Preuves',
         '.hero .eyebrow': 'Plateforme modulaire d’information et d’assurance', 'h1': 'Comprendre l’information. Rendre les décisions traçables.',
         '.hero-copy': '<strong>Apophis-Systems</strong> relie des informations issues de sources différentes, documente leur provenance et leur fiabilité, et rend visible le fondement des évaluations et validations.',
         '.hero-actions .primary': 'Voir le système ↓', '.hero-actions .button:nth-child(2)': 'Base technique ↗',
@@ -218,6 +291,7 @@
         '#produkte .card p': ['Analyser, comparer et relier des informations provenant de sources différentes.', 'Rendre contrôlables les preuves, la sécurité technique, les contrôles et validations.', 'Réunir les crises civiles et les informations d’infrastructure dans une même situation.', 'Analyser de façon traçable les informations de marché, de commerce et de chaîne logistique.'],
         'main > .section:nth-of-type(3) .kicker': '03 · Fonctionnement', 'main > .section:nth-of-type(3) h2': 'De la source à une décision motivée.', 'main > .section:nth-of-type(3) .section-intro': 'Apophis sépare le traitement technique de la responsabilité humaine. Le résultat est un processus contrôlable, pas une décision de crise automatique.',
         '.flow-step strong': ['Données et sources', 'Provenance', 'Contrôle', 'Évaluation', 'Décision humaine'], '.flow-step span:last-child': ['Documents · systèmes · rapports', 'Source · temps · finalité', 'Schéma · digest · signature', 'Conflit · statut · audit', 'Validation · responsable · registre'],
+        '#katalog .kicker': '03 · Catalogue applicatif', '#katalog h2': 'Quand l’information croît plus vite que la confiance.', '#katalog .section-intro': 'L’intelligence artificielle accélère l’analyse et l’action. La valeur d’un système qui rend visibles la provenance, les conflits et la responsabilité augmente avec elle.', '#katalog .catalog-question': ['Pour les équipes intelligence, analyse et stratégie', 'Pour les équipes engineering, sécurité et conformité', 'Pour les cellules de crise, infrastructures et protection civile', 'Pour les équipes risque, achats et opérations'], '#katalog .catalog-output': ['Sortie · preuves comparables', 'Sortie · dossier contrôlable', 'Sortie · situation motivée', 'Sortie · décision responsable'],
         '#nachweis .kicker': '04 · Preuve technique', '#nachweis h2': 'Exécutable aujourd’hui. Limité en toute transparence.', '#nachweis .section-intro': 'L’état actuel est un prototype d’intégration local avec des contrôles automatisés. La page distingue les preuves implémentées des prochaines questions de production.',
         '.status-main h3': 'Base technique · acd8be7', '.status-main p': 'L’Aether Core traite des preuves synthétiques, vérifie l’intégrité, contrôle les validations et enregistre le flux. Le prototype de registre persistant et de reprise est désormais dans le dépôt.', '.status-side .kicker': 'Implémenté', '.status-side li': ['Contrôles Ed25519, digest et rejeu', 'Gouvernance avec validation liée', 'Modèle SQL append-only et prototype de reprise', 'CI, SAST, dépendances et conteneurs'],
         'main > .section:nth-of-type(5) .kicker': '05 · Domaines d’usage', 'main > .section:nth-of-type(5) h2': 'Conçu pour les situations d’information à responsabilité.', 'main > .section:nth-of-type(5) .section-intro': 'La direction dépasse un seul module. Le dénominateur commun est le lien traçable entre information, contrôle et responsabilité.',
@@ -236,6 +310,24 @@
       document.querySelectorAll('[data-lang]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
       localStorage.setItem('apophis-language', lang);
     }
+
+    async function loadApiRegister() {
+      const grid = document.querySelector('#api-grid'); const badges = document.querySelector('#api-badges');
+      const statusFilter = document.querySelector('#api-filter'); const categoryFilter = document.querySelector('#api-category');
+      let results = [];
+      try { const response = await fetch('assets/api-check-2026-12-20.json'); const payload = await response.json(); results = payload.results || []; }
+      catch (error) { grid.innerHTML = '<div class="api-card"><span class="api-status" data-status="unavailable">nicht geladen</span><h3>Registry nicht verfügbar</h3><p>Der statische Datenbeleg konnte nicht gelesen werden. Es werden keine Ersatzwerte angezeigt.</p></div>'; return; }
+      const counts = ApophisLiveRegisterUtils.summarizeStatuses(results);
+      badges.innerHTML = `<span class="api-badge"><b>${results.length}</b>Quellen</span>${[['measured','gemessen'],['unavailable','nicht erreichbar'],['configured','konfiguriert'],['not_configured','nicht konfiguriert']].map(([key,label]) => `<span class="api-badge"><b>${counts[key] || 0}</b>${label}</span>`).join('')}`;
+      ApophisLiveRegisterUtils.listCategories(results).forEach(category => { const option = document.createElement('option'); option.value = category; option.textContent = category; categoryFilter.appendChild(option); });
+      function render() {
+        const filtered = ApophisLiveRegisterUtils.filterApiResults(results, statusFilter.value, categoryFilter.value);
+        grid.innerHTML = filtered.map(item => { const sample = item.lines && item.lines[0] ? item.lines[0] : 'Kein Messwert protokolliert.'; const statusLabel = { measured: 'gemessen', unavailable: 'nicht erreichbar', configured: 'konfiguriert', not_configured: 'nicht konfiguriert' }[item.status] || item.status; return `<article class="api-card"><div class="api-card-head"><span class="card-index">${item.cat}</span><span class="api-status" data-status="${item.status}">${statusLabel}</span></div><h3>${item.name}</h3><p>${sample}</p><div class="api-meta"><span>${item.entity}</span><span>${item.sync}</span><span>${item.ms ? item.ms + ' ms' : '—'}</span></div></article>`; }).join('') || '<div class="api-card"><span class="api-status">keine Treffer</span><h3>Kein Registereintrag</h3><p>Für diese Filterkombination liegt kein Eintrag vor.</p></div>';
+      }
+      statusFilter.addEventListener('change', render); categoryFilter.addEventListener('change', render); render();
+    }
+    loadApiRegister();
+
     document.querySelectorAll('[data-lang]').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
     const savedLanguage = localStorage.getItem('apophis-language'); if (savedLanguage && translations[savedLanguage]) applyLanguage(savedLanguage);
   </script>
