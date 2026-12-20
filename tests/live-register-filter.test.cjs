@@ -13,6 +13,7 @@ const payload = JSON.parse(fs.readFileSync(
   'utf8',
 ));
 const results = payload.results;
+const supplemental = payload.supplemental;
 
 test('fixture contains the complete imported live-register dataset', () => {
   assert.equal(results.length, 29);
@@ -22,6 +23,12 @@ test('fixture contains the complete imported live-register dataset', () => {
     configured: 3,
     not_configured: 1,
   });
+});
+
+test('supplemental repository API is present without altering the historical fixture', () => {
+  assert.equal(supplemental.length, 1);
+  assert.equal(supplemental[0].id, 'github_repo');
+  assert.equal(supplemental[0].status, 'measured');
 });
 
 test('all filter returns every source', () => {

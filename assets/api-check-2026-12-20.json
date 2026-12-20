@@ -578,5 +578,26 @@
       "at": "2026-12-20T15:11:18.929Z"
     }
   ],
-  "summaryNote": "26 live/bild · 2 nicht erreichbar · 1 Key-Adapter · 0 offen"
+  "summaryNote": "26 live/bild · 2 nicht erreichbar · 1 Key-Adapter · 0 offen",
+  "supplemental": [
+    {
+      "id": "github_repo",
+      "name": "GitHub Repository API — Apophis-Systems",
+      "cat": "Projekt & Provenienz",
+      "entity": "Repository",
+      "sync": "live",
+      "auth": "none",
+      "status": "measured",
+      "count": 1,
+      "ms": 193,
+      "via": "direct",
+      "lines": [
+        "main · Python · 0 offene Issues · zuletzt gepusht 20.12.2026 21:42 UTC"
+      ],
+      "error": null,
+      "url": "https://api.github.com/repos/kava140982-max/Apophis-Systems",
+      "at": "2026-12-20T21:50:49Z",
+      "note": "Supplemental current repository check; original 29-source API check remains historical."
+    }
+  ]
 }
