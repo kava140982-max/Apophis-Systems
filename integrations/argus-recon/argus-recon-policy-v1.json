@@ -1,0 +1,18 @@
+{
+  "schema": "argus-recon-policy/v1",
+  "version": "v1-synthetic",
+  "mode": "synthetic_first",
+  "network_default": "disabled",
+  "external_effect": "none",
+  "stale_after_seconds": 3600,
+  "baseline_window_seconds": 3600,
+  "minimum_baseline_size": 3,
+  "anomaly_threshold": 3.5,
+  "automatic_baseline_update": false,
+  "approved_unit_conversions": ["mm/s->um/s", "um/s->mm/s", "m/s->mm/s", "mm/s->m/s"],
+  "required_provenance": ["authorization_ref", "classification", "lineage_id", "retention_policy", "source_version", "reference_time"],
+  "pilot_stages": ["synthetic", "authorized_public", "restricted_review_only"],
+  "live_connectors": false,
+  "operational_actions": false,
+  "high_risk_review": ["data_owner", "security_owner", "domain_reviewer", "approver"]
+}

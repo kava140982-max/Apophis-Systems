@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from datetime import datetime, timezone
 from statistics import median
 from typing import Any
@@ -22,7 +23,8 @@ def _mad(values: list[float]) -> float:
 
 
 def process_records(records: list[dict[str, Any]], *, as_of: str, stale_after_seconds: int = 3600,
-                    anomaly_threshold: float = 3.5) -> dict[str, Any]:
+                    anomaly_threshold: float = 3.5, minimum_baseline_size: int = 3,
+                    baseline_window_seconds: int | None = None) -> dict[str, Any]:
     """Normalize records and produce review-only anomaly signals.
 
     This function never changes an operational status and never emits commands.
@@ -30,11 +32,16 @@ def process_records(records: list[dict[str, Any]], *, as_of: str, stale_after_se
     """
     if not isinstance(records, list) or not records:
         raise ValueError("records must be a non-empty list")
+    if stale_after_seconds < 0 or anomaly_threshold <= 0 or minimum_baseline_size < 3:
+        raise ValueError("invalid staleness, threshold or minimum baseline configuration")
+    if baseline_window_seconds is not None and baseline_window_seconds < 0:
+        raise ValueError("baseline_window_seconds must be non-negative")
     reference = _parse_time(as_of)
     seen: set[str] = set()
     normalized: list[dict[str, Any]] = []
     anomalies: list[dict[str, Any]] = []
-    values_by_metric: dict[str, list[tuple[int, float]]] = {}
+    # A baseline is only meaningful for the same metric, unit and scope.
+    values_by_baseline: dict[tuple[str, str, str], list[tuple[int, float]]] = {}
 
     for index, record in enumerate(records):
         if not isinstance(record, dict):
@@ -45,6 +52,8 @@ def process_records(records: list[dict[str, Any]], *, as_of: str, stale_after_se
             raise ValueError("missing record fields: " + ", ".join(missing))
         if not isinstance(record["value"], (int, float)) or isinstance(record["value"], bool):
             raise ValueError("value must be numeric")
+        if not math.isfinite(float(record["value"])):
+            raise ValueError("value must be finite")
         if not record["scope"] or not record["unit"]:
             raise ValueError("scope and unit are required")
         digest = _digest(record)
@@ -58,12 +67,13 @@ def process_records(records: list[dict[str, Any]], *, as_of: str, stale_after_se
             status = "stale"
         normalized_record = {**record, "payload_digest": digest, "age_seconds": age, "status": status}
         normalized.append(normalized_record)
-        if status == "accepted":
-            values_by_metric.setdefault(str(record["metric"]), []).append((index, float(record["value"])))
+        if status == "accepted" and (baseline_window_seconds is None or age <= baseline_window_seconds):
+            baseline_key = (str(record["metric"]), str(record["unit"]), str(record["scope"]))
+            values_by_baseline.setdefault(baseline_key, []).append((index, float(record["value"])))
 
-    for metric, indexed_values in values_by_metric.items():
+    for (metric, unit, scope), indexed_values in values_by_baseline.items():
         values = [value for _, value in indexed_values]
-        if len(values) < 3:
+        if len(values) < minimum_baseline_size:
             continue
         center = median(values)
         mad = _mad(values)
@@ -74,6 +84,10 @@ def process_records(records: list[dict[str, Any]], *, as_of: str, stale_after_se
                 anomalies.append({
                     "record_id": normalized[index]["record_id"],
                     "metric": metric,
+                    "unit": unit,
+                    "scope": scope,
+                    "baseline_count": len(values),
+                    "baseline_window_seconds": baseline_window_seconds,
                     "signal": "robust_mad_outlier",
                     "score": round(score, 4),
                     "baseline_median": center,
