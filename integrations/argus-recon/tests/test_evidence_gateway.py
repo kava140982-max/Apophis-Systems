@@ -13,6 +13,7 @@ class EvidenceGatewayTests(unittest.TestCase):
     def setUp(self):
         self.records = json.loads((ROOT / "fixtures/records.synthetic.json").read_text(encoding="utf-8"))
         for record in self.records:
+            record["evidence_id"] = "evidence-" + record["record_id"]
             record.update({
                 "purpose": "synthetic-resilience-review",
                 "authorization_ref": "fixture-authorization",
@@ -30,6 +31,7 @@ class EvidenceGatewayTests(unittest.TestCase):
         self.assertEqual(len(result["evidence"]), 5)
         self.assertEqual(len(result["review_cases"]), 1)
         self.assertEqual(result["review_cases"][0]["review_state"], "pending_human_review")
+        self.assertEqual(result["review_cases"][0]["evidence_ids"], ["evidence-r-004"])
 
     def test_missing_provenance_fails_closed(self):
         broken = dict(self.records[0])
@@ -41,6 +43,20 @@ class EvidenceGatewayTests(unittest.TestCase):
         self.assertEqual(convert_value(1, "mm/s", "um/s"), (1000.0, "mm/s->um/s"))
         with self.assertRaisesRegex(ValueError, "approved"):
             convert_value(1, "rpm", "mm/s")
+
+    def test_public_web_requires_allowlisted_https_host(self):
+        public = dict(self.records[0], source_type="public_web", source_url="https://allowed.example/report", classification="public")
+        self.assertEqual(build_evidence_envelope(public, received_at="2026-12-21T12:00:01Z", allowed_hosts={"allowed.example"})["source_type"], "public_web")
+        with self.assertRaisesRegex(ValueError, "allowed HTTPS"):
+            build_evidence_envelope(dict(public, source_url="http://allowed.example/report"), received_at="2026-12-21T12:00:01Z", allowed_hosts={"allowed.example"})
+        with self.assertRaisesRegex(ValueError, "allowed HTTPS"):
+            build_evidence_envelope(public, received_at="2026-12-21T12:00:01Z", allowed_hosts={"other.example"})
+
+    def test_unknown_type_and_timestamp_fail_closed(self):
+        with self.assertRaisesRegex(ValueError, "source_type"):
+            build_evidence_envelope(dict(self.records[0], source_type="arbitrary_target"), received_at="2026-12-21T12:00:01Z")
+        with self.assertRaisesRegex(ValueError, "RFC3339"):
+            build_evidence_envelope(dict(self.records[0], observed_at="not-a-time"), received_at="2026-12-21T12:00:01Z")
 
     def test_replay_is_deterministic_and_detects_poisoning(self):
         store = ReplayStore()

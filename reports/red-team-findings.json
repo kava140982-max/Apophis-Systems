@@ -1,0 +1,79 @@
+{
+  "schema": "argus-red-team-findings/v1",
+  "target": {
+    "repository": "Apophis-Systems",
+    "path": "integrations/argus-recon",
+    "commit": "a8965e171a2d33b0d3c607538d2ab7c0a2baf2a6",
+    "branch": "main"
+  },
+  "scope": "unveränderte lokale Git-Arbeitsextraktion; synthetische Daten; kein Netzwerk; keine externen Ziele",
+  "status_values": [
+    "CONFIRMED_VULNERABILITY",
+    "CONTROL_VERIFIED",
+    "NOT_VERIFIED",
+    "COMPONENT_NOT_FOUND",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "findings": [
+    {
+      "id": "RT-GATE-001",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED_VULNERABILITY",
+      "component": "src/evidence_gateway.py::build_evidence_envelope",
+      "description": "Vor der Reparatur wurde public_web mit HTTP bzw. nicht erlaubtem Host als Evidence angenommen.",
+      "evidence": "E2 harness RT-URL-001; vor Reparatur NOT_REJECTED",
+      "remediation": "Nach Reparatur HTTPS und explizite Host-Allowlist erzwingen."
+    },
+    {
+      "id": "RT-SCHEMA-001",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED_VULNERABILITY",
+      "component": "src/evidence_gateway.py::build_evidence_envelope",
+      "description": "Vor der Reparatur wurden unbekannter source_type und ungültiges observed_at angenommen.",
+      "evidence": "E2 harness RT-TYPE-001 und RT-TIME-001; vor Reparatur NOT_REJECTED",
+      "remediation": "Nach Reparatur Allowlist und RFC3339-Prüfung erzwingen."
+    },
+    {
+      "id": "RT-LINK-001",
+      "severity": "LOW",
+      "status": "CONFIRMED_VULNERABILITY",
+      "component": "src/evidence_gateway.py::run_gateway",
+      "description": "Vor der Reparatur wurden ReviewCases aus record_id statt der erzeugten evidence_id verknüpft.",
+      "evidence": "E1 statische Codeprüfung; Regressionstest ergänzt",
+      "remediation": "Evidence-ID pro Record erzeugen und in ReviewCase binden."
+    },
+    {
+      "id": "RT-OPS-001",
+      "severity": "INFO",
+      "status": "NOT_VERIFIED",
+      "component": "ReplayStore",
+      "description": "Dauerhafte append-only Replay-/Audit-Ablage ist im Ziel nicht vorhanden.",
+      "evidence": "E1 Source Review; Klasse ist ausdrücklich in-memory",
+      "remediation": "Vor Pilotbetrieb dauerhaften Store und Restore-Test als Release-Gate ergänzen."
+    },
+    {
+      "id": "RT-COMP-001",
+      "severity": "INFO",
+      "status": "COMPONENT_NOT_FOUND",
+      "component": "Target scope",
+      "description": "Authentifizierung, Autorisierung, Mandantenisolation, KMS/HSM und produktiver Release-Verifier sind in dieser Projektkomponente nicht vorhanden.",
+      "evidence": "E1 Komponentenmatrix / Quellbaum",
+      "remediation": "Nicht durch Frontend- oder Mock-Tests ersetzen; separat designen und prüfen."
+    }
+  ],
+  "pre_repair_tests": {
+    "argus_recon": 22,
+    "result": "PASS",
+    "harness": "4 synthetische Gegenversuche ausgeführt"
+  },
+  "post_repair_tests": {
+    "argus_recon": 24,
+    "apophis_python": 57,
+    "security_gate": "PASS",
+    "go_test": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "verdict": "RED_TEAM_INCOMPLETE",
+  "reason": "Die lokale Read-only-Komponente ist reproduzierbar prüfbar und die gefundenen Gateway-Lücken sind repariert. Produktionskomponenten außerhalb dieses Blocks bleiben nicht verifiziert oder fehlen."
+}
