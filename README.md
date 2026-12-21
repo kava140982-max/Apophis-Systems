@@ -38,6 +38,16 @@ go test ./...
 - Lokale Vertrauenskette in `src/apophis_platform/assurance_hardening.py`: Ed25519-Evidenzsignaturen mit Key-ID/Rotation/Widerruf, vollständige Digest-Neuberechnung, Nonce-/Sequenz-Replay-Schutz, bounded JSON-/Pfadgrenzen, einmalige payload-gebundene Freigaben und manipulationsdetektierende Audit-Hashkette.
 - Bounded Go-Queue: Überlastung wird als sichtbares Backpressure-/Rejected-Signal behandelt und blockiert nicht unbeschränkt.
 
+## Argus Recon / ACE — automatisierte Datenverarbeitung
+
+Der lokale Integrationsblock `integrations/argus-recon/` verarbeitet synthetische oder ausdrücklich autorisierte Records. Er prüft Schema, Einheit, Zeit, Scope und Digest und erzeugt robuste, erklärbare Ausreißersignale. Ein Signal führt zu `pending_human_review` und hat `operational_effect: none`.
+
+Eine Anomalie ist hier eine Abweichung von einer definierten Vergleichsbasis. Sie bestimmt keine Ursache und löst keine operative Aktion aus. Live-Quellen, Scans, Payload-Ausführung und Outbound bleiben deaktiviert.
+
+> KI kann Ergebnisse erzeugen, deren einzelne Bestandteile formal verifizierbar sind. Daraus entsteht keine universelle Unfehlbarkeit des Gesamtsystems.
+
+Auf Apophis bezogen bedeutet das: Ein Hash kann die gespeicherte Fassung einer Quelle prüfen. Ein Schema kann Pflichtfelder erzwingen. Ein Replay-Test kann Reproduzierbarkeit zeigen. Eine Anomalieprüfung kann eine Abweichung nach einer festgelegten Methode markieren. Kein einzelner Nachweis beweist, dass die Quelle wahr, der Kontext vollständig oder die Gesamtschlussfolgerung richtig ist. Deshalb bleiben Gegen-Evidenz, Aktualität, Scope, Lineage, Quarantäne und menschliche Review sichtbar.
+
 ## Bedienmodell und Aktionsgrenze
 
 Profile bestimmen, welche Adapter und lokalen Funktionen verfügbar sind. Jede Aktion in dieser Ausbaustufe ist ein lokaler Import, eine Prüfung oder ein Evidence-Export. Freigabe-/Entscheidungsobjekte bleiben Vorschläge bzw. Review-Einträge (`operational_effect: none`). Es gibt keine Modell-Agenten, keine Live-Prognose, keine Warnweiterleitung, keine Hardware-/Hostoperation, keine Produktionskonnektoren und keine automatisierte externe Side-Effect-Route.

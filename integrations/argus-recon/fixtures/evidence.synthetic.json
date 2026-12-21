@@ -1,0 +1,24 @@
+{
+  "schema": "ace.research-result/v1",
+  "source_id": "synthetic-source-01",
+  "query_id": "query_synthetic_01",
+  "evidence_id": "evidence_synthetic_01",
+  "source_type": "synthetic",
+  "source_url": "synthetic://argus/demo/01",
+  "title": "Synthetic infrastructure resilience observation",
+  "excerpt": "Synthetic source reports a maintenance window in the declared review region.",
+  "source_hash": "38324cc515d0c8aafbcd72557e1b8101b3fd387829e6eae153cabf1e1a8664d9",
+  "observed_at": "2026-12-21T12:00:00Z",
+  "received_at": "2026-12-21T12:00:03Z",
+  "adapter_version": "ace-synthetic/v1",
+  "classification": "synthetic",
+  "scope": {
+    "region": "DE",
+    "purpose": "resilience-review"
+  },
+  "status": "synthetic",
+  "limitations": [
+    "synthetic_fixture",
+    "not_independently_confirmed"
+  ]
+}

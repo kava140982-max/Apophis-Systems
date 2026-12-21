@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apophis.example/schemas/ace-recon-evidence-v1.schema.json",
+  "title": "ACE Recon Evidence Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "source_id", "evidence_id", "query_id", "source_type", "source_url", "title", "excerpt", "payload_digest", "observed_at", "received_at", "adapter_version", "classification", "scope", "status", "limitations", "external_effect"],
+  "properties": {
+    "schema": {"const": "apophis.ace-recon-evidence/v1"},
+    "source_id": {"type": "string", "minLength": 3, "maxLength": 200},
+    "evidence_id": {"type": "string", "minLength": 3, "maxLength": 200},
+    "query_id": {"type": "string", "minLength": 3, "maxLength": 200},
+    "source_type": {"enum": ["synthetic", "public_web", "official_open_data", "partner_export"]},
+    "source_url": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "title": {"type": "string", "maxLength": 500},
+    "excerpt": {"type": "string", "maxLength": 10000},
+    "payload_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "received_at": {"type": "string", "format": "date-time"},
+    "adapter_version": {"type": "string", "minLength": 1, "maxLength": 100},
+    "classification": {"enum": ["synthetic", "public", "internal", "sensitive", "restricted"]},
+    "scope": {"type": "object", "additionalProperties": false, "required": ["purpose"], "properties": {"region": {"type": "string", "maxLength": 200}, "purpose": {"type": "string", "minLength": 3, "maxLength": 300}}},
+    "status": {"enum": ["synthetic", "unverified", "corroborated", "disputed", "stale", "quarantined"]},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1, "maxLength": 300}},
+    "external_effect": {"const": "none"}
+  }
+}

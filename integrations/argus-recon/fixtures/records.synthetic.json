@@ -1,0 +1,7 @@
+[
+  {"record_id":"r-001","source_id":"sensor-synthetic-a","observed_at":"2026-12-21T11:55:00Z","metric":"vibration_rms","value":10.1,"unit":"mm/s","scope":"facility-demo"},
+  {"record_id":"r-002","source_id":"sensor-synthetic-a","observed_at":"2026-12-21T11:56:00Z","metric":"vibration_rms","value":10.0,"unit":"mm/s","scope":"facility-demo"},
+  {"record_id":"r-003","source_id":"sensor-synthetic-a","observed_at":"2026-12-21T11:57:00Z","metric":"vibration_rms","value":10.2,"unit":"mm/s","scope":"facility-demo"},
+  {"record_id":"r-004","source_id":"sensor-synthetic-a","observed_at":"2026-12-21T11:58:00Z","metric":"vibration_rms","value":18.5,"unit":"mm/s","scope":"facility-demo"},
+  {"record_id":"r-005","source_id":"sensor-synthetic-a","observed_at":"2026-12-21T11:59:00Z","metric":"vibration_rms","value":10.1,"unit":"mm/s","scope":"facility-demo"}
+]
