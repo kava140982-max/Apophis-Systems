@@ -1,13 +1,16 @@
 # Operations- und Readiness-Gates
 
-Der aktuelle Marathonstand ist `synthetic_demo_ready`, nicht `production_ready`.
+Der aktuelle Marathonstand ist `synthetic_security_ready`, nicht `production_ready`.
 
 | Gate | Status | Nachweis / Restarbeit |
 |---|---|---|
-| KMS/HSM | `planned` | Adaptervertrag, Rotation, Widerruf und kein lokaler Produktionsfallback |
-| Append-only Audit | `partial` | Apophis-Kern vorhanden; Gateway-Events müssen dauerhaft angebunden werden |
-| Backup/Restore | `planned` | Restore-Test mit Evidence, Policy und Replay-Manifest |
-| Secret Management | `planned` | Secrets außerhalb von Repository und Fixtures; Secret Store vor Live-Betrieb |
+| KMS/HSM | `partial` | `src/key_provider.py` definiert fail-closed Adaptergrenze; echter KMS/HSM-Connector, Rotation und Widerruf offen |
+| Append-only Audit | `verified_synthetic` | `AuditReplayStore` mit Hash-Kette und Tenant-/Principal-Feldern; produktiver Store offen |
+| Backup/Restore | `verified_synthetic` | SQLite-Backup und isolierter Restore-Test vorhanden; verschlüsseltes Produktionsbackup offen |
+| Secret Management | `synthetic_only` | Testsecret wird nur zur Laufzeit injiziert; kein Secret im Repository; produktiver Secret Store offen |
+| Authentifizierung / Autorisierung | `verified_synthetic` | signierte synthetische Tokens, Scope- und Issuer-/Audience-Prüfung, serverseitige Entscheidung |
+| Mandantenisolation | `verified_synthetic` | Tenant-Kontext aus Principal, Cross-Tenant-Negativtests und Audit-Sichtfilter |
+| Release-Verifier | `verified_synthetic` | fail-closed Pilotstufenprüfung mit Test-, Audit- und Operational-Effect-Gates |
 | Security Review | `planned` | unabhängige Prüfung vor autorisierten sensiblen Daten |
 | Live Connector | `disabled` | keine Aktivierung im Marathonstand |
 | Operative Aktion | `disabled` | `external_effect: none`, keine Commands oder Aktoren |
